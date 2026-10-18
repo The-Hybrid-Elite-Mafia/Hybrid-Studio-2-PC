@@ -1,0 +1,5241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hybrid Studio 2.0 User Manual</title><style>body{margin:0;background:#0b0f14;color:#dfe7ef;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+h1{color:#ffb547;font-size:34px;margin:8px 0}h2{color:#ffb547;border-bottom:1px solid #2a3542;padding-bottom:6px;margin-top:48px}
+h3{color:#2ec8ff;margin-top:36px}a{color:#2ec8ff}b,strong{color:#fff}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}th,td{border:1px solid #2a3542;padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#16202b;color:#ffb547}tr:nth-child(even) td{background:#10171f}
+figure{margin:16px 0}img{max-width:100%;height:auto;border:1px solid #2a3542;border-radius:6px}figcaption{color:#8fa0b2;font-size:13px}
+nav{background:#10171f;border:1px solid #2a3542;border-radius:8px;padding:12px 18px;margin:20px 0}nav ol{columns:2;margin:6px 0}
+code{background:#16202b;padding:1px 5px;border-radius:4px}
+figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#10171f;border-left:3px solid #ffd600;padding:8px 12px;margin:12px 0}.guides{columns:2;margin:6px 0 18px}.guides li{margin:2px 0}@media(max-width:700px){nav ol,.guides{columns:1}}</style></head><body><main><h1 id="hybrid-studio-20-user-manual">Hybrid Studio 2.0 — User Manual</h1>
+<p>Hybrid Elite Mafia Studio Suite · version 2.1.0</p>
+<p>This manual covers Hybrid Studio 2.1.0: every page, button, knob and slider, all 31 plugins, the Suno repair presets, SUNO FIX (2.0.8), BEAT FORGE (2.0.9), SONG FORGE (2.1.0), and step-by-step guides for the common jobs. Every picture is a capture of the real app (2.0.9) playing a beat made with Beat Forge. Click any picture to open it full size.</p>
+<nav><b>Contents</b><ol><li><a href="#quick-start">Quick start</a></li><li><a href="#how-to-step-by-step-guides">How to: step-by-step guides</a></li><li><a href="#the-main-window-at-a-glance">The main window at a glance</a></li><li><a href="#menus-and-keyboard-shortcuts">Menus and keyboard shortcuts</a></li><li><a href="#transport-bar">Transport bar</a></li><li><a href="#mixer-page">Mixer page</a></li><li><a href="#sequencer-page">Sequencer page</a></li><li><a href="#master-page">Master page</a></li><li><a href="#analyzer-page">Analyzer page</a></li><li><a href="#rack-page">Rack page</a></li><li><a href="#suno-repair-presets">Suno repair presets</a></li><li><a href="#plugin-windows-what-they-all-share">Plugin windows: what they all share</a></li><li><a href="#the-31-plugins">The 31 plugins</a></li><li><a href="#suno-fix-page">SUNO FIX page</a></li><li><a href="#beat-forge-page">BEAT FORGE page</a></li><li><a href="#song-forge-page">SONG FORGE page</a></li><li><a href="#exporting-a-wav">Exporting a WAV</a></li><li><a href="#midi-keyboards-midi-learn-and-midi-files">MIDI: keyboards, MIDI Learn and MIDI files</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#license">License</a></li></ol></nav><h2 id="quick-start">Quick start</h2>
+<p>Six steps take you from an empty project to a mixed, exported song.</p>
+<ol>
+<li><strong>Open your files.</strong> Press <strong>Ctrl+O</strong> (or click <strong>File &gt; Open...</strong>). Select one file or many at once: WAV, MP3, AIFF, FLAC or OGG. You can also drag files from a folder straight onto the window.</li>
+<li><strong>Check the lanes.</strong> Each file lands in the next empty lane, starting at lane 1. Anything longer than 8 seconds is set to <strong>STEM</strong> automatically, so it plays straight through like a track.</li>
+<li><strong>Press PLAY</strong> (or the <strong>Spacebar</strong>). Every STEM lane starts together from the top.</li>
+<li><strong>Turn on LOOP</strong> if you want the song to keep repeating. When the longest stem ends, playback jumps back to the start on its own.</li>
+<li><strong>Mix it.</strong> On the <strong>Mixer</strong> page, use each lane's <strong>GAIN</strong> fader and <strong>PAN</strong> knob. Add polish on the <strong>Master</strong> page and in the <strong>Rack</strong>.</li>
+<li><strong>Export and save.</strong> Click <strong>EXPORT</strong> and choose <strong>Length: Longest stem</strong> to bounce the whole song to a WAV. Press <strong>Ctrl+S</strong> to save the project (a <code>.hemproj</code> file) so you can come back to it.</li>
+</ol>
+<p>If you press PLAY and hear nothing, read the status line at the top right of the window: it tells you which lane is silent and why. The Troubleshooting section at the end covers the rest.</p>
+<h2 id="how-to-step-by-step-guides">How to: step-by-step guides</h2>
+<p>Each guide is a short recipe. Button names are in <strong>bold</strong> exactly as they appear in the app. In the pictures, the <strong>yellow numbers are the step numbers</strong>: step 3 is done where the yellow 3 is. Click a picture to see it full size.</p>
+<ol class="guides"><li><a href="#load-a-song-made-of-stems-and-play-it">Load stems and play</a></li><li><a href="#fix-no-sound">Fix "no sound" (pick speakers / headphones)</a></li><li><a href="#build-a-drum-pattern">Build a drum pattern</a></li><li><a href="#mix-the-lanes">Mix the lanes</a></li><li><a href="#add-plugins-in-the-rack">Add plugins in the Rack</a></li><li><a href="#master-a-song-for-streaming">Master for streaming</a></li><li><a href="#clean-up-a-suno-song-or-suno-stems">Clean up Suno audio with the Rack</a></li><li><a href="#clean-suno-with-suno-fix">Clean Suno stems with SUNO FIX</a></li><li><a href="#make-a-beat-with-beat-forge">Make a beat with Beat Forge</a></li><li><a href="#keep-parts-and-re-roll">Keep the parts you like, re-roll the rest</a></li><li><a href="#edit-beat-forge-notes">Change single notes</a></li><li><a href="#ask-claude-with-your-own-key">Ask Claude for a beat (your own key)</a></li><li><a href="#print-beat-forge-to-lanes">Turn a Beat Forge beat into audio lanes</a></li><li><a href="#song-forge-page">Make a whole song with SONG FORGE (ACE-Step)</a></li><li><a href="#export-the-finished-song">Export the finished song</a></li><li><a href="#save-and-come-back-later">Save and come back later</a></li></ol>
+<h3 id="load-a-song-made-of-stems-and-play-it">Load a song made of stems and play it</h3>
+<figure><a href="img/howto-file-menu.jpg" target="_blank"><img src="img/howto-file-menu.jpg" alt="Step 1: File &gt; Open... (or Ctrl+O)" loading="lazy"></a><figcaption>Step 1: File &gt; Open... (or Ctrl+O)</figcaption></figure>
+<figure><a href="img/howto-load-stems.jpg" target="_blank"><img src="img/howto-load-stems.jpg" alt="Steps 1 to 4: File menu, lanes set to STEM, PLAY and LOOP, the status line" loading="lazy"></a><figcaption>Steps 1 to 4: File menu, lanes set to STEM, PLAY and LOOP, the status line</figcaption></figure>
+<ol>
+<li>Press <strong>Ctrl+O</strong>, go to the folder with your stems, and select all of them (click the first, Shift+click the last). Click <strong>Open</strong>.</li>
+<li>Each stem goes into its own lane and is set to <strong>STEM</strong> automatically.</li>
+<li>Press <strong>Spacebar</strong> (or <strong>PLAY</strong>). Turn on <strong>LOOP</strong> to keep the song repeating.</li>
+<li>If a lane is silent, read the status line at the top right; it names the lane and the reason.</li>
+</ol>
+<h3 id="load-one-finished-song-a-single-wav-or-mp3">Load one finished song (a single WAV or MP3)</h3>
+<ol>
+<li>Press <strong>Ctrl+O</strong> and pick the song. It goes into lane 1 as a STEM.</li>
+<li>Press <strong>PLAY</strong>. Everything on the Master page and in the Rack now works on that song, which is how you master a finished mix.</li>
+</ol>
+<h3 id="fix-no-sound">Fix "no sound": pick your speakers or headphones</h3>
+<figure><a href="img/howto-menu-audio.jpg" target="_blank"><img src="img/howto-menu-audio.jpg" alt="Step 1: File &gt; Audio / MIDI Settings..." loading="lazy"></a><figcaption>Step 1: File &gt; Audio / MIDI Settings...</figcaption></figure>
+<figure><a href="img/howto-audio-output.jpg" target="_blank"><img src="img/howto-audio-output.jpg" alt="Step 2: the Output list. "&lt;&lt; none &gt;&gt;" means no sound goes anywhere (this picture comes from a test computer with no sound card; on your PC the list shows your speakers and headphones)" loading="lazy"></a><figcaption>Step 2: the Output list. "&lt;&lt; none &gt;&gt;" means no sound goes anywhere (this picture comes from a test computer with no sound card; on your PC the list shows your speakers and headphones)</figcaption></figure>
+<ol>
+<li>Click <strong>File &gt; Audio / MIDI Settings...</strong></li>
+<li>In <strong>Output</strong>, pick the device you listen on: for example <strong>Speakers (Realtek)</strong> or your Bluetooth headphones (<strong>Headphones (WH-1000XM5)</strong>). If it says <strong>&lt;&lt; none &gt;&gt;</strong>, nothing can be heard.</li>
+<li>Press <strong>Test</strong> to hear a short tone. Close the window; the choice is remembered next time.</li>
+<li>If the meters move but you still hear nothing, the sound is going to another device: pick a different one here. Output channels <strong>1 + 2</strong> are the normal left / right pair; 3 + 4 and 5 + 6 only matter on audio interfaces with more outputs.</li>
+</ol>
+<h3 id="build-a-drum-pattern">Build a drum pattern</h3>
+<figure><a href="img/howto-drum-pattern.jpg" target="_blank"><img src="img/howto-drum-pattern.jpg" alt="Step 2: the Sequencer tab and lit steps. Step 3: right-click a row label. Step 4: BPM and SWING" loading="lazy"></a><figcaption>Step 2: the Sequencer tab and lit steps. Step 3: right-click a row label. Step 4: BPM and SWING</figcaption></figure>
+<ol>
+<li>Load one-shot sounds (kick, snare, hat) into lanes with <strong>Ctrl+O</strong>; short files stay in <strong>SEQ</strong> mode.</li>
+<li>Go to the <strong>Sequencer</strong> page (key <strong>2</strong>). Click steps to light them, or click and drag to paint.</li>
+<li>Right-click a row label for quick fills: <strong>Fill Every 4</strong> for a four-on-the-floor kick, <strong>Fill Every 2</strong> for eighth-note hats.</li>
+<li>Set <strong>BPM</strong> and <strong>SWING</strong> on the transport bar. Put open and closed hats in the same <strong>CHOKE</strong> group on the Mixer so one cuts the other.</li>
+</ol>
+<h3 id="mix-the-lanes">Mix the lanes</h3>
+<figure><a href="img/howto-mix.jpg" target="_blank"><img src="img/howto-mix.jpg" alt="Step 1: Mixer tab. Step 2: GAIN faders. Step 3: PAN. Step 4: M and S. Step 5: INPUT meters" loading="lazy"></a><figcaption>Step 1: Mixer tab. Step 2: GAIN faders. Step 3: PAN. Step 4: M and S. Step 5: INPUT meters</figcaption></figure>
+<ol>
+<li>Go to the <strong>Mixer</strong> page (key <strong>1</strong>). Start with every <strong>GAIN</strong> fader at 0 dB and press <strong>PLAY</strong>.</li>
+<li>Bring the loudest element (usually drums or vocal) to where you want it, then fit the others around it.</li>
+<li>Use <strong>PAN</strong> to spread instruments left and right; keep kick, bass and lead vocal centred.</li>
+<li>Use <strong>S</strong> (solo) to hear one lane alone and <strong>M</strong> (mute) to take one out.</li>
+<li>Watch the <strong>INPUT</strong> meters: keep them mostly green and yellow, not red, so the master bus has room.</li>
+</ol>
+<h3 id="add-plugins-in-the-rack">Add plugins in the Rack</h3>
+<figure><a href="img/howto-rack.jpg" target="_blank"><img src="img/howto-rack.jpg" alt="Step 2: the slot picker. Step 3: OPEN and BYPASS" loading="lazy"></a><figcaption>Step 2: the slot picker. Step 3: OPEN and BYPASS</figcaption></figure>
+<ol>
+<li>Go to the <strong>Rack</strong> page (key <strong>5</strong>).</li>
+<li>Click a slot's picker and choose a plugin. Slot 1 is processed first, slot 8 last.</li>
+<li>Click <strong>OPEN</strong> to see its controls. Use <strong>BYPASS</strong> to compare before and after.</li>
+<li>A good order for a full mix: cleanup first (DC / Subsonic Cleaner, Hum &amp; Buzz Remover, Clip Repair), then tone (Mid/Side EQ, Dynamic EQ Eight, Resonance Suppressor), then dynamics (Multiband Dynamics), then colour (Tape Machine, Exciter, Parallel Distortion), then width (Stereo Phase Lab, Multiband Imager), then meters (Loudness / Metering Lab) last.</li>
+<li>To hear what the plugins before it are doing, put <strong>Delta Monitor</strong> after them and press <strong>SOLO DELTA</strong>.</li>
+</ol>
+<h3 id="master-a-song-for-streaming">Master a song for streaming</h3>
+<figure><a href="img/howto-master.jpg" target="_blank"><img src="img/howto-master.jpg" alt="Step 2: limiter CEILING. Step 3: limiter DRIVE, and LIM on the output readout" loading="lazy"></a><figcaption>Step 2: limiter CEILING. Step 3: limiter DRIVE, and LIM on the output readout</figcaption></figure>
+<p>The <a href="#29-loudness-metering-lab">Loudness / Metering Lab picture</a> shows where LUFS-I and TRUE PEAK are.</p>
+<ol>
+<li>Load the song (see above) and put <strong>Loudness / Metering Lab</strong> in the last used Rack slot. Press <strong>RESET</strong> on it.</li>
+<li>On the <strong>Master</strong> page, set the limiter <strong>CEILING</strong> to -1.0 dB.</li>
+<li>Play the loudest part of the song and raise the limiter <strong>DRIVE</strong> slowly. Keep <strong>LIM</strong> on the output readout at about 1 to 3 dB of reduction.</li>
+<li>Press <strong>RESET</strong> on the Loudness Lab, play the whole song once, and read <strong>LUFS-I</strong> and <strong>TRUE PEAK</strong>. Many streaming services play songs at about -14 LUFS; TRUE PEAK should stay below -1 dBTP.</li>
+<li>If it is too quiet, add a little more DRIVE and measure again. If it sounds squashed, back off.</li>
+</ol>
+<h3 id="clean-up-a-suno-song-or-suno-stems">Clean up a Suno song or Suno stems</h3>
+<figure><a href="img/howto-suno-rack.jpg" target="_blank"><img src="img/howto-suno-rack.jpg" alt="Step 2: SUNO REPAIR / CHAIN PRESETS. Step 3: the line that says what was loaded. Step 4: BYPASS on each slot" loading="lazy"></a><figcaption>Step 2: SUNO REPAIR / CHAIN PRESETS. Step 3: the line that says what was loaded. Step 4: BYPASS on each slot</figcaption></figure>
+<ol>
+<li>Load the Suno WAV with <strong>Ctrl+O</strong> (WAV, not MP3: the MP3 adds its own smearing).</li>
+<li>Go to the <strong>Rack</strong> page (key <strong>5</strong>) and press <strong>SUNO REPAIR / CHAIN PRESETS</strong>.</li>
+<li>For a whole song, start with <strong>Suno Full Song (WAV) &gt; All-In-One Rescue (Gentle)</strong>, or pick the problem you hear (for example <strong>Cymbal Shimmer Fix</strong>). The line under the button says what was loaded.</li>
+<li>Press <strong>PLAY</strong> and compare with each slot's <strong>BYPASS</strong>. If it sounds dull, load the <strong>Light</strong> version; if the problem is still there, load <strong>Medium</strong> or <strong>Strong</strong>.</li>
+<li>For stems, the Rack works on everything you hear, so clean <strong>one stem at a time</strong>: load only that stem (or <strong>S</strong> solo it on the Mixer), pick the matching <strong>Suno Stem</strong> preset, and <strong>EXPORT</strong> the cleaned stem. When every stem is cleaned, load the cleaned stems and mix them.</li>
+<li>Finish with <strong>Streaming Prep (after repair)</strong> and set the limiter <strong>CEILING</strong> to -1.0 dB on the Master page.</li>
+</ol>
+<h3 id="clean-suno-with-suno-fix">Clean Suno stems with SUNO FIX</h3>
+<p>SUNO FIX repairs each lane on its own. Use it when you have Suno stems (or one Suno WAV) loaded.</p>
+<figure><a href="img/howto-sunofix-tab.jpg" target="_blank"><img src="img/howto-sunofix-tab.jpg" alt="On the SUNO FIX tab: 1 the tab, 2 ANALYSIS, 3 a lane row, 4 REMOVED, 5 OPEN SUNO FIX, 6 EXPORT ALL" loading="lazy"></a><figcaption>On the SUNO FIX tab: 1 the tab, 2 ANALYSIS, 3 a lane row, 4 REMOVED, 5 OPEN SUNO FIX, 6 EXPORT ALL</figcaption></figure>
+<ol>
+<li>Load your stems (Ctrl+O) and click the <strong>SUNO FIX</strong> tab (key 6).</li>
+<li>Press <strong>ANALYSIS</strong>. The music keeps playing; after a short wait the bars show which repairs were turned up on which lane.</li>
+<li>Press <strong>PLAY</strong>, then click a lane row to open that lane on the plate.</li>
+<li>Watch <strong>REMOVED</strong>: it shows what each lane is losing right now.</li>
+<li><strong>OPEN SUNO FIX</strong> opens the plate for the selected lane.</li>
+<li>When it sounds right, <strong>EXPORT ALL</strong> writes every cleaned lane as its own WAV, plus the full mix.</li>
+</ol>
+<figure><a href="img/howto-sunofix-plate.jpg" target="_blank"><img src="img/howto-sunofix-plate.jpg" alt="On the plate: 1 lane buttons, 2 what ANALYSIS found, 3 the seven repair knobs, 4 KEY LISTEN, 5 BYPASS, 6 EXPORT ALL" loading="lazy"></a><figcaption>On the plate: 1 lane buttons, 2 what ANALYSIS found, 3 the seven repair knobs, 4 KEY LISTEN, 5 BYPASS, 6 EXPORT ALL</figcaption></figure>
+<ol>
+<li>Pick the lane with the <strong>lane buttons</strong> (here lane 3, BF Hats).</li>
+<li>Read the <strong>ANALYSIS LIST</strong>: one line per lane, saying what was found and which knob was set.</li>
+<li>Turn the knobs up or down by ear. Start low: CLICKS around 30 to 50 %, the others where ANALYSIS put them.</li>
+<li>Turn on <strong>KEY LISTEN</strong> to hear only what is being taken out. If you hear music in it (not just clicks, fizz or ring), turn that knob down. Turn KEY LISTEN off again.</li>
+<li>Use <strong>BYPASS</strong> (top right: this lane; right column: every lane) to compare before and after.</li>
+<li><strong>EXPORT ALL</strong> works here too.</li>
+</ol>
+<p class="tip">The full list of what every knob and button does is in <a href="#suno-fix-page">SUNO FIX page</a>.</p>
+<h3 id="use-a-preset">Use a preset</h3>
+<ol>
+<li>Open a plugin with a <strong>PRESETS</strong> button (Multiband Dynamics, Dynamic Resonance Suppressor, Dynamic EQ Eight, Breath / Mouth Control).</li>
+<li>Click <strong>PRESETS</strong> &gt; <strong>Factory Presets</strong> and pick one. The presets whose names start with <strong>Suno:</strong> are made for Suno artifacts. On Breath / Mouth Control the <strong>&lt;</strong> and <strong>&gt;</strong> arrows step through presets too.</li>
+<li>To keep your own settings: <strong>PRESETS</strong> &gt; <strong>Save As New Preset...</strong>, type a name. Your presets appear under <strong>My Presets</strong> in every project.</li>
+</ol>
+<h3 id="control-a-knob-from-a-midi-keyboard-or-controller">Control a knob from a MIDI keyboard or controller</h3>
+<ol>
+<li>Plug in the controller and turn it on in <strong>File &gt; Audio / MIDI Settings...</strong>.</li>
+<li>Right-click the knob, fader or button in the app and choose <strong>MIDI Learn</strong>. It flashes amber.</li>
+<li>Turn a knob on your controller. The two are now linked (a small gold dot marks the link). Press <strong>Esc</strong> to cancel a learn.</li>
+<li>To remove a link, right-click and choose <strong>Clear MIDI Mapping</strong>.</li>
+</ol>
+<h3 id="stretch-or-re-pitch-a-clip-time-pitch-stretch">Stretch or re-pitch a clip (Time / Pitch Stretch)</h3>
+<ol>
+<li>Put <strong>Time / Pitch Stretch</strong> in a Rack slot and click <strong>OPEN</strong>.</li>
+<li>Click <strong>LOAD CLIP</strong> and choose the audio file.</li>
+<li>Set <strong>STRETCH</strong> (or turn on <strong>TEMPO SYNC</strong> and set <strong>SOURCE TEMPO</strong> and <strong>TARGET TEMPO</strong>), and <strong>PITCH</strong> / <strong>FINE</strong>.</li>
+<li>Wait for the status line in the clip view to say <strong>Ready</strong>, then press <strong>PREVIEW</strong> to listen.</li>
+<li>Press <strong>APPLY</strong>. The new file is saved next to the original as "<name> stretched.wav".</li>
+<li>Turn <strong>PREVIEW</strong> off before playing your song again; while it is on, the slot plays the clip instead of the song.</li>
+</ol>
+<h3 id="replace-or-add-drums-drum-replacer">Replace or add drums (Drum Replacer)</h3>
+<ol>
+<li>Put <strong>Drum Replacer</strong> in a Rack slot, open it, and press <strong>PLAY</strong>.</li>
+<li>Raise <strong>SENSITIVITY</strong> until the <strong>TRIGGER</strong> light flashes on every hit you want.</li>
+<li>Click <strong>LOAD</strong> in a sample slot to use your own sound, and turn its <strong>ENABLE</strong> on.</li>
+<li>Use <strong>BLEND</strong> to mix the samples with the original, and <strong>RETRIGGER</strong> to stop double hits.</li>
+</ol>
+<h3 id="use-your-own-reverb-space-or-guitar-cabinet">Use your own reverb space or guitar cabinet</h3>
+<ol>
+<li><strong>Convolution Reverb:</strong> click <strong>LOAD IR</strong> and choose an impulse-response WAV. Set <strong>MIX</strong> to taste.</li>
+<li><strong>Amp &amp; Cabinet Lab:</strong> click <strong>LOAD CAB IR</strong> and choose a cabinet impulse response. The cabinet model switches to Custom IR.</li>
+<li>Both files are remembered in your project.</li>
+</ol>
+<h3 id="export-the-finished-song">Export the finished song</h3>
+<figure><a href="img/howto-export.jpg" target="_blank"><img src="img/howto-export.jpg" alt="Step 1: Length (choose Longest stem for the whole song). Step 2: Export" loading="lazy"></a><figcaption>Step 1: Length (choose Longest stem for the whole song). Step 2: Export</figcaption></figure>
+<ol>
+<li>Press <strong>Ctrl+E</strong> (or <strong>EXPORT</strong>). Choose <strong>Length: Longest stem</strong> for the whole song.</li>
+<li>Pick a folder and name, and click export. LOOP is ignored during export, so the file holds the song once.</li>
+<li>Monitoring tools never end up in the file: Delta Monitor and Time / Pitch Stretch PREVIEW pass the song through untouched during export.</li>
+</ol>
+<h3 id="save-and-come-back-later">Save and come back later</h3>
+<ol>
+<li>Press <strong>Ctrl+S</strong>. The first time, choose a name; the project is a <code>.hemproj</code> file.</li>
+<li>Everything is saved: lanes and the files they use, the pattern, every knob, Rack slots, plugin settings, loaded IR and sample files, MIDI links.</li>
+<li>Keep your audio files where they are; the project points to them. Open the project later with <strong>Ctrl+O</strong>.</li>
+</ol>
+<h2 id="the-main-window-at-a-glance">The main window at a glance</h2>
+<p>The window has one big screen in the middle (five pages, picked with tabs), level meters on both sides, and the transport bar along the bottom. The yellow numbers below match the table.</p>
+<figure><a href="img/main-window.jpg" target="_blank"><img src="img/main-window.jpg" alt="Main window with numbered callouts" loading="lazy"></a><figcaption>Main window with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Menu (three lines)</td>
+<td>Opens all three menus (File, Edit, Studio) in one list.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>File</td>
+<td>Open, import, save and export. See <em>Menus and keyboard shortcuts</em>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Edit</td>
+<td>Clear the pattern or samples, reset the mixer or master bus, manage MIDI Learn.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Studio</td>
+<td>Switch pages, maximise the window, show the version (About).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Page tabs</td>
+<td><strong>MIXER, SEQUENCER, MASTER, ANALYZER, RACK</strong>. Keys <strong>1</strong> to <strong>5</strong> do the same.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Status line</td>
+<td>Tells you what just happened ("Lane 3 loaded...") and warns you when something is silent.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>INPUT meters</td>
+<td>Left and right level of all lanes mixed, <strong>before</strong> the master bus. Green is safe, yellow is loud, red is near the top.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Input readout</td>
+<td>Peak level of the input, in dBFS (0 is the loudest digital level). Updates about once a second.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUTPUT meters</td>
+<td>Left and right level of the final sound you hear, <strong>after</strong> the master bus.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Output readout</td>
+<td>Output peak in dBFS, plus <strong>LIM</strong> (how many dB the limiter is pulling down) and <strong>CLIP</strong> (how many dB the micro-clipper is shaving off).</td>
+</tr>
+<tr>
+<td>11</td>
+<td>PLAY</td>
+<td>Starts playback from the top. Lit green while playing. Spacebar toggles it.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>STOP</td>
+<td>Stops playback.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>LOOP</td>
+<td>When lit, the song starts over by itself at the end of the longest stem.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>EXPORT</td>
+<td>Bounces the master output to a WAV file (Ctrl+E).</td>
+</tr>
+<tr>
+<td>15</td>
+<td>BPM</td>
+<td>Tempo for the step sequencer, 40 to 240. Default 120.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>SWING</td>
+<td>Pushes every second 16th note late for a shuffled groove, 50% (straight) to 75%.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>MASTER OUT</td>
+<td>Live waveform of the output.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Correlation bar</td>
+<td>Stereo health: toward <strong>+1</strong> is mono-safe, around 0 is very wide, toward <strong>-1</strong> means left and right cancel each other (check phase).</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Corner scope</td>
+<td>Stereo picture: a vertical line is mono, a wide cloud is wide stereo.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Window buttons</td>
+<td>Minimise, maximise/restore, and quit. Double-click the title area to maximise too.</td>
+</tr>
+</tbody>
+</table>
+<p>The border lights are live: blue glow follows the output level, and amber flashes when a lane triggers or the limiter or clipper works hard.</p>
+<h2 id="menus-and-keyboard-shortcuts">Menus and keyboard shortcuts</h2>
+<p>Click <strong>File</strong>, <strong>Edit</strong> or <strong>Studio</strong> at the top left; the three-line button shows all three in one list.</p>
+<p><strong>File menu</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Project (Ctrl+N)</td>
+<td>Clears all lanes, the pattern and every setting. If you have work loaded, it asks first.</td>
+</tr>
+<tr>
+<td>Open... (Ctrl+O)</td>
+<td>Opens audio, MIDI or a project. Select several files at once. Audio fills the empty lanes from lane 1; a MIDI file becomes the step pattern; a <code>.hemproj</code> opens that project (other selected files are ignored).</td>
+</tr>
+<tr>
+<td>Import Audio to Lane</td>
+<td>Pick a lane (1 to 13), then a file. Use this to <strong>replace</strong> what is already in a lane.</td>
+</tr>
+<tr>
+<td>Import MIDI Pattern...</td>
+<td>Turns a MIDI file into the 13-lane step pattern. See the MIDI section.</td>
+</tr>
+<tr>
+<td>Save (Ctrl+S)</td>
+<td>Saves the project. The first time, it asks for a name.</td>
+</tr>
+<tr>
+<td>Save As... (Ctrl+Shift+S)</td>
+<td>Saves a copy under a new name.</td>
+</tr>
+<tr>
+<td>Export WAV... (Ctrl+E)</td>
+<td>Same as the EXPORT button.</td>
+</tr>
+<tr>
+<td>Audio / MIDI Settings...</td>
+<td>Choose your sound card or headphones output, buffer size, sample rate and MIDI keyboards.</td>
+</tr>
+<tr>
+<td>Quit</td>
+<td>Closes the app.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edit menu</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear Pattern</td>
+<td>Turns off every lit step on the Sequencer. Samples stay loaded.</td>
+</tr>
+<tr>
+<td>Clear All Samples</td>
+<td>Empties all 13 lanes.</td>
+</tr>
+<tr>
+<td>Reset Mixer</td>
+<td>Puts every lane's gain, pan, tune, mute, solo, choke and mode back to default.</td>
+</tr>
+<tr>
+<td>Reset Master Bus</td>
+<td>Puts the master EQ, compressor, limiter and drive back to default.</td>
+</tr>
+<tr>
+<td>Cancel MIDI Learn</td>
+<td>Stops a MIDI Learn that is waiting (Esc does the same).</td>
+</tr>
+<tr>
+<td>Clear All MIDI Mappings</td>
+<td>Removes every hardware-knob link you set up with MIDI Learn.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Studio menu:</strong> jump to Mixer, Sequencer, Master Bus, Analyzer, Insert Rack, Suno Fix, Beat Forge or Song Forge; Maximise / Restore; User Manual (opens this manual in your web browser, no internet needed); About (shows the version number). Press F1 anywhere in the app to open the manual. It is also in the Start menu as "Hybrid Studio 2.0 User Manual".</p>
+<p><strong>Keyboard shortcuts</strong></p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spacebar</td>
+<td>Play / stop</td>
+</tr>
+<tr>
+<td>1, 2, 3, 4, 5, 6, 7, 8</td>
+<td>Mixer, Sequencer, Master, Analyzer, Rack, SUNO FIX, BEAT FORGE, SONG FORGE page</td>
+</tr>
+<tr>
+<td>Ctrl+N / Ctrl+O</td>
+<td>New project / Open</td>
+</tr>
+<tr>
+<td>Ctrl+S / Ctrl+Shift+S</td>
+<td>Save / Save As</td>
+</tr>
+<tr>
+<td>Ctrl+E</td>
+<td>Export WAV</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Cancel MIDI Learn</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Open this user manual</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dragging and dropping:</strong> drop files anywhere on the window and they fill empty lanes. Drop one file onto a specific lane strip (Mixer) or row (Sequencer) to put it in that lane, replacing what was there.</p>
+<h2 id="transport-bar">Transport bar</h2>
+<p>The strip along the bottom (numbers 11 to 18 in the main-window picture) runs playback and shows the output.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Range</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLAY</td>
+<td>on / off</td>
+<td>Click to start from the top. Every STEM lane restarts together and the sequencer starts at step 1. The button stays lit while playing.</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>button</td>
+<td>Stops playback. Sounds still ringing fade out quickly instead of cutting off.</td>
+</tr>
+<tr>
+<td>LOOP</td>
+<td>on / off</td>
+<td>Lit blue = the song repeats. When the <strong>longest STEM lane</strong> reaches its end, everything jumps back to the start on the exact sample, with no gap and no need to press PLAY again. It is saved with the project. It has no effect on Export, and it does nothing when you only have a drum pattern (the pattern already repeats).</td>
+</tr>
+<tr>
+<td>EXPORT</td>
+<td>button</td>
+<td>Opens the export window. See <em>Exporting a WAV</em>.</td>
+</tr>
+<tr>
+<td>BPM</td>
+<td>40 to 240 (default 120)</td>
+<td>Drag up/down. Sets the speed of the step sequencer. STEM lanes always play at their own speed; BPM does not stretch them.</td>
+</tr>
+<tr>
+<td>SWING</td>
+<td>50% to 75% (default 50%)</td>
+<td>Drag up/down. 50% is straight; higher values delay every second 16th note for a shuffle. Affects the step sequencer only.</td>
+</tr>
+<tr>
+<td>MASTER OUT</td>
+<td>display</td>
+<td>Scrolling waveform of what you hear.</td>
+</tr>
+<tr>
+<td>Correlation bar</td>
+<td>-1 to +1</td>
+<td>Stereo check. Most mixes sit between 0 and +1. Spending time below 0 means part of the mix cancels in mono.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Knob tips that work everywhere in the app:</strong> drag a knob up/down to turn it; type nothing, just drag. <strong>Right-click</strong> any knob, slider, button or menu box for <strong>MIDI Learn</strong>, <strong>Clear MIDI Mapping</strong> and <strong>Reset to Default</strong>. Double-clicking does <strong>not</strong> reset a knob; use the right-click menu.</p>
+<h2 id="mixer-page">Mixer page</h2>
+<p>The Mixer has 13 identical lane strips, one per lane. Lanes 1 to 8 below hold a Beat Forge beat printed to lanes. This close-up shows lanes 1 to 5; the numbers are on lane 3 (BF Hats).</p>
+<figure><a href="img/mixer-strip.jpg" target="_blank"><img src="img/mixer-strip.jpg" alt="Mixer lane strips with numbered callouts" loading="lazy"></a><figcaption>Mixer lane strips with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lane number</td>
+<td>01 to 13</td>
+<td>Which lane this is. MIDI note 36 (C1) plays lane 1 up to note 48 (C2) for lane 13. The strip glows amber when you drag a file over it.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Name button</td>
+<td></td>
+<td>Shows the file name (or LANE n when empty). Click for a menu: <strong>Load Sample...</strong>, <strong>Clear Sample</strong>, <strong>Audition</strong> (plays the sound once).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mode: SEQ / STEM</td>
+<td></td>
+<td><strong>STEM</strong> = plays the whole file from the top when you press PLAY, like a track in a normal DAW. <strong>SEQ</strong> = plays the sound only on lit steps in the Sequencer (for one-shots: kicks, snares, claps). Files over 8 s switch to STEM automatically when loaded.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CHOKE</td>
+<td>-, 1, 2, 3, 4</td>
+<td>Lanes in the same choke group cut each other off: when one plays, the others in its group stop (open/closed hi-hat). "-" means no group.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TUNE</td>
+<td>-24 to +24 semitones</td>
+<td>Pitch up or down. On a STEM lane it changes speed and pitch together, like a turntable, so the song gets shorter or longer.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PAN</td>
+<td>-1 (left) to +1 (right)</td>
+<td>Places the lane in the stereo field. 0 = centre.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>GAIN fader</td>
+<td>-60 to +12 dB</td>
+<td>Lane volume. 0 dB = the file as it is.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Lane meter</td>
+<td></td>
+<td>Live level of this lane.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>M (mute)</td>
+<td>on / off</td>
+<td>Silences the lane (lit red).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>S (solo)</td>
+<td>on / off</td>
+<td>Plays only soloed lanes (lit gold). Solo several lanes to hear them together.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tip:</strong> right-click any of these controls for MIDI Learn or Reset to Default. <strong>Edit &gt; Reset Mixer</strong> resets all 13 strips at once.</p>
+<h2 id="sequencer-page">Sequencer page</h2>
+<p>The Sequencer is a 13-row by 32-step drum grid: one row per lane, 32 sixteenth-notes = 2 bars that repeat while PLAY is on. It plays lanes set to <strong>SEQ</strong> at the BPM and SWING on the transport bar.</p>
+<figure><a href="img/sequencer.jpg" target="_blank"><img src="img/sequencer.jpg" alt="Sequencer grid with numbered callouts" loading="lazy"></a><figcaption>Sequencer grid with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Row label</td>
+<td>Lane number and sample name. <strong>Left-click</strong> = hear the sound once. <strong>Right-click</strong> = row menu (below). Drop an audio file here to load it into that lane.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Step</td>
+<td><strong>Click</strong> to light or unlight a step. <strong>Click and drag</strong> across the row to paint many steps at once (it paints whichever way the first click went). Amber steps fall on the beat (steps 1, 5, 9...); blue steps are in between. A white outline moving across the grid is the playhead.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>STEM row</td>
+<td>Rows in STEM mode are greyed out and marked <strong>[STEM]</strong>: those lanes play straight through and ignore the steps. Switch the lane to SEQ on the Mixer page to use steps.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Row menu (right-click a row label):</strong> Load Sample..., Clear Sample, Clear Steps, Fill Every 4 (four on the floor), Fill Every 2 (eighth notes), Fill All, Invert (lit steps go dark and dark steps light).</p>
+<p>The grid's alternating shading marks each group of four steps (one beat). <strong>Edit &gt; Clear Pattern</strong> empties every row; <strong>File &gt; Import MIDI Pattern</strong> fills the grid from a MIDI file.</p>
+<h2 id="master-page">Master page</h2>
+<p>The Master page is the final polish on the whole mix. Sound flows: all lanes → Rack slots 1 to 8 → <strong>EQ → Compressor → Drive → Limiter → Micro-Clipper</strong> → your speakers and exports.</p>
+<figure><a href="img/master.jpg" target="_blank"><img src="img/master.jpg" alt="Master page with numbered callouts" loading="lazy"></a><figcaption>Master page with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PARAMETRIC EQ</td>
+<td>Four-band tone control for the whole mix (knobs below).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>EQ curve</td>
+<td>Live picture of what the EQ is doing. Above the centre line = boosted, below = cut.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EQ BYPASS</td>
+<td>Lit = EQ switched off, so you can compare before and after.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BUS COMPRESSOR</td>
+<td>Glues the mix together by turning loud moments down (knobs below).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Compressor meter</td>
+<td>Orange bar = how much the compressor is turning down right now.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>BRICKWALL LIMITER</td>
+<td>Stops the output from ever going over the CEILING.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1Fs MICRO-CLIPPER</td>
+<td>Shaves the very tips off peaks for extra loudness. Off by default.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Clipper ON</td>
+<td>Lit green = micro-clipper on.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Curve</td>
+<td><strong>Hard</strong> = flat cut at the ceiling (loudest, can sound edgy). <strong>Soft</strong> = rounded (smoother).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Oversampling</td>
+<td><strong>1x</strong> (no delay), <strong>2x IIR</strong> (default) or <strong>4x IIR</strong>. Higher is cleaner on highs and costs a little more CPU.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>EQ knobs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Range</th>
+<th>Default</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOW HZ / LOW dB</td>
+<td>20 to 500 Hz / -18 to +18 dB</td>
+<td>80 Hz / 0</td>
+<td>Shelf: raises or lowers everything below the frequency (bass weight).</td>
+</tr>
+<tr>
+<td>MID1 HZ / dB / Q</td>
+<td>60 to 4,000 Hz / ±18 dB / 0.2 to 10</td>
+<td>400 Hz / 0 / 0.707</td>
+<td>Bell: boosts or cuts around one frequency. Q = width (low Q wide, high Q narrow). Cutting 250 to 500 Hz clears mud.</td>
+</tr>
+<tr>
+<td>MID2 HZ / dB / Q</td>
+<td>500 to 16,000 Hz / ±18 dB / 0.2 to 10</td>
+<td>3,000 Hz / 0 / 0.707</td>
+<td>Second bell, for presence (2 to 5 kHz) or harshness.</td>
+</tr>
+<tr>
+<td>HIGH HZ / HIGH dB</td>
+<td>2,000 to 20,000 Hz / ±18 dB</td>
+<td>10,000 Hz / 0</td>
+<td>Shelf: air and brightness above the frequency.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compressor knobs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Range</th>
+<th>Default</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>THRESH</td>
+<td>-60 to 0 dB</td>
+<td>-12 dB</td>
+<td>Level where compression starts. Lower = more compression.</td>
+</tr>
+<tr>
+<td>RATIO</td>
+<td>1:1 to 20:1</td>
+<td>2:1</td>
+<td>How hard it turns down above the threshold. 2:1 to 4:1 for gluing a mix.</td>
+</tr>
+<tr>
+<td>ATTACK</td>
+<td>0.1 to 100 ms</td>
+<td>10 ms</td>
+<td>How fast it reacts. Slower lets drum hits punch through.</td>
+</tr>
+<tr>
+<td>RELEASE</td>
+<td>10 to 1,000 ms</td>
+<td>120 ms</td>
+<td>How fast it lets go.</td>
+</tr>
+<tr>
+<td>KNEE</td>
+<td>0 to 24 dB</td>
+<td>6 dB</td>
+<td>0 = sudden; higher = gradual, gentler start.</td>
+</tr>
+<tr>
+<td>MAKEUP</td>
+<td>0 to 24 dB</td>
+<td>0 dB</td>
+<td>Turns the result back up.</td>
+</tr>
+<tr>
+<td>MIX</td>
+<td>0 to 100%</td>
+<td>100%</td>
+<td>Blend with the uncompressed mix (parallel compression).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limiter knobs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Range</th>
+<th>Default</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRIVE</td>
+<td>-12 to +24 dB</td>
+<td>0 dB</td>
+<td>Pushes the mix into the limiter: this is your main loudness knob. Watch LIM on the output readout; 1 to 3 dB is usually clean.</td>
+</tr>
+<tr>
+<td>CEILING</td>
+<td>-12 to 0 dB</td>
+<td>-0.3 dB</td>
+<td>The highest the output can ever go. -0.3 to -1 dB is safe for streaming.</td>
+</tr>
+<tr>
+<td>RELEASE</td>
+<td>1 to 1,000 ms</td>
+<td>80 ms</td>
+<td>Recovery speed. Too short can distort; too long sounds squashed.</td>
+</tr>
+</tbody>
+</table>
+<p>The limiter's BYPASS turns off limiting, but the sound still passes through it with the same small delay, so timing never jumps.</p>
+<p><strong>Micro-clipper knobs:</strong> DRIVE (0 to 12 dB, default 0) pushes peaks into the clipper; CEILING (-6 to 0 dB, default -0.1) is where it clips. The meter on the right shows how much is being clipped (also shown as CLIP on the output readout).</p>
+<h2 id="analyzer-page">Analyzer page</h2>
+<p>The Analyzer only shows information; it has nothing to adjust. All five displays show the final master output.</p>
+<figure><a href="img/analyzer.jpg" target="_blank"><img src="img/analyzer.jpg" alt="Analyzer page with numbered callouts" loading="lazy"></a><figcaption>Analyzer page with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Display</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SPECTRUM</td>
+<td>Loudness of each frequency right now. Bass on the left, treble on the right. A big hump on the left = heavy low end; a steep drop on the right = a dull mix.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SPECTROGRAM</td>
+<td>The spectrum over time, scrolling sideways. Low notes at the bottom, highs at the top; brighter colour = louder. Good for spotting a frequency that rings all song long.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>WAVEFORM</td>
+<td>The output's shape over the last few seconds. Flat tops mean heavy limiting.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PHASE</td>
+<td>Stereo picture. A vertical line = mono; a wide cloud = wide stereo; a cloud leaning sideways = louder on one side.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Correlation</td>
+<td>Same as the bar on the transport: toward +1 is safe in mono, below 0 means left and right are cancelling.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rack-page">Rack page</h2>
+<p>The Rack is where plugins go. It has 8 slots on the master bus. Sound runs through slot 1, then 2, down to 8, and then into the Master page's EQ. In the picture, the <strong>All-In-One Rescue (Full)</strong> Suno chain is loaded; the numbers are on slot 2 and on the new buttons at the top.</p>
+<figure><a href="img/rack.jpg" target="_blank"><img src="img/rack.jpg" alt="Rack page with numbered callouts" loading="lazy"></a><figcaption>Rack page with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SLOT number</td>
+<td>Position in the chain. Slot 1 is processed first.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Plugin picker</td>
+<td>Click and choose a plugin, or <strong>- Empty -</strong> to remove it. Each plugin can sit in only one slot: picking one that is already in another slot <strong>moves</strong> it here. Swapping is smooth (a 5 ms crossfade, no click).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OPEN</td>
+<td>Opens the plugin's own window with all its controls.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BYPASS</td>
+<td>Lit red = the plugin is switched off but stays in its slot. Handy for before/after.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Info</td>
+<td>Shows "in / out", plus the plugin's delay in samples if it adds any (for example oversampling, lookahead, the spectral and pitch plugins, convolution). The app compensates that delay automatically, so everything stays in time.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>In meter</td>
+<td>Level going into this plugin.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Out meter</td>
+<td>Level coming out. If out is much quieter or louder than in, check the plugin's Output knob.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>SUNO REPAIR / CHAIN PRESETS</td>
+<td>Opens the chain preset menu: a complete rack (which plugin in which slot, plus every setting) in one click. 99 chains for Suno full songs and every Suno stem type. Loading one <strong>replaces all 8 slots</strong> and resets the plugins it uses; plugins it does not use keep their settings. See "Suno repair presets" below.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CLEAR RACK</td>
+<td>Empties all 8 slots. The plugins keep their settings, so picking one again brings it back as it was.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Info line</td>
+<td>After loading a chain, shows its name and what it fixes.</td>
+</tr>
+</tbody>
+</table>
+<p>Which slots hold which plugins is saved with your project.</p>
+<h2 id="suno-repair-presets">Suno repair presets</h2>
+<p>Suno songs and stems come out of an AI audio codec, not a microphone, and they share a set of known problems. The <strong>SUNO REPAIR / CHAIN PRESETS</strong> button on the Rack page loads a complete repair chain for each one: 99 chains, plus 30 single-plugin <strong>Suno:</strong> presets inside four plugins. Every chain was run on a real Suno song and its stems ("No Brakes on This Trip") and measured to check that it works mainly on its problem area. That song has no keys, strings, brass or FX stems, so those presets were measured on its guitar stem.</p>
+<h3 id="what-goes-wrong-in-suno-audio-and-which-preset-handles-it">What goes wrong in Suno audio, and which preset handles it</h3>
+<table>
+<thead>
+<tr>
+<th>What you hear</th>
+<th>Where it lives</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glassy, metallic, "shimmering" hats and cymbals</td>
+<td>6 - 14 kHz, mostly in the stereo sides</td>
+<td>Cymbal Shimmer Fix; on a drum stem, Drums Cymbal Fix</td>
+</tr>
+<tr>
+<td>Robotic, tinny or ringing voice</td>
+<td>2.5 - 5 kHz narrow peaks</td>
+<td>Metallic Vocal Ring Fix; on a vocal stem, Vocal Metallic / Robotic Fix</td>
+</tr>
+<tr>
+<td>Grainy fizz, sizzle or steady hiss on top</td>
+<td>above 8 kHz; hiss is broadband</td>
+<td>Hiss &amp; Fizz Cleanup</td>
+</tr>
+<tr>
+<td>Watery, swirling, "underwater" pads, piano, strings, guitars</td>
+<td>the stereo side channel, mids and highs</td>
+<td>Watery / Phasey Stereo Fix; Piano / Strings / Guitar Underwater Fix</td>
+</tr>
+<tr>
+<td>Muddy, boomy, boxy low end</td>
+<td>150 - 500 Hz, plus rumble under 35 Hz</td>
+<td>Mud &amp; Boom Cleanup</td>
+</tr>
+<tr>
+<td>Washed-out reverb and echoes, tails smearing into the next hit</td>
+<td>time, not frequency</td>
+<td>Reverb Wash Tamer; Vocal De-Reverb; Drums De-Reverb</td>
+</tr>
+<tr>
+<td>Soft, smeared drum hits</td>
+<td>the attack of each hit</td>
+<td>Punch Restore; Drums Punch Restore</td>
+</tr>
+<tr>
+<td>Crackle and flat-topped peaks (the export clips at 0 dBFS)</td>
+<td>peaks</td>
+<td>Clipped Export Repair</td>
+</tr>
+<tr>
+<td>Chorus gets painful when everything is loud</td>
+<td>2.5 - 10 kHz, only in loud parts</td>
+<td>Harsh Chorus Tamer</td>
+</tr>
+<tr>
+<td>Thin, hollow vocal or snare body</td>
+<td>mids</td>
+<td>Hollow Mids Fill</td>
+</tr>
+<tr>
+<td>Instruments leaking into a stem (bleed)</td>
+<td>between phrases and hits</td>
+<td>Vocal Bleed Gate, Guitar Bleed Gate, Bass Bleed Remove</td>
+</tr>
+<tr>
+<td>Ghost vocals left in the instrumental</td>
+<td>1 - 4 kHz</td>
+<td>Instrumental: Vocal Bleed Pocket</td>
+</tr>
+<tr>
+<td>Don't know where to start</td>
+<td></td>
+<td>All-In-One Rescue (Gentle)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-use-them-well">How to use them well</h3>
+<ul>
+<li><strong>Light, Medium, Strong:</strong> most full-song presets come in three strengths. Start Light. Move up only if the problem is still there.</li>
+<li><strong>Compare fairly.</strong> Use BYPASS on a slot, or put <strong>Delta Monitor</strong> in an empty slot to hear exactly what is being removed. If you can hear melody or words in what is removed, go one strength lower.</li>
+<li><strong>Stems, one at a time.</strong> The Rack sits on the master bus, so it processes everything you hear. Load or solo one stem, load its Suno Stem preset, export the cleaned stem, and repeat for the next stem.</li>
+<li><strong>Everything stays adjustable.</strong> A chain only sets the plugins up; open any slot and tweak it. A plugin's preset box shows "Chain: (name)" after a chain loads it.</li>
+<li><strong>What presets cannot fix:</strong> pitch wobble, warbling words and vocoder-like voices are baked into the generated audio. Regenerate that section in Suno, or fix single notes with the Pitch / Formant Processor. Missing high frequencies cannot be brought back by EQ.</li>
+<li><strong>Loudness:</strong> Suno exports are often loud and peak at 0 dBFS. After repair, use Streaming Prep and set the limiter CEILING to -1.0 dB.</li>
+</ul>
+<h3 id="the-full-list">The full list</h3>
+<p>Presets marked (Light / Medium / Strong) are three menu entries with the same plugins at increasing strength.</p>
+<h3 id="suno-full-song-wav">Suno Full Song (WAV)</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master Clean (Light / Medium / Strong)</td>
+<td>Clip repair, rumble cut, shimmer and fizz control, side-high tame, glue, loudness meter.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Cymbal Shimmer Fix (Light / Medium / Strong)</td>
+<td>Metallic, glassy hats and cymbals: dynamic 6-9 kHz and 10-14 kHz cuts, spectral High mode, narrower top band.</td>
+<td>Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Multiband Imager, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Metallic Vocal Ring Fix (Light / Medium / Strong)</td>
+<td>Robotic or tinny ring on the voice: Vocal-mode suppression 800 Hz - 8 kHz plus a dynamic 3.2 kHz cut.</td>
+<td>Dynamic Resonance Suppressor, Dynamic EQ Eight, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Hiss &amp; Fizz Cleanup (Light / Medium / Strong)</td>
+<td>Grainy codec top end and steady hiss: high-band control above 6 kHz, quiet-part expander, tape HF masking.</td>
+<td>Smart Gate / Expander, Multiband Dynamics, Dynamic Resonance Suppressor, Tape Machine, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Watery / Phasey Stereo Fix (Light / Medium / Strong)</td>
+<td>Swirling, underwater movement on pads and sustains: side highs down, narrower high mids and highs, mono lows.</td>
+<td>Mid/Side EQ, Multiband Imager, Dynamic Resonance Suppressor, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Mud &amp; Boom Cleanup (Light / Medium / Strong)</td>
+<td>Thick 150-500 Hz build-up and loose low end: rumble cut, static mud dip, dynamic boom control, mono bass.</td>
+<td>DC / Subsonic Cleaner, Dynamic EQ Eight, Dynamic Resonance Suppressor, Stereo Phase Lab, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Reverb Wash Tamer (Light / Medium / Strong)</td>
+<td>Washed-out tails and echoes smearing into the next hit: shorter sustain, quiet-tail expander.</td>
+<td>Transient Architect, Smart Gate / Expander, Mid/Side EQ, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Punch Restore (Light / Medium / Strong)</td>
+<td>Soft, smeared drum attacks: more attack, a little less sustain, glue that lets transients through.</td>
+<td>Transient Architect, Dynamic EQ Eight, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Clipped Export Repair (Light / Medium / Strong)</td>
+<td>Flat-topped 0 dBFS peaks and crackle: clip repair first, then the harsh distortion edge is softened.</td>
+<td>Clip Repair, Dynamic Resonance Suppressor, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Harsh Chorus Tamer (Light / Medium / Strong)</td>
+<td>Choruses that turn painful when everything gets loud: dynamic 2.5-5 kHz and cymbal control, high-band compression.</td>
+<td>Dynamic EQ Eight, Multiband Dynamics, Dynamic Resonance Suppressor, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Hollow Mids Fill (Light / Medium / Strong)</td>
+<td>Thin vocal and snare body: mild mid harmonics and tape density, mud kept under control.</td>
+<td>Dynamic EQ Eight, Exciter, Tape Machine, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>All-In-One Rescue (Gentle)</td>
+<td>Every common Suno problem at a light touch. Start here on a new song.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Transient Architect, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>All-In-One Rescue (Full)</td>
+<td>Medium repair of clipping, shimmer, ring, mud, watery sides and reverb wash.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Transient Architect, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>All-In-One Rescue (Max)</td>
+<td>Heavy repair for badly damaged exports. Check SOLO DELTA / Delta Monitor so music is not removed.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Transient Architect, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Streaming Prep (after repair)</td>
+<td>Final polish for a cleaned song: rumble cut, gentle glue, side-high tame, loudness meter. Set the limiter ceiling to -1.0 dB.</td>
+<td>DC / Subsonic Cleaner, Mid/Side EQ, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Mono Compatibility Check</td>
+<td>Folds the mix to mono so phasey Suno sides and cancelling parts can be heard. Monitor only - clear before export.</td>
+<td>Stereo Phase Lab, Loudness / Metering Lab</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-full-song-by-genre">Suno Full Song by Genre</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trap / Hip-Hop</td>
+<td>Big mono 808, tight hats, clear vocal.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Stereo Phase Lab, Mid/Side EQ, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Pop</td>
+<td>Bright but smooth vocal-led mix.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Multiband Dynamics, Exciter, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Rock / Metal</td>
+<td>Dense guitars and crashes: strong cymbal control, keep the midrange bite.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Country / Folk / Acoustic</td>
+<td>Natural acoustic tone: gentle shimmer and wash control, warm tape.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Transient Architect, Mid/Side EQ, Tape Machine, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>EDM / Dance</td>
+<td>Wide synths, mono kick and bass, controlled fizz.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Stereo Phase Lab, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>R&amp;B / Soul</td>
+<td>Silky vocal, warm low end, smooth highs.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Stereo Phase Lab, Tape Machine, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Gospel / Choir</td>
+<td>Large vocal stacks and room: ring control, wash tamer, side highs down.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Transient Architect, Mid/Side EQ, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Lo-Fi / Chill</td>
+<td>Hide the digital edge: more tape HF loss, softer highs, gentle wash control.</td>
+<td>DC / Subsonic Cleaner, Multiband Dynamics, Transient Architect, Tape Machine, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Cinematic / Orchestral</td>
+<td>Strings and big reverbs: watery side fix, wash tamer, keep dynamics.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Mid/Side EQ, Multiband Imager, Transient Architect, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Spoken Word / Poetry</td>
+<td>Voice-first: ring and mouth-click control, reverb wash down, music bed kept steady.</td>
+<td>DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Breath / Mouth Control, Transient Architect, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Outlaw Country / Southern Rock</td>
+<td>Grit kept, glassy cymbals and fizz removed, warm tape.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Tape Machine, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Pop Trap</td>
+<td>Clean pop vocal over 808 and hats.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Stereo Phase Lab, Mid/Side EQ, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-instrumental-2-stem">Suno Instrumental (2-stem)</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrumental Clean (Light / Medium / Strong)</td>
+<td>Music-only stem: rumble, shimmer, mud, watery sides and glue.</td>
+<td>Clip Repair, DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Stereo Phase Lab, Multiband Dynamics, Loudness / Metering Lab</td>
+</tr>
+<tr>
+<td>Instrumental: Vocal Bleed Pocket</td>
+<td>Leftover vocal ghosts in the instrumental: dynamic dip at 1-4 kHz when they appear.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Loudness / Metering Lab</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-lead-vocal">Suno Stem: Lead Vocal</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vocal Clean (Light / Medium / Strong)</td>
+<td>Low cut, metallic ring and sibilant static, clicks and pops, level riding.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Breath / Mouth Control, Plosive Control, Vocal Rider</td>
+</tr>
+<tr>
+<td>Vocal De-Reverb (Light / Medium / Strong)</td>
+<td>Baked-in reverb and echo on the vocal stem: tails shortened and pushed down between phrases.</td>
+<td>Dynamic EQ Eight, Transient Architect, Smart Gate / Expander, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Vocal De-Reverb + Clean Plate</td>
+<td>Strong de-reverb, then a short clean plate so the voice is not bone dry.</td>
+<td>Dynamic EQ Eight, Transient Architect, Smart Gate / Expander, Dynamic Resonance Suppressor, Algorithmic Reverb</td>
+</tr>
+<tr>
+<td>Vocal Metallic / Robotic Fix</td>
+<td>Strong Vocal-mode suppression plus three dynamic ring cuts (2.5, 3.6, 5.2 kHz).</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Tape Machine</td>
+</tr>
+<tr>
+<td>Vocal Bleed Gate</td>
+<td>Instrument bleed between vocal phrases: gate keyed above 150 Hz, gentle closed level.</td>
+<td>Dynamic EQ Eight, Smart Gate / Expander, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Vocal Clicks &amp; Crackle</td>
+<td>Digital crackle and clicks on consonants: strong mouth-click removal and high-band smoothing.</td>
+<td>Dynamic EQ Eight, Breath / Mouth Control, Clip Repair, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Rap Vocal Stem</td>
+<td>Upfront rap vocal: tight low cut, ring control, pops and clicks, steady level.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Breath / Mouth Control, Plosive Control, Transient Architect, Vocal Rider</td>
+</tr>
+<tr>
+<td>Sung Ballad Stem</td>
+<td>Smooth sung lead: gentle ring control, breaths kept natural, light wash reduction.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Breath / Mouth Control, Transient Architect, Vocal Rider</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-backing-vocals">Suno Stem: Backing Vocals</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backing Vocals Clean</td>
+<td>Low cut, ring and sibilance control, slightly wider.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Multiband Imager</td>
+</tr>
+<tr>
+<td>Backing Vocals De-Reverb</td>
+<td>Shorter tails so stacks stop smearing the lead.</td>
+<td>Dynamic EQ Eight, Transient Architect, Smart Gate / Expander, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Backing Vocals Tuck</td>
+<td>Darker and narrower in the mids so the lead sits on top.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Multiband Imager</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-drums">Suno Stem: Drums</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drums Cymbal Fix (Light / Medium / Strong)</td>
+<td>Metallic hats, rides and crashes on the drum stem.</td>
+<td>Dynamic Resonance Suppressor, Dynamic EQ Eight, Mid/Side EQ, Multiband Imager</td>
+</tr>
+<tr>
+<td>Drums Punch Restore</td>
+<td>Soft, smeared kick and snare: more attack, shorter ring, rumble removed.</td>
+<td>DC / Subsonic Cleaner, Transient Architect, Dynamic EQ Eight, Stereo Phase Lab</td>
+</tr>
+<tr>
+<td>Drums De-Reverb</td>
+<td>Washed drum room and echo: short sustain and an expander between hits.</td>
+<td>Transient Architect, Smart Gate / Expander, Dynamic EQ Eight</td>
+</tr>
+<tr>
+<td>Drums Full Clean</td>
+<td>Cymbal fix, punch, wash control and drum glue together.</td>
+<td>DC / Subsonic Cleaner, Dynamic Resonance Suppressor, Dynamic EQ Eight, Transient Architect, Mid/Side EQ, Stereo Phase Lab, Multiband Dynamics</td>
+</tr>
+<tr>
+<td>Drums Kick &amp; Snare Focus</td>
+<td>Pulls the cymbal wash down and lifts kick and snare body.</td>
+<td>Dynamic EQ Eight, Transient Architect, Stereo Phase Lab</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-percussion">Suno Stem: Percussion</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percussion Clean</td>
+<td>Low cut, shimmer control, a little more attack.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Transient Architect</td>
+</tr>
+<tr>
+<td>Percussion Shimmer Fix</td>
+<td>Strong metallic sheen on shakers, tambourines and claps.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Mid/Side EQ, Multiband Imager</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-bass">Suno Stem: Bass</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bass Clean</td>
+<td>Rumble cut, mud dip, fizz and cymbal bleed removed above 5 kHz, mono low end.</td>
+<td>DC / Subsonic Cleaner, Dynamic EQ Eight, Stereo Phase Lab, Multiband Dynamics</td>
+</tr>
+<tr>
+<td>Bass Mono &amp; Tight</td>
+<td>Fully mono bass with controlled boom.</td>
+<td>DC / Subsonic Cleaner, Stereo Phase Lab, Dynamic EQ Eight</td>
+</tr>
+<tr>
+<td>Bass Sub Rumble Fix</td>
+<td>Inaudible sub energy and DC that eat headroom.</td>
+<td>DC / Subsonic Cleaner, Dynamic EQ Eight, Stereo Phase Lab</td>
+</tr>
+<tr>
+<td>Bass Bleed Remove</td>
+<td>Drum and vocal bleed in the bass stem: low-pass at 3 kHz and a gate between notes.</td>
+<td>DC / Subsonic Cleaner, Dynamic EQ Eight, Smart Gate / Expander, Stereo Phase Lab</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-guitar">Suno Stem: Guitar</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guitar Clean</td>
+<td>Low cut, mud dip, fizz and shimmer control.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Guitar Underwater / Phasey Fix</td>
+<td>Watery, chorus-like smear on strummed or picked guitar.</td>
+<td>Dynamic EQ Eight, Mid/Side EQ, Multiband Imager, Transient Architect, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Guitar Bleed Gate</td>
+<td>Vocal or drum bleed between guitar phrases.</td>
+<td>Dynamic EQ Eight, Smart Gate / Expander, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Acoustic Guitar Sparkle Fix</td>
+<td>Glassy string noise and metallic shimmer on acoustic guitar.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Tape Machine</td>
+</tr>
+<tr>
+<td>Electric Guitar Fizz Fix</td>
+<td>Harsh digital fizz on distorted guitar: 3-8 kHz control, high band smoothing, darker top.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Multiband Dynamics</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-keys-piano">Suno Stem: Keys / Piano</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys / Piano Clean</td>
+<td>Low cut, mud dip, gentle shimmer control.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Mid/Side EQ</td>
+</tr>
+<tr>
+<td>Piano Underwater Fix</td>
+<td>Watery, warbling piano sustain: side highs down, narrower image, attack restored.</td>
+<td>Dynamic EQ Eight, Mid/Side EQ, Multiband Imager, Transient Architect, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Keys De-Reverb</td>
+<td>Shorter pedal and room wash.</td>
+<td>Dynamic EQ Eight, Transient Architect, Smart Gate / Expander</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-synth">Suno Stem: Synth</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synth Clean</td>
+<td>Low cut, mud dip, fizz above 6 kHz controlled.</td>
+<td>Dynamic EQ Eight, Multiband Dynamics, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Synth Fizz &amp; Grain Fix</td>
+<td>Grainy, aliased top end on leads and pads.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Multiband Dynamics, Tape Machine</td>
+</tr>
+<tr>
+<td>Synth Stereo Swirl Fix</td>
+<td>Phasey, swirling stereo on pads.</td>
+<td>Mid/Side EQ, Multiband Imager, Dynamic Resonance Suppressor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-strings">Suno Stem: Strings</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strings Clean</td>
+<td>Low cut, rosin-hiss control, gentle shimmer suppression.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Strings Underwater Fix</td>
+<td>Watery, vocoder-like strings: side highs down, narrower image, wash reduced.</td>
+<td>Dynamic EQ Eight, Mid/Side EQ, Multiband Imager, Transient Architect, Dynamic Resonance Suppressor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-brass-woodwinds">Suno Stem: Brass / Woodwinds</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brass / Woodwinds Clean</td>
+<td>Low cut, mud dip, gentle ring control.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Brass Harsh / Metallic Fix</td>
+<td>Buzzy, metallic brass edge at 1.5-5 kHz.</td>
+<td>Dynamic EQ Eight, Dynamic Resonance Suppressor, Tape Machine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-stem-fx-other">Suno Stem: FX / Other</h3>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Fixes</th>
+<th>Plugins (slot 1 to last)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FX / Other Clean</td>
+<td>Low cut, hiss expander, shimmer control.</td>
+<td>DC / Subsonic Cleaner, Smart Gate / Expander, Dynamic Resonance Suppressor</td>
+</tr>
+<tr>
+<td>Risers &amp; Sweeps Fizz Fix</td>
+<td>Noisy, grainy risers and sweeps.</td>
+<td>DC / Subsonic Cleaner, Multiband Dynamics, Dynamic Resonance Suppressor, Tape Machine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suno-presets-inside-single-plugins">Suno presets inside single plugins</h3>
+<p>Open the plugin and use its <strong>PRESETS</strong> button:</p>
+<ul>
+<li><strong>Dynamic Resonance Suppressor:</strong> Suno: Cymbal Shimmer, Suno: Cymbal Shimmer Strong, Suno: Metallic Vocal Ring, Suno: Codec Fizz &gt; 6 kHz, Suno: Whole Mix Gentle, Suno: Watery Sustains, Suno: Vocal Stem, Suno: Synth / Guitar Fizz, Suno: Boxy Low Mids</li>
+<li><strong>Dynamic EQ Eight:</strong> Suno: Cymbal Tame, Suno: Cymbal Tame Strong, Suno: Vocal Ring (dynamic), Suno: Mix Clean-Up, Suno: Harsh Chorus, Suno: Rumble + Mud, Suno: Vocal Stem, Suno: Bass Stem, Suno: Hats &amp; Sibilance</li>
+<li><strong>Multiband Dynamics:</strong> Suno: Master Glue, Suno: Fizz Control (&gt; 6 kHz), Suno: Fizz Control Strong, Suno: Drum Stem Glue, Suno: Vocal Stem Control, Suno: Bass Stem Control, Suno: Low-Mid Mud Control</li>
+<li><strong>Breath / Mouth Control:</strong> Suno: Vocal Clicks, Suno: Clicks + Crackle Strong, Suno: Rap Vocal Stem, Suno: Sung Vocal Stem, Suno: Breathy Hiss Tails</li>
+</ul>
+<h2 id="plugin-windows-what-they-all-share">Plugin windows: what they all share</h2>
+<p>Click <strong>OPEN</strong> on the Rack page to open a plugin in its own window. These rules apply to every plugin:</p>
+<ul>
+<li><strong>Turning knobs:</strong> drag up/down. The glowing box under each knob shows the exact value.</li>
+<li><strong>Buttons</strong> light up when on. Buttons in a pair or group (like GATE / EXPANDER) work like radio buttons: picking one turns the other off.</li>
+<li><strong>Right-click any control</strong> for MIDI Learn, Clear MIDI Mapping and Reset to Default.</li>
+<li><strong>INPUT and OUTPUT meters</strong> (left and right edges) show the level going in and coming out of that plugin.</li>
+<li><strong>BYPASS</strong> switches the plugin off without removing it, for a quick before/after. It is the same switch as BYPASS on the Rack page.</li>
+<li><strong>OUTPUT</strong> knob (most plugins): sets the plugin's volume, -24 to +12 dB. Use it to match the bypassed level so you judge the sound, not the loudness.</li>
+<li><strong>Resizing:</strong> drag a window corner. The window keeps its shape; it can be made from 836 to 3,344 pixels wide.</li>
+<li><strong>Closing:</strong> the X in the window's title bar, or CLOSE / BACK on plugins that have them. Closing a window doesn't remove the plugin; it keeps running in its slot.</li>
+<li><strong>Live displays</strong> move only while the plugin is playing audio, so press PLAY first.</li>
+<li><strong>Presets:</strong> plugins with a PRESETS button on their faceplate (Multiband Dynamics, Dynamic Resonance Suppressor, Dynamic EQ Eight, Breath / Mouth Control) have factory presets (including the <strong>Suno:</strong> presets), your own saved presets (Save, Save As, Delete), Reset to Defaults and Show Preset Folder. The other plugins have no preset button; their settings are saved inside your project.</li>
+</ul>
+<h2 id="the-31-plugins">The 31 plugins</h2>
+<p>All 31 plugins are built and working. Each picture was taken with a Beat Forge beat running through the plugin (the Time / Pitch Stretch picture shows the window before a clip is loaded). Each plugin's table matches its numbered callouts. Where a plugin has several identical strips (bands, taps or sample slots), only the first one is numbered.</p>
+<h3 id="01-transient-architect">01 Transient Architect</h3>
+<p>Shapes the punch and tail of sounds without using a threshold: it makes the hit of a drum harder or softer, and the ring after it longer or shorter. Use it on the mix to add snap or tame boomy decays. It adds no delay.</p>
+<figure><a href="img/plugin-01.jpg" target="_blank"><img src="img/plugin-01.jpg" alt="Transient Architect with numbered callouts" loading="lazy"></a><figcaption>Transient Architect with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ATTACK AMOUNT</td>
+<td>-100 to +100% (0)</td>
+<td>Plus = harder, punchier hits. Minus = softer hits.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SUSTAIN AMOUNT</td>
+<td>-100 to +100% (0)</td>
+<td>Plus = longer ring and more room. Minus = tighter, drier sound.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ATTACK TIME</td>
+<td>1 to 50 ms (10)</td>
+<td>How long the "hit" part lasts. Short = only the click; longer = the whole thump.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RECOVERY</td>
+<td>20 to 1,000 ms (150)</td>
+<td>How long the "tail" part is followed after each hit.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MIX</td>
+<td>0 to 100% (100)</td>
+<td>Blend between the original and the shaped sound.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Volume after shaping.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Transient analysis</td>
+<td>display</td>
+<td>The waveform passing through.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ATTACK REDUCTION</td>
+<td>readout, dB</td>
+<td>How many dB the attack shaping is adding or removing right now.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SUSTAIN REDUCTION</td>
+<td>readout, dB</td>
+<td>How many dB the sustain shaping is adding or removing right now.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch for before/after.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with ATTACK +20 to +40% on a dull mix, then lower OUTPUT if it got louder.</p>
+<h3 id="02-dynamic-resonance-suppressor">02 Dynamic Resonance Suppressor</h3>
+<p>Finds harsh, ringing frequencies while the music plays and turns down only those frequencies, only while they stick out. Use it on a mix that sounds piercing or boxy in places. It works on the whole spectrum at once (2048-point analysis) and treats left and right the same, so the stereo image never moves. It adds 2,047 samples (about 43 ms at 48 kHz) of delay, which the app compensates automatically.</p>
+<figure><a href="img/plugin-02.jpg" target="_blank"><img src="img/plugin-02.jpg" alt="Dynamic Resonance Suppressor with numbered callouts" loading="lazy"></a><figcaption>Dynamic Resonance Suppressor with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SENSITIVITY</td>
+<td>0 to 100% (50)</td>
+<td>How easily a frequency counts as a resonance. Higher = it reacts to smaller peaks.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LOW LIMIT</td>
+<td>20 to 12,000 Hz (100)</td>
+<td>Nothing below this frequency is touched. Set it to 4,000 Hz or higher to work on cymbals and fizz only.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HIGH LIMIT</td>
+<td>500 to 20,000 Hz (16,000)</td>
+<td>Nothing above this frequency is touched.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SELECTIVITY</td>
+<td>0 to 100% (50)</td>
+<td>High = only narrow, whistling peaks. Low = broader bumps too.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MAX REDUCTION</td>
+<td>0 to 24 dB (9)</td>
+<td>The most any frequency can be turned down.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ATTACK</td>
+<td>1 to 200 ms (10)</td>
+<td>How fast a resonance is pulled down when it appears.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RELEASE</td>
+<td>10 to 1,000 ms (120)</td>
+<td>How fast it comes back up when it goes away.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MIX</td>
+<td>0 to 100% (100)</td>
+<td>Blend between the original and the suppressed sound.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>BROAD / VOCAL / HIGH</td>
+<td>Broad, Vocal, High (Broad)</td>
+<td>BROAD works the same everywhere. VOCAL concentrates on 800 Hz to 8 kHz (half strength elsewhere). HIGH concentrates above 3 kHz.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SOLO DELTA</td>
+<td>on / off (off)</td>
+<td>Hear only what is being removed. Useful to check it is taking the harsh part and not the body.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch for before/after.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Live spectrum</td>
+<td>display</td>
+<td>The output's frequencies.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Spectrogram</td>
+<td>display</td>
+<td>The output's frequencies over the last 10 seconds as a heat map.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Delta</td>
+<td>display</td>
+<td>How many dB each frequency is being turned down right now (0 at the top, 24 dB at the bottom).</td>
+</tr>
+<tr>
+<td>16</td>
+<td>PRESETS</td>
+<td>menu</td>
+<td>Factory starting points (Vocal Harshness, Gentle Mix Bus, Boomy Low Mids, Sibilance / Air, Aggressive) and 9 <strong>Suno:</strong> presets (cymbal shimmer, metallic vocal ring, codec fizz, watery sustains and more), plus saving your own.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>REDUCTION dB</td>
+<td>meter</td>
+<td>The largest reduction happening right now, lighting left to right.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with the Vocal Harshness preset on a harsh vocal mix, press SOLO DELTA, and lower SENSITIVITY until you only hear the harsh whistle in the delta.</p>
+<h3 id="03-dynamic-eq-eight">03 Dynamic EQ Eight</h3>
+<p>An eight-band equalizer where any band can also react to the music: it can cut a frequency only when that frequency gets too loud, or lift it only when it is loud. With every gain at 0 and dynamics off it passes the sound unchanged. It adds no delay. The eight band strips are identical, so the picture numbers band 1 only.</p>
+<figure><a href="img/plugin-03.jpg" target="_blank"><img src="img/plugin-03.jpg" alt="Dynamic EQ Eight with numbered callouts" loading="lazy"></a><figcaption>Dynamic EQ Eight with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FREQ (each band)</td>
+<td>20 to 20,000 Hz (60, 150, 400, 1k, 2.5k, 5k, 8k, 14k)</td>
+<td>The band's frequency.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GAIN (each band)</td>
+<td>-18 to +18 dB (0)</td>
+<td>Boost or cut. Has no effect on Low Cut, High Cut and Notch.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Q (each band)</td>
+<td>0.1 to 10 (0.71)</td>
+<td>Width: low = wide, high = narrow.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BAND ON (each band)</td>
+<td>on / off (on)</td>
+<td>Turns this band on.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TYPE (each band)</td>
+<td>Bell, Low Shelf, High Shelf, Low Cut, High Cut, Notch</td>
+<td>The band's shape. Band 1 starts as Low Shelf, band 8 as High Shelf, the rest as Bell.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>BAND ONE ... BAND EIGHT</td>
+<td>choose one (band 1)</td>
+<td>Picks which band the SELECTED BAND DYNAMICS section below is editing.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>THRESHOLD</td>
+<td>-60 to 0 dB (-24)</td>
+<td>Level of the band's own frequencies above which the dynamics start to act.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MAX RANGE</td>
+<td>0 to 18 dB (6)</td>
+<td>The most the dynamics can move this band. 1 dB over the threshold moves it 1 dB.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ATTACK</td>
+<td>0.1 to 200 ms (10)</td>
+<td>How fast the band reacts when it gets loud.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>RELEASE</td>
+<td>5 to 2,000 ms (150)</td>
+<td>How fast it returns afterwards.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>DYNAMIC ON</td>
+<td>on / off (off)</td>
+<td>Turns the dynamics on for the selected band. Works on Bell and Shelf bands.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MODE</td>
+<td>Down, Up (Down)</td>
+<td>Down = turn the band down when loud (tames harshness or boom). Up = turn it up when loud (adds excitement).</td>
+</tr>
+<tr>
+<td>13</td>
+<td>GLOBAL OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>EQ curve</td>
+<td>display</td>
+<td>The total EQ curve, including what the dynamics are doing right now, over the live spectrum.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>PRESETS / SAVE</td>
+<td>menu</td>
+<td>Factory starting points (Vocal De-Harsh, Tame Boomy Low End, Kick / Bass Duck, Air Lift When Loud, Mud Cut + Clean Lows) and 9 <strong>Suno:</strong> presets (cymbal tame, vocal ring, harsh chorus, rumble + mud, vocal and bass stems and more). SAVE stores your own.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>To tame a harsh vocal only when it gets loud: pick a Bell band near 3 kHz, click its BAND button, turn DYNAMIC ON, and lower THRESHOLD until it starts to act.</p>
+<h3 id="04-multiband-dynamics">04 Multiband Dynamics</h3>
+<p>A compressor split into four frequency bands (Low, Low Mid, High Mid, High), so you can control boomy bass without touching the vocal, or tame harsh highs without dulling the kick. With nothing compressing, the four bands add back up to the original sound exactly. It adds no delay.</p>
+<figure><a href="img/plugin-04.jpg" target="_blank"><img src="img/plugin-04.jpg" alt="Multiband Dynamics with numbered callouts" loading="lazy"></a><figcaption>Multiband Dynamics with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LOW / MID</td>
+<td>20 to 1,000 Hz (120)</td>
+<td>Where the Low band ends and Low Mid begins.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MID / HIGH MID</td>
+<td>200 to 6,000 Hz (1,000)</td>
+<td>Where Low Mid ends and High Mid begins.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HIGH MID / HIGH</td>
+<td>1,000 to 16,000 Hz (5,000)</td>
+<td>Where High Mid ends and High begins.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MIX</td>
+<td>0 to 100% (100)</td>
+<td>Blend with the uncompressed sound (parallel compression).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUTPUT GAIN</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PRESETS</td>
+<td>menu</td>
+<td>Factory presets: Init, Gentle Glue, Mix Bus Control, Tight Low End, Vocal De-Harsh, Drum Bus Punch, Master Tame, and 7 <strong>Suno:</strong> presets (master glue, fizz control, drum, vocal and bass stem control, low-mid mud). Also save, load and delete your own. The box beside it shows the current preset; "*" means you changed it since loading.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GAIN REDUCTION HISTORY</td>
+<td>display</td>
+<td>How much each band has been turned down over the last few seconds.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>THRESHOLD</td>
+<td>-60 to 0 dB (-18)</td>
+<td>Level where this band starts compressing.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>RATIO</td>
+<td>1:1 to 20:1 (2:1)</td>
+<td>How hard this band is turned down above the threshold.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ATTACK</td>
+<td>0.1 to 200 ms (10)</td>
+<td>How fast the band reacts.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>RELEASE</td>
+<td>5 to 2,000 ms (150)</td>
+<td>How fast it lets go.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MAKEUP</td>
+<td>-12 to +24 dB (0)</td>
+<td>Turns the band back up (or down).</td>
+</tr>
+<tr>
+<td>14</td>
+<td>BAND ON</td>
+<td>on / off (on)</td>
+<td>Off = this band passes through untouched.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>SOLO</td>
+<td>on / off</td>
+<td>Hear only this band (solo several to hear them together). Great for finding where a problem lives.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Band gain-reduction meters</td>
+<td></td>
+<td>One per band row: how much that band is being turned down right now.</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers 9 to 15 are on the LOW row. The LOW MID, HIGH MID and HIGH rows have the same seven controls and work the same way, each on its own band. <strong>BACK</strong> and <strong>CLOSE</strong> at the top right close the window.</p>
+<h3 id="05-vocal-rider">05 Vocal Rider</h3>
+<p>Rides the level automatically, like a hand on the fader: it slowly turns quiet parts up and loud parts down towards your target, without compressing. It holds still in silence and breaths, so they are not pulled up. It adds no delay.</p>
+<figure><a href="img/plugin-05.jpg" target="_blank"><img src="img/plugin-05.jpg" alt="Vocal Rider with numbered callouts" loading="lazy"></a><figcaption>Vocal Rider with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SENSITIVITY</td>
+<td>-70 to -20 dB (-50)</td>
+<td>Noise floor: anything quieter than this is left alone (the rider holds its last position).</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TARGET</td>
+<td>-40 to -6 dB (-18)</td>
+<td>The level (RMS) the rider aims for.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MAX BOOST</td>
+<td>0 to 12 dB (6)</td>
+<td>The most it will turn something up.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MAX CUT</td>
+<td>0 to 12 dB (6)</td>
+<td>The most it will turn something down.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUTPUT GAIN</td>
+<td>-12 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GAIN RIDER fader</td>
+<td>-12 to +12 dB (0)</td>
+<td>Your own fader move, added on top of the automatic ride.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SLOW / FAST</td>
+<td>Slow, Fast (Slow)</td>
+<td>SLOW: 300 ms level reading and 500 ms glide, smooth. FAST: 50 ms and 100 ms, follows words closely.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Gain trace</td>
+<td>display</td>
+<td>Blue = the input level, orange = the gain the rider is applying (+/-12 dB scale).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ACTIVITY</td>
+<td>meter</td>
+<td>How hard the rider is working right now.</td>
+</tr>
+</tbody>
+</table>
+<p>Set TARGET to roughly where the vocal sits when it is right, then raise SENSITIVITY until breaths stop moving the orange line.</p>
+<h3 id="06-breath-mouth-control">06 Breath / Mouth Control</h3>
+<p>Turns down breaths and mouth noises (clicks, lip smacks) in a vocal. The two halves work separately. It looks 10 ms ahead (that delay is compensated) so it catches each noise from its start.</p>
+<figure><a href="img/plugin-06.jpg" target="_blank"><img src="img/plugin-06.jpg" alt="Breath / Mouth Control with numbered callouts" loading="lazy"></a><figcaption>Breath / Mouth Control with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BREATH DETECTION</td>
+<td>0 to 100% (50)</td>
+<td>How easily something counts as a breath. A breath is quiet compared with the singing and mostly high-frequency hiss.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BREATH REDUCTION</td>
+<td>0 to 30 dB (10)</td>
+<td>How much a breath is turned down.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BREATH LENGTH</td>
+<td>10 to 400 ms (80)</td>
+<td>How long the reduction is held after the breath ends.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MOUTH DETECTION</td>
+<td>0 to 100% (50)</td>
+<td>How easily a sudden tiny burst counts as a click.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MOUTH REDUCTION</td>
+<td>0 to 30 dB (12)</td>
+<td>How much a click is turned down (only above HIGH FOCUS).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MOUTH LENGTH</td>
+<td>0.5 to 10 ms (2)</td>
+<td>How long each click is turned down.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LOW FOCUS</td>
+<td>200 to 4,000 Hz (1,000)</td>
+<td>Breaths are judged by how much of their energy is above this frequency.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>HIGH FOCUS</td>
+<td>1,000 to 12,000 Hz (3,000)</td>
+<td>Clicks are looked for, and turned down, above this frequency.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0), 0.5 dB steps</td>
+<td>Final volume. Click the top half of the box to go up, the bottom half to go down.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>LISTEN (breaths)</td>
+<td>on / off (off)</td>
+<td>Hear only the breaths being removed.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>LISTEN (mouth)</td>
+<td>on / off (off)</td>
+<td>Hear only the clicks being removed.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch (there are two BYPASS buttons; both do the same).</td>
+</tr>
+<tr>
+<td>13</td>
+<td>PRESETS  &lt;  &gt;</td>
+<td>menu</td>
+<td>Factory starting points (Gentle Breath Tame, Podcast Clean, Heavy Breath Removal, Mouth Clicks Only, Rap Vocal) and 5 <strong>Suno:</strong> presets for vocal stem clicks and crackle. The arrows step through them.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Detection history</td>
+<td>display</td>
+<td>Blue = breaths found, orange spikes = clicks found.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Input readout</td>
+<td>dBFS</td>
+<td>Input peak level.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Output readout</td>
+<td>dBFS</td>
+<td>Output peak level.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>ATTENUATION dB</td>
+<td>meters</td>
+<td>How many dB breaths (left pair) and clicks (right pair) are being turned down.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>DETECTION INDICATOR</td>
+<td>meters</td>
+<td>Light up when a breath (left) or a click (right) is detected.</td>
+</tr>
+</tbody>
+</table>
+<p>Turn on LISTEN for breaths and raise BREATH DETECTION until you hear the breaths and nothing of the words, then turn LISTEN off.</p>
+<h3 id="07-plosive-control">07 Plosive Control</h3>
+<p>Removes "p" and "b" pops: the bursts of low-frequency air that hit a microphone. It splits the sound at FOCUS and only turns down the part below it, and only when that low part suddenly jumps far above the rest of the voice. It adds no delay.</p>
+<figure><a href="img/plugin-07.jpg" target="_blank"><img src="img/plugin-07.jpg" alt="Plosive Control with numbered callouts" loading="lazy"></a><figcaption>Plosive Control with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SENSITIVITY</td>
+<td>0 to 100% (50)</td>
+<td>How easily a low burst counts as a pop.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>REDUCTION</td>
+<td>0 to 24 dB (12)</td>
+<td>The most a pop is turned down.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ATTACK</td>
+<td>0.1 to 20 ms (1)</td>
+<td>How fast it reacts.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RELEASE</td>
+<td>10 to 500 ms (80)</td>
+<td>How fast it lets go.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FOCUS</td>
+<td>60 to 400 Hz (150)</td>
+<td>Only frequencies below this are treated. Pops sit around 60 to 200 Hz.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LISTEN REMOVED</td>
+<td>on / off (off)</td>
+<td>Hear only what is being taken out.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Plosive history</td>
+<td>display</td>
+<td>Dips show each pop being turned down (0 at the top, 18 dB at the bottom).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>DETECTED</td>
+<td>LED</td>
+<td>Lights when a pop is being reduced by more than 1 dB.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>REDUCTION dB</td>
+<td>meter</td>
+<td>How much a pop is being turned down right now.</td>
+</tr>
+</tbody>
+</table>
+<p>Use LISTEN REMOVED: you should hear only thumps, never the words.</p>
+<h3 id="08-smart-gate-expander">08 Smart Gate / Expander</h3>
+<p>Turns sound down when it drops below a level: it cuts noise, hiss and bleed between notes or hits. <strong>Gate</strong> mode shuts hard; <strong>Expander</strong> mode turns quiet parts down gradually for a more natural result. Lookahead lets it open just before a hit so the attack is never clipped.</p>
+<figure><a href="img/plugin-08.jpg" target="_blank"><img src="img/plugin-08.jpg" alt="Smart Gate with numbered callouts" loading="lazy"></a><figcaption>Smart Gate with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>THRESHOLD</td>
+<td>-80 to 0 dB (-40)</td>
+<td>Sound above this passes; sound below it is turned down.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RATIO</td>
+<td>1:1 to 20:1 (4:1)</td>
+<td>Expander mode only: how steeply quiet sound is turned down.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ATTACK</td>
+<td>0.01 to 50 ms (0.5)</td>
+<td>How fast it opens.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HOLD</td>
+<td>0 to 500 ms (30)</td>
+<td>How long it stays open after the sound drops, so tails aren't chopped.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RELEASE</td>
+<td>5 to 2,000 ms (150)</td>
+<td>How fast it closes after the hold.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>HYSTERESIS</td>
+<td>0 to 12 dB (3)</td>
+<td>The level must drop this far below the threshold before it closes. Stops chattering on and off.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LOOKAHEAD</td>
+<td>0 to 10 ms (0)</td>
+<td>Opens this much early. Adds the same amount of delay to the sound (shown on the Rack page).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>RANGE</td>
+<td>-80 to 0 dB (-60)</td>
+<td>How far down it turns the sound when closed. -80 is near silence; -10 just softens.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>GATE / EXPANDER</td>
+<td>choice (Gate)</td>
+<td>The mode, as described above.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>KEY LISTEN</td>
+<td>on / off</td>
+<td>Hear what the detector hears (the input through the two sidechain filters). Use it while setting #15 and #16.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Gate activity</td>
+<td>display</td>
+<td>Level against the threshold, and when the gate is opening and closing.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Open light</td>
+<td>LED</td>
+<td>Lit while the gate is open.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>SIDECHAIN HIGH-PASS</td>
+<td>20 to 2,000 Hz (20 = OFF)</td>
+<td>Stops low sounds (kick, rumble) from opening the gate. Around 150 Hz is typical for hi-hats or vocals.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>SIDECHAIN LOW-PASS</td>
+<td>1,000 to 20,000 Hz (20,000 = OFF)</td>
+<td>Stops high sounds (cymbals, hiss) from opening the gate.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Gain-reduction meter</td>
+<td></td>
+<td>How far the sound is being turned down right now.</td>
+</tr>
+</tbody>
+</table>
+<p>Set THRESHOLD by playing the song and raising it until the noise between hits disappears but every hit still comes through.</p>
+<h3 id="09-clip-repair">09 Clip Repair</h3>
+<p>Rebuilds peaks that were cut flat (clipped) when something was recorded or exported too loud. It finds runs of 2 or more samples stuck at the top or bottom and redraws the waveform's curve through them. It looks ahead 264 samples (compensated). Rebuilt peaks can go above 0 dBFS, which is why OUTPUT GAIN starts at -3 dB.</p>
+<figure><a href="img/plugin-09.jpg" target="_blank"><img src="img/plugin-09.jpg" alt="Clip Repair with numbered callouts" loading="lazy"></a><figcaption>Clip Repair with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>THRESHOLD</td>
+<td>-6 to 0 dB (-0.3)</td>
+<td>Samples at or above this level count as clipped. Set it just under the flat tops.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>INTERPOLATION LENGTH</td>
+<td>2 to 256 samples (64)</td>
+<td>The longest flat run that will be rebuilt. Longer runs are left alone.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>REPAIR AMOUNT</td>
+<td>0 to 100% (100)</td>
+<td>How much of the rebuilt shape is used.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OUTPUT GAIN</td>
+<td>-24 to +6 dB (-3)</td>
+<td>Final volume. Leave headroom for the restored peaks.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FAST / PRECISE</td>
+<td>Fast, Precise (Precise)</td>
+<td>FAST draws a smooth curve from the samples just before and after. PRECISE fits the curve to 3 samples on each side and follows rounded peaks better.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>LISTEN REPAIR</td>
+<td>on / off (off)</td>
+<td>Hear only the change being made.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CLIP DETECTED</td>
+<td>LED</td>
+<td>Lights when a clipped run is found.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Clip count</td>
+<td>readout</td>
+<td>How many clipped runs have been found since the plugin was loaded.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>REPAIRED SAMPLES</td>
+<td>readout</td>
+<td>How many samples have been rebuilt.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Repair view</td>
+<td>display</td>
+<td>Blue = input waveform, orange = repaired output.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>If the CLIP DETECTED light never comes on, the file is not clipped (or THRESHOLD is set too high).</p>
+<h3 id="10-hum-buzz-remover">10 Hum &amp; Buzz Remover</h3>
+<p>Removes electrical hum (a steady low drone from power lines or bad cables) and its buzzy overtones. It cuts very narrow notches at the hum frequency and its multiples, and only cuts as hard as the hum it detects. It adds no delay.</p>
+<figure><a href="img/plugin-10.jpg" target="_blank"><img src="img/plugin-10.jpg" alt="Hum & Buzz Remover with numbered callouts" loading="lazy"></a><figcaption>Hum & Buzz Remover with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HARMONICS</td>
+<td>1 to 16 (8)</td>
+<td>How many notches: the hum frequency and its multiples (60, 120, 180 Hz...). More = removes more buzz.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ATTENUATION</td>
+<td>0 to 60 dB (30)</td>
+<td>The deepest the notches can cut.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SENSITIVITY</td>
+<td>0 to 100% (70)</td>
+<td>How faint a hum it reacts to. Higher catches quieter hum.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NOTCH WIDTH</td>
+<td>0.5 to 20 Hz (3)</td>
+<td>Width of each notch. Narrow = less effect on the music.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>50 Hz / 60 Hz</td>
+<td>choice (60 Hz)</td>
+<td>The mains frequency. 60 Hz in the USA, Canada and parts of South America; 50 Hz in most other countries.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FINE TUNE</td>
+<td>-2 to +2 Hz (0)</td>
+<td>Up/down arrows move it in 0.1 Hz steps, for hum that is slightly off.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>LISTEN REMOVED</td>
+<td>on / off</td>
+<td>Hear only what is being taken out. You should hear hum, not music.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>HUM DETECTED</td>
+<td>LED</td>
+<td>Lit when it hears hum and is cutting.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Spectrum</td>
+<td>display</td>
+<td>The sound's frequencies with the notch positions marked.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>If the light never comes on and you can hear hum, try the other base frequency and raise SENSITIVITY.</p>
+<h3 id="11-dc-subsonic-cleaner">11 DC / Subsonic Cleaner</h3>
+<p>Cleans up two things you can't hear but that steal loudness and headroom: <strong>DC offset</strong> (the waveform sitting off-centre) and <strong>subsonic rumble</strong> (energy below about 20 Hz). A good first plugin in slot 1. It adds no delay.</p>
+<figure><a href="img/plugin-11.jpg" target="_blank"><img src="img/plugin-11.jpg" alt="DC / Subsonic Cleaner with numbered callouts" loading="lazy"></a><figcaption>DC / Subsonic Cleaner with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SUBSONIC CUTOFF</td>
+<td>5 to 80 Hz (20)</td>
+<td>Everything below this is removed. 20 to 30 Hz is safe for almost any music.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DC REMOVE</td>
+<td>on / off (on)</td>
+<td>Re-centres the waveform. The word under the button shows ON or OFF.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HPF ENABLE</td>
+<td>on / off (on)</td>
+<td>Turns the subsonic filter (#1) on or off.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SLOPE</td>
+<td>6, 12, 24 or 48 dB/oct (24)</td>
+<td>How steep the cut is. Steeper = removes more just below the cutoff.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DC before</td>
+<td>readout</td>
+<td>How far off-centre the input is.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DC after</td>
+<td>readout</td>
+<td>How far off-centre the output is. Should read near zero with DC REMOVE on.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Signal view</td>
+<td>display</td>
+<td>The waveform and its centre line.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-stereo-phase-lab">12 Stereo Phase Lab</h3>
+<p>Stereo width and phase tools for the whole mix: make it wider or narrower, put the bass in mono, fix a flipped channel, or check the mix in mono. It adds no delay.</p>
+<figure><a href="img/plugin-12.jpg" target="_blank"><img src="img/plugin-12.jpg" alt="Stereo Phase Lab with numbered callouts" loading="lazy"></a><figcaption>Stereo Phase Lab with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>WIDTH</td>
+<td>0 to 200% (100)</td>
+<td>0% = mono, 100% = unchanged, 200% = extra wide. Above about 140% can sound hollow in mono.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MONO BASS</td>
+<td>20 to 500 Hz (120)</td>
+<td>Below this frequency the sound is made mono (when #5 is on). Keeps the low end tight and club-safe.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BALANCE</td>
+<td>-100 to +100% (0)</td>
+<td>Tilts the whole mix left (minus) or right (plus).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MONO BASS (enable)</td>
+<td>on / off</td>
+<td>Turns #2 on.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MONO</td>
+<td>on / off</td>
+<td>Folds the whole mix to mono, to check how it sounds on a phone or a single speaker.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>INVERT L</td>
+<td>on / off</td>
+<td>Flips the polarity of the left channel.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>INVERT R</td>
+<td>on / off</td>
+<td>Flips the polarity of the right channel. Use 7 or 8 when one side was recorded upside-down (the correlation goes negative).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SWAP L/R</td>
+<td>on / off</td>
+<td>Swaps left and right.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Goniometer</td>
+<td>display</td>
+<td>Stereo picture: vertical line = mono, wide cloud = wide.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Correlation</td>
+<td>display</td>
+<td>Toward +1 = mono-safe, below 0 = cancelling.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Correlation value</td>
+<td>readout</td>
+<td>The same as a number.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>This plugin's faceplate has no BYPASS button; use BYPASS on its Rack slot.</p>
+<h3 id="13-midside-eq">13 Mid/Side EQ</h3>
+<p>An EQ with two separate sets of five bands: <strong>Mid</strong> (what is in the centre: vocal, kick, bass, snare) and <strong>Side</strong> (what is spread left and right: wide guitars, pads, reverb). You can brighten the sides without making the vocal harsh, or clean mud out of the sides while keeping the centre full. It adds no delay.</p>
+<figure><a href="img/plugin-13.jpg" target="_blank"><img src="img/plugin-13.jpg" alt="Mid/Side EQ with numbered callouts" loading="lazy"></a><figcaption>Mid/Side EQ with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FREQ</td>
+<td>20 to 20,000 Hz (band 1: 80)</td>
+<td>The band's frequency.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GAIN</td>
+<td>-18 to +18 dB (0)</td>
+<td>Boost or cut. Has no effect on Low Cut and High Cut.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Q</td>
+<td>0.2 to 10 (0.7)</td>
+<td>Width of a bell: low = wide, high = narrow.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ON</td>
+<td>on / off (on)</td>
+<td>Turns this band on.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>TYPE</td>
+<td>Bell, Low Shelf, High Shelf, Low Cut, High Cut</td>
+<td>The band's shape. Bell = boost/cut around FREQ; Shelf = everything below (Low) or above (High); Cut = removes everything below (Low Cut) or above (High Cut).</td>
+</tr>
+<tr>
+<td>6 to 10</td>
+<td>Side band 1</td>
+<td>same as 1 to 5</td>
+<td>The same five controls for the Side channel.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>WIDTH</td>
+<td>0 to 200% (100)</td>
+<td>Side level after EQ: 0% = mono, 200% = twice as wide.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MID SOLO</td>
+<td>on / off</td>
+<td>Hear only the Mid channel.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>SIDE SOLO</td>
+<td>on / off</td>
+<td>Hear only the Side channel.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Mid curve</td>
+<td>display</td>
+<td>The Mid EQ curve over the live Mid spectrum.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Side curve</td>
+<td>display</td>
+<td>The Side EQ curve over the live Side spectrum.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>The top row is Mid bands 1 to 5 and the second row is Side bands 1 to 5. Every band has the same five controls; the numbers are only on band 1 of each row. Default band shapes, left to right: Low Shelf 80 Hz, Bell 250 Hz, Bell 1 kHz, Bell 4 kHz, High Shelf 12 kHz.</p>
+<p><strong>Try:</strong> Side band 1 as Low Cut at 100 to 150 Hz (mono bass), and Side band 5 +2 dB High Shelf for air on the wide parts.</p>
+<h3 id="14-multiband-imager">14 Multiband Imager</h3>
+<p>Controls stereo width separately in four frequency bands. The usual move is to keep the low end narrow (mono) and widen the highs. At 100% width and 0 dB on every band, the sound comes out unchanged. It adds no delay.</p>
+<figure><a href="img/plugin-14.jpg" target="_blank"><img src="img/plugin-14.jpg" alt="Multiband Imager with numbered callouts" loading="lazy"></a><figcaption>Multiband Imager with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LOW / MID</td>
+<td>40 to 1,000 Hz (150)</td>
+<td>Split point between the Low and Low Mid bands.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MID / HIGH MID</td>
+<td>200 to 6,000 Hz (1,200)</td>
+<td>Split between Low Mid and High Mid.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HIGH MID / HIGH</td>
+<td>1,000 to 16,000 Hz (6,000)</td>
+<td>Split between High Mid and High.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MASTER OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>WIDTH</td>
+<td>0 to 200% (100)</td>
+<td>This band's width: 0% = mono, 200% = extra wide.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>This band's volume.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>BAND ON</td>
+<td>on / off (on)</td>
+<td>Off = this band passes through untouched.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SOLO</td>
+<td>on / off</td>
+<td>Hear only this band.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Band scope</td>
+<td>display</td>
+<td>The stereo picture of this band alone. A vertical line = mono.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Numbers 6 to 10 are on the LOW band (left column). The other three columns have the same controls for Low Mid, High Mid and High. The picture shows a typical setting: Low 0% (mono), Low Mid 90%, High Mid 130%, High 160%.</p>
+<h3 id="15-reference-match">15 Reference Match</h3>
+<p>Makes your mix's tone (bass, mids, highs) match a song you like. It compares the overall frequency balance of the two and builds a 31-band EQ curve that moves your mix toward the reference. It matches tone only, not loudness. It adds no delay.</p>
+<figure><a href="img/plugin-15.jpg" target="_blank"><img src="img/plugin-15.jpg" alt="Reference Match with numbered callouts" loading="lazy"></a><figcaption>Reference Match with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MATCH AMOUNT</td>
+<td>0 to 100% (100)</td>
+<td>How much of the match curve is applied. 50 to 70% is often more natural.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SMOOTHING</td>
+<td>0 to 100% (50)</td>
+<td>Smooths the curve so it follows broad tone, not every bump. Higher = gentler.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SOURCE / REFERENCE</td>
+<td>choice (Source)</td>
+<td>What you hear. <strong>REFERENCE</strong> plays the loaded song, turned to the same loudness as your mix and with no EQ, so you can compare fairly.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MATCH</td>
+<td>button</td>
+<td>Builds the EQ curve from the captured source and the reference.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>REVERT</td>
+<td>button</td>
+<td>Sets the curve back to flat (no change).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>LOAD</td>
+<td>button</td>
+<td>Pick the reference song (WAV, MP3, AIFF, FLAC or OGG).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Reference name</td>
+<td>readout</td>
+<td>The loaded song's name and length.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>CAPTURE</td>
+<td>on / off</td>
+<td>While lit, it listens to your mix and learns its tone.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ANALYSIS STATUS</td>
+<td>readout</td>
+<td>What is happening and what to do next (see below).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Analysis display</td>
+<td>display</td>
+<td>Orange = reference tone, blue = your mix, green = the match EQ curve, behind it the live spectrum.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to match, step by step</strong></p>
+<ol>
+<li>Put Reference Match in a Rack slot and click OPEN.</li>
+<li>Click <strong>LOAD</strong> and choose the song you want to sound like. The status says "Reference loaded - capture source".</li>
+<li>Press <strong>PLAY</strong>, then click <strong>CAPTURE</strong>. Let your song play through its main parts (20 to 60 seconds is plenty); the status counts the seconds.</li>
+<li>Click <strong>CAPTURE</strong> again to stop. The status says "Ready - press MATCH".</li>
+<li>Click <strong>MATCH</strong>. The green curve appears and the status shows the biggest change, for example "Matched (max 15.1 dB)".</li>
+<li>Lower <strong>MATCH AMOUNT</strong> or raise <strong>SMOOTHING</strong> if it sounds overdone. Flip <strong>SOURCE / REFERENCE</strong> to compare.</li>
+</ol>
+<p>The curve is limited to ±18 dB (±6 dB in the deep bass under 31.5 Hz and the very top above 16 kHz). It is saved with your project. If the status says "Load a reference first" or "Capture the source first", that step is missing; "Cannot read..." means the file could not be opened.</p>
+<h3 id="16-drum-replacer">16 Drum Replacer</h3>
+<p>Listens to the whole mix, finds the drum hits, and plays your samples exactly on them, to add punch or replace a weak drum. It looks ahead 5 ms (compensated) so each sample lands right on the original hit. Four sample slots come with built-in sounds (kick, snare, hat, clap) until you load your own; only slot 1 is on at the start. The four slots are identical, so the picture numbers slot 1 only.</p>
+<figure><a href="img/plugin-16.jpg" target="_blank"><img src="img/plugin-16.jpg" alt="Drum Replacer with numbered callouts" loading="lazy"></a><figcaption>Drum Replacer with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LOAD (each slot)</td>
+<td>button</td>
+<td>Choose a WAV, AIFF, FLAC or MP3 (up to 4 seconds is used). The file is remembered in the project.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sample name (each slot)</td>
+<td>readout</td>
+<td>The sample in this slot.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ENABLE (each slot)</td>
+<td>on / off (slot 1 on)</td>
+<td>Plays this slot's sample on every hit.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SOLO (each slot)</td>
+<td>on / off (off)</td>
+<td>Hear only soloed slots.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LEVEL (each slot)</td>
+<td>-24 to +12 dB (0)</td>
+<td>This sample's volume.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SENSITIVITY</td>
+<td>0 to 100% (50)</td>
+<td>How easily a hit is detected. Higher = quieter hits trigger too.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RETRIGGER</td>
+<td>10 to 500 ms (60)</td>
+<td>The shortest time allowed between two hits (stops one hit triggering twice).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>VELOCITY MATCH</td>
+<td>0 to 100% (70)</td>
+<td>0% = every sample at full level. 100% = each sample as loud as the hit that triggered it.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>BLEND</td>
+<td>0 to 100% (50)</td>
+<td>0% = original only, 100% = samples only, 50% = both.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>TRIGGER</td>
+<td>LED</td>
+<td>Flashes on each detected hit.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Transient detection</td>
+<td>display</td>
+<td>Blue = the level being watched, orange spikes = hits that triggered.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>It hears the full mix, so it triggers on the loudest hits (usually kick and snare). Raise SENSITIVITY until every hit flashes TRIGGER, then use RETRIGGER to stop double hits.</p>
+<h3 id="17-pitch-formant-processor">17 Pitch / Formant Processor</h3>
+<p>Changes the pitch of a sound, its formants (the character that makes a voice sound big or small), or both, and can correct notes to a key. When the pitch moves, the formants stay where they were, so a voice does not turn into a chipmunk. At its default settings the sound passes through unchanged. It adds 2,047 samples (about 43 ms) of delay, compensated.</p>
+<figure><a href="img/plugin-17.jpg" target="_blank"><img src="img/plugin-17.jpg" alt="Pitch / Formant Processor with numbered callouts" loading="lazy"></a><figcaption>Pitch / Formant Processor with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PITCH fader</td>
+<td>-12 to +12 st (0)</td>
+<td>Shift the pitch in whole semitones.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FINE (pitch)</td>
+<td>-100 to +100 cents (0)</td>
+<td>Fine pitch shift. 100 cents = 1 semitone.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FORMANT fader</td>
+<td>-12 to +12 st (0)</td>
+<td>Move the formants only: up = smaller / younger sounding, down = bigger / deeper. The notes stay the same.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FINE (formant)</td>
+<td>-100 to +100 cents (0)</td>
+<td>Fine formant shift.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>KEY</td>
+<td>C, C#, D, D#, E, F, F#, G, G#, A, A#, B (C)</td>
+<td>The key notes are corrected to.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SCALE</td>
+<td>Chromatic, Major, Minor, Harmonic Minor, Major Pentatonic, Minor Pentatonic, Blues (Chromatic)</td>
+<td>Which notes of the key are allowed.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CORRECTION ENABLE</td>
+<td>on / off (off)</td>
+<td>Turns pitch correction on.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CORRECTION AMOUNT</td>
+<td>0 to 100% (100)</td>
+<td>How far each note is pulled onto the nearest allowed note.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SPEED</td>
+<td>0 to 100% (30)</td>
+<td>0% = snaps instantly (the hard, robotic effect). 100% = glides over 300 ms (natural).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>MIX</td>
+<td>0 to 100% (100)</td>
+<td>Blend between the original and the processed sound.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Pitch tracking</td>
+<td>display</td>
+<td>Blue = the pitch it hears, orange = the pitch it outputs, on a note grid.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>INPUT NOTE</td>
+<td>readout</td>
+<td>The note it hears now, with cents off from that note.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>OUTPUT NOTE</td>
+<td>readout</td>
+<td>The note it outputs now.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in (with the peak in dBFS underneath).</td>
+</tr>
+<tr>
+<td>17</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out (with the peak in dBFS underneath).</td>
+</tr>
+</tbody>
+</table>
+<p>Pitch tracking and correction work on a single voice or instrument. On a full mix they find no clear note and leave the pitch alone; PITCH and FORMANT still work on anything.</p>
+<h3 id="18-time-pitch-stretch">18 Time / Pitch Stretch</h3>
+<p>An offline tool for one audio clip: load a file, change its length and pitch, listen, and save the result as a new WAV. It is not a live effect on the song: while PREVIEW is off the slot passes the song through untouched, and an export always ignores it. Rendering runs in the background and restarts whenever you change a setting.</p>
+<figure><a href="img/plugin-18.jpg" target="_blank"><img src="img/plugin-18.jpg" alt="Time / Pitch Stretch with numbered callouts" loading="lazy"></a><figcaption>Time / Pitch Stretch with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>STRETCH</td>
+<td>25 to 400% (100)</td>
+<td>New length: 200% = twice as long (half speed), 50% = half as long. Ignored while TEMPO SYNC is on.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PITCH</td>
+<td>-12 to +12 st (0)</td>
+<td>Pitch shift in whole semitones.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FINE</td>
+<td>-100 to +100 cents (0)</td>
+<td>Fine pitch shift.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>PREVIEW volume (the saved file is not changed by it).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RATIO</td>
+<td>readout</td>
+<td>Result length divided by source length.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FORMANT PRESERVE</td>
+<td>on / off (on)</td>
+<td>On = the voice keeps its character when the pitch moves. Off = classic pitch shift (chipmunk / monster).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SOURCE TEMPO</td>
+<td>40 to 240 BPM (120)</td>
+<td>The clip's tempo. Click the top half to go up, the bottom half to go down.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TARGET TEMPO</td>
+<td>40 to 240 BPM (120)</td>
+<td>The tempo you want.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TEMPO SYNC</td>
+<td>on / off (off)</td>
+<td>On = the length comes from the two tempos instead of STRETCH.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SECONDS / BEATS</td>
+<td>Seconds, Beats (Seconds)</td>
+<td>Show the lengths in seconds or in beats.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>TONAL / RHYTHMIC / MIXED</td>
+<td>Tonal, Rhythmic, Mixed (Mixed)</td>
+<td>TONAL: smoothest, for vocals and pads. RHYTHMIC: keeps drum hits sharp. MIXED: in between (good for full songs).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>GRID</td>
+<td>Off, Bars, Beats, Seconds (Bars)</td>
+<td>Lines in the clip view every bar, beat or second.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>PREVIEW</td>
+<td>on / off (off)</td>
+<td>Plays the result in a loop through this slot (replacing the song while it is on).</td>
+</tr>
+<tr>
+<td>14</td>
+<td>APPLY</td>
+<td>button</td>
+<td>Saves the result next to the source file as "<name> stretched.wav" (24-bit). It never overwrites a file.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>LOAD CLIP</td>
+<td>button</td>
+<td>Choose the audio file to work on (up to 10 minutes).</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Clip view</td>
+<td>display</td>
+<td>Blue = the source, orange = the result, on the same time scale, with the current status underneath.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>SOURCE LENGTH</td>
+<td>readout</td>
+<td>Length of the loaded clip.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>TARGET LENGTH</td>
+<td>readout</td>
+<td>Length of the result.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Wait for the status to say "Ready" before pressing APPLY. The status line in the clip view tells you where the file was saved.</p>
+<h3 id="19-convolution-reverb">19 Convolution Reverb</h3>
+<p>Puts the sound into a real space by using a recording of that space (an impulse response, or IR). It starts with a built-in hall; LOAD IR uses any WAV, AIFF or FLAC impulse response (up to 8 seconds), and the file is remembered in the project. It adds 512 samples (about 11 ms) of delay, compensated.</p>
+<figure><a href="img/plugin-19.jpg" target="_blank"><img src="img/plugin-19.jpg" alt="Convolution Reverb with numbered callouts" loading="lazy"></a><figcaption>Convolution Reverb with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PREDELAY</td>
+<td>0 to 250 ms (10)</td>
+<td>A gap before the reverb starts. Keeps the dry sound clear.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IR SIZE</td>
+<td>10 to 100% (100)</td>
+<td>Uses only the first part of the impulse response (fading out the end): smaller = shorter reverb.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LOW CUT</td>
+<td>20 to 1,000 Hz (120)</td>
+<td>Removes low end from the reverb only (needs LOW CUT ON).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HIGH CUT</td>
+<td>1,000 to 20,000 Hz (12,000)</td>
+<td>Removes highs from the reverb only (needs HIGH CUT ON).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MIX</td>
+<td>0 to 100% (30)</td>
+<td>Balance between the dry sound and the reverb.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LOW CUT ON</td>
+<td>on / off (on)</td>
+<td>Turns LOW CUT on.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>HIGH CUT ON</td>
+<td>on / off (off)</td>
+<td>Turns HIGH CUT on.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SOLO WET</td>
+<td>on / off (off)</td>
+<td>Hear only the reverb.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>LOAD IR</td>
+<td>button</td>
+<td>Choose an impulse response file.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>IR FILE</td>
+<td>readout</td>
+<td>The impulse response in use.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>IR LENGTH</td>
+<td>readout</td>
+<td>Its length in seconds.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>SAMPLE RATE</td>
+<td>readout</td>
+<td>The rate the file was recorded at (it is converted to the app's rate).</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Impulse response</td>
+<td>display</td>
+<td>The shape of the impulse response; the orange line shows where IR SIZE cuts it.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Input readout</td>
+<td>dBFS</td>
+<td>Input peak level.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Output readout</td>
+<td>dBFS</td>
+<td>Output peak level.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>On a full mix keep MIX low (10 to 20%) and LOW CUT ON, so the reverb does not muddy the bass.</p>
+<h3 id="20-algorithmic-reverb">20 Algorithmic Reverb</h3>
+<p>A computer-generated reverb (an 8-line feedback network) with three characters. It adds no delay.</p>
+<figure><a href="img/plugin-20.jpg" target="_blank"><img src="img/plugin-20.jpg" alt="Algorithmic Reverb with numbered callouts" loading="lazy"></a><figcaption>Algorithmic Reverb with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SIZE</td>
+<td>0 to 100% (55)</td>
+<td>Size of the space: bigger = longer reflections and wider sound.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DECAY</td>
+<td>0.2 to 20 s (2.5)</td>
+<td>How long the reverb takes to die away (RT60).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PREDELAY</td>
+<td>0 to 250 ms (20)</td>
+<td>A gap before the reverb starts.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DIFFUSION</td>
+<td>0 to 100% (75)</td>
+<td>Low = separate echoes, high = smooth wash.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MOD DEPTH</td>
+<td>0 to 100% (30)</td>
+<td>Slight movement in the tail, which avoids a metallic ring.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MOD RATE</td>
+<td>0.05 to 5 Hz (0.6)</td>
+<td>Speed of that movement.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DAMPING</td>
+<td>0 to 100% (40)</td>
+<td>How fast the highs die away: higher = darker.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MIX</td>
+<td>0 to 100% (25)</td>
+<td>Balance between the dry sound and the reverb.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>HALL / ROOM / PLATE</td>
+<td>Hall, Room, Plate (Hall)</td>
+<td>HALL: big and smooth. ROOM: strong early reflections. PLATE: bright and dense, no early reflections.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SOLO WET</td>
+<td>on / off (off)</td>
+<td>Hear only the reverb.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Decay</td>
+<td>display</td>
+<td>The expected decay (orange) over the live output.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>For a vocal, try PLATE with DECAY around 1.5 s and PREDELAY 20 to 40 ms.</p>
+<h3 id="21-multitap-delay">21 Multitap Delay</h3>
+<p>Up to eight separate echoes, each with its own time, feedback, pan and level. The eight tap strips are identical, so the picture numbers tap 1 only. It adds no delay to the dry sound.</p>
+<figure><a href="img/plugin-21.jpg" target="_blank"><img src="img/plugin-21.jpg" alt="Multitap Delay with numbered callouts" loading="lazy"></a><figcaption>Multitap Delay with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TIME (each tap)</td>
+<td>1 to 2,000 ms (125, 250, 375 ... 1,000)</td>
+<td>When this echo arrives. With TEMPO SYNC on, the knob picks a note length instead.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Time readout (each tap)</td>
+<td>readout</td>
+<td>The tap's time in ms, or its note length when synced.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FEEDBACK (each tap)</td>
+<td>0 to 95% (0)</td>
+<td>How much of this echo repeats again.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PAN (each tap)</td>
+<td>-100 to 100% (-60)</td>
+<td>Left (-100) to right (+100).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LEVEL (each tap)</td>
+<td>0 to 100% (90)</td>
+<td>This echo's volume.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ON (each tap)</td>
+<td>on / off (taps 1 to 4 on)</td>
+<td>Turns this tap on.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SOLO (each tap)</td>
+<td>on / off (off)</td>
+<td>Hear only soloed taps.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MUTE (each tap)</td>
+<td>on / off (off)</td>
+<td>Silence this tap.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>LOW CUT</td>
+<td>20 to 2,000 Hz (100)</td>
+<td>Removes low end from all echoes (needs its enable).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Low cut enable</td>
+<td>on / off (off)</td>
+<td>Turns LOW CUT on.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>HIGH CUT</td>
+<td>1,000 to 20,000 Hz (8,000)</td>
+<td>Removes highs from all echoes (needs its enable).</td>
+</tr>
+<tr>
+<td>12</td>
+<td>High cut enable</td>
+<td>on / off (off)</td>
+<td>Turns HIGH CUT on.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>TEMPO SYNC</td>
+<td>on / off (off)</td>
+<td>Tap times follow the tempo as note lengths.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>TEMPO</td>
+<td>40 to 240 BPM (120)</td>
+<td>The tempo for TEMPO SYNC. Click the top half to go up, the bottom half to go down.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MIX</td>
+<td>0 to 100% (40)</td>
+<td>Balance between the dry sound and the echoes.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Tap timeline</td>
+<td>display</td>
+<td>One line per tap at its time, as tall as its level.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Pan alternate taps left and right for a wide ping-pong effect.</p>
+<h3 id="22-tape-delay">22 Tape Delay</h3>
+<p>An echo that sounds like an old tape machine: each repeat gets darker and slightly wobbly. It adds no delay to the dry sound.</p>
+<figure><a href="img/plugin-22.jpg" target="_blank"><img src="img/plugin-22.jpg" alt="Tape Delay with numbered callouts" loading="lazy"></a><figcaption>Tape Delay with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DELAY TIME</td>
+<td>1 to 2,000 ms (350)</td>
+<td>Time between repeats. With TEMPO SYNC on, the knob picks a note length.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Time readout</td>
+<td>readout</td>
+<td>The delay in ms, or its note length when synced.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FEEDBACK</td>
+<td>0 to 100% (40)</td>
+<td>How many repeats: higher = more.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>WOW</td>
+<td>0 to 100% (20)</td>
+<td>Slow pitch wobble, like a stretched tape.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FLUTTER</td>
+<td>0 to 100% (15)</td>
+<td>Fast pitch wobble.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DRIVE</td>
+<td>0 to 100% (25)</td>
+<td>Tape saturation on the repeats.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LOW CUT</td>
+<td>20 to 2,000 Hz (120)</td>
+<td>Removes low end from the repeats (needs LOW CUT ON).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>HIGH CUT</td>
+<td>1,000 to 20,000 Hz (6,000)</td>
+<td>Removes highs from the repeats (needs HIGH CUT ON).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MIX</td>
+<td>0 to 100% (35)</td>
+<td>Balance between the dry sound and the echoes.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>TEMPO SYNC</td>
+<td>on / off (off)</td>
+<td>Delay time follows the tempo as a note length.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>TAP TEMPO</td>
+<td>button</td>
+<td>Tap it in time; it sets TEMPO from your taps and turns TEMPO SYNC on.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>TEMPO</td>
+<td>40 to 240 BPM (120)</td>
+<td>The tempo for TEMPO SYNC.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>LOW CUT ON</td>
+<td>on / off (on)</td>
+<td>Turns LOW CUT on.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>HIGH CUT ON</td>
+<td>on / off (on)</td>
+<td>Turns HIGH CUT on.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Echo display</td>
+<td>display</td>
+<td>The input and the echoes over time.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep FEEDBACK under about 70% unless you want the echoes to build up.</p>
+<h3 id="23-chorus-flanger-phaser">23 Chorus / Flanger / Phaser</h3>
+<p>Three classic movement effects in one. It adds no delay.</p>
+<figure><a href="img/plugin-23.jpg" target="_blank"><img src="img/plugin-23.jpg" alt="Chorus / Flanger / Phaser with numbered callouts" loading="lazy"></a><figcaption>Chorus / Flanger / Phaser with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHORUS / FLANGER / PHASER</td>
+<td>Chorus, Flanger, Phaser (Chorus)</td>
+<td>CHORUS: thickens, like several players. FLANGER: jet-plane sweep. PHASER: swirling notches.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LFO SHAPE</td>
+<td>Sine, Triangle, Square, Saw Up, Saw Down, Random (Sine)</td>
+<td>The shape of the sweep.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TEMPO SYNC</td>
+<td>on / off (off)</td>
+<td>The sweep follows the tempo.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TEMPO</td>
+<td>40 to 240 BPM (120)</td>
+<td>The tempo for TEMPO SYNC.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DEPTH</td>
+<td>0 to 100% (50)</td>
+<td>How far it sweeps.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RATE</td>
+<td>0.01 to 10 Hz (0.8)</td>
+<td>How fast it sweeps. With TEMPO SYNC on, it picks a note length.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Rate readout</td>
+<td>readout</td>
+<td>The rate, or its note length when synced.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FEEDBACK</td>
+<td>-95 to 95% (0)</td>
+<td>Strength of the effect (flanger and phaser). Minus values give a hollower tone.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>MIX</td>
+<td>0 to 100% (50)</td>
+<td>Balance between dry and effect.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DELAY</td>
+<td>0.5 to 30 ms (7)</td>
+<td>Chorus and flanger: the base delay.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CENTER</td>
+<td>100 to 8,000 Hz (800)</td>
+<td>Phaser: the centre of the sweep.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>STAGES</td>
+<td>2, 4, 6, 8, 10, 12 (6)</td>
+<td>Phaser: more stages = more notches.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Modulation</td>
+<td>display</td>
+<td>The sweep for left (blue) and right (orange).</td>
+</tr>
+<tr>
+<td>16</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>For a subtle stereo chorus on a mix, keep MIX around 20 to 30%.</p>
+<h3 id="24-rotary-tremolo-autopan">24 Rotary / Tremolo / Autopan</h3>
+<p>Three movement effects: a rotating speaker cabinet, tremolo (volume pulsing) and autopan (side to side). It adds no delay.</p>
+<figure><a href="img/plugin-24.jpg" target="_blank"><img src="img/plugin-24.jpg" alt="Rotary / Tremolo / Autopan with numbered callouts" loading="lazy"></a><figcaption>Rotary / Tremolo / Autopan with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ROTARY / TREMOLO / AUTOPAN</td>
+<td>Rotary, Tremolo, Autopan (Tremolo)</td>
+<td>Which effect is on.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TEMPO SYNC</td>
+<td>on / off (off)</td>
+<td>Tremolo and autopan follow the tempo.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TEMPO</td>
+<td>40 to 240 BPM (120)</td>
+<td>The tempo for TEMPO SYNC.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SPEED</td>
+<td>0.1 to 12 Hz (5)</td>
+<td>Tremolo / autopan speed. With TEMPO SYNC on, it picks a note length.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Speed readout</td>
+<td>readout</td>
+<td>The speed, or its note length when synced.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DEPTH</td>
+<td>0 to 100% (60)</td>
+<td>How strong the effect is.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>WIDTH</td>
+<td>0 to 100% (80)</td>
+<td>Tremolo: 0 = both sides pulse together, 100% = they alternate. Autopan: how much of the original stereo image is kept. Rotary: how far apart the two virtual microphones are.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MIX</td>
+<td>0 to 100% (100)</td>
+<td>Balance between dry and effect.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SLOW / FAST / BRAKE</td>
+<td>Slow, Fast, Brake (Slow)</td>
+<td>Rotary speaker speed. BRAKE stops the rotors.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ROTARY RAMP</td>
+<td>0.1 to 5 s (1.2)</td>
+<td>How long the rotors take to speed up or slow down.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MOD SHAPE</td>
+<td>Sine, Triangle, Square, Saw Up, Saw Down, Random (Sine)</td>
+<td>Shape of the tremolo / autopan movement.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Modulation</td>
+<td>display</td>
+<td>The movement for left (blue) and right (orange).</td>
+</tr>
+<tr>
+<td>15</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Switch ROTARY between SLOW and FAST in a song to hear the classic speed-up.</p>
+<h3 id="25-amp-cabinet-lab">25 Amp &amp; Cabinet Lab</h3>
+<p>A guitar or bass amplifier, speaker cabinet and microphone in one. Each section can be switched off. The amp adds a few samples of delay (2x oversampling); a loaded cabinet IR adds 512 more. Both are compensated.</p>
+<figure><a href="img/plugin-25.jpg" target="_blank"><img src="img/plugin-25.jpg" alt="Amp & Cabinet Lab with numbered callouts" loading="lazy"></a><figcaption>Amp & Cabinet Lab with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>AMP MODEL</td>
+<td>Clean, Crunch, Lead, High Gain, Bass (Crunch)</td>
+<td>Clean, Crunch, Lead, High Gain or Bass: each has its own gain range and distortion character.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AMP ENABLE</td>
+<td>on / off (on)</td>
+<td>Turns the amp on. Off = the sound goes straight to the cabinet.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GAIN</td>
+<td>0 to 10 (5)</td>
+<td>How hard the amp is driven: more = more distortion.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BASS</td>
+<td>0 to 10 (5)</td>
+<td>Low tone (5 = flat, 0 = -12 dB, 10 = +12 dB).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MID</td>
+<td>0 to 10 (5)</td>
+<td>Middle tone, same scale.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>TREBLE</td>
+<td>0 to 10 (5)</td>
+<td>High tone, same scale.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MASTER</td>
+<td>0 to 10 (6)</td>
+<td>Amp output volume.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CABINET MODEL</td>
+<td>1x12 Open Back, 2x12 Closed Back, 4x12 British, 4x12 Modern, 1x15 Bass, Custom IR (4x12 British)</td>
+<td>Five modelled cabinets, or Custom IR to use a loaded cabinet impulse response.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>LOAD CAB IR</td>
+<td>button</td>
+<td>Choose a cabinet impulse response (WAV, AIFF or FLAC). Loading one switches the model to Custom IR. Remembered in the project.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cab IR name</td>
+<td>readout</td>
+<td>The loaded cabinet IR.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CAB ENABLE</td>
+<td>on / off (on)</td>
+<td>Turns the cabinet on.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Cabinet response</td>
+<td>display</td>
+<td>Blue = the cabinet's frequency response, orange = cabinet plus microphone.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MIC MODEL</td>
+<td>Dynamic (57 style), Condenser (87 style), Ribbon (121 style) (Dynamic (57 style))</td>
+<td>Dynamic (bright, focused), Condenser (open, airy) or Ribbon (warm, dark).</td>
+</tr>
+<tr>
+<td>14</td>
+<td>POSITION</td>
+<td>0 to 100% (30)</td>
+<td>0% = centre of the speaker (brightest), 100% = edge (darker).</td>
+</tr>
+<tr>
+<td>15</td>
+<td>DISTANCE</td>
+<td>0 to 100% (20)</td>
+<td>Close = more bass (proximity effect), far = thinner and 3 dB quieter.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>ANGLE</td>
+<td>0 to 90 degrees (0)</td>
+<td>Off-axis angle: more = less treble.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>MIC ENABLE</td>
+<td>on / off (on)</td>
+<td>Turns the microphone colouring on.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>High gain gets loud: start with MASTER low and raise it.</p>
+<h3 id="26-parallel-distortion">26 Parallel Distortion</h3>
+<p>Adds distortion blended with the clean sound, so you get grit and weight without losing punch. The distortion runs oversampled (cleaner highs); that adds a few samples of delay, compensated.</p>
+<figure><a href="img/plugin-26.jpg" target="_blank"><img src="img/plugin-26.jpg" alt="Parallel Distortion with numbered callouts" loading="lazy"></a><figcaption>Parallel Distortion with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DRIVE</td>
+<td>0 to 100% (40)</td>
+<td>How hard the distortion is driven.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BLEND</td>
+<td>0 to 100% (35)</td>
+<td>How much distortion is mixed with the clean sound.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DISTORTION TYPE</td>
+<td>Soft Clip, Hard Clip, Tube, Fuzz, Rectify, Bit Crush (Soft Clip)</td>
+<td>Soft Clip (warm), Hard Clip (edgy), Tube (rich, even harmonics), Fuzz, Rectify (octave-up), Bit Crush (lo-fi).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OVERSAMPLING</td>
+<td>1x, 2x, 4x (2x)</td>
+<td>Higher = cleaner highs, a little more CPU. 1x = no oversampling.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SOLO WET</td>
+<td>on / off (off)</td>
+<td>Hear only the distorted signal.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Waveform</td>
+<td>display</td>
+<td>Input (blue) and output (orange) waveforms.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Use SOLO WET to set the tone, then turn it off and bring BLEND up until it just adds weight.</p>
+<h3 id="27-exciter">27 Exciter</h3>
+<p>Adds harmonics (extra overtones) to make sounds brighter, warmer and easier to hear on small speakers, in three separate bands. It adds no delay, and at Amount 0 a band is left exactly as it was.</p>
+<figure><a href="img/plugin-27.jpg" target="_blank"><img src="img/plugin-27.jpg" alt="Exciter with numbered callouts" loading="lazy"></a><figcaption>Exciter with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LOW AMOUNT</td>
+<td>0 to 100% (0)</td>
+<td>Harmonics added to the low band: makes bass audible on phones and laptops.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LOW MIX</td>
+<td>0 to 100% (50)</td>
+<td>How much of those harmonics is blended in.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MID AMOUNT</td>
+<td>0 to 100% (0)</td>
+<td>Harmonics in the mids: presence and grit on vocals and guitars.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MID MIX</td>
+<td>0 to 100% (50)</td>
+<td>Blend for the mid band.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HIGH AMOUNT</td>
+<td>0 to 100% (0)</td>
+<td>Harmonics in the highs: sparkle and air.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>HIGH MIX</td>
+<td>0 to 100% (50)</td>
+<td>Blend for the high band.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LOW / MID</td>
+<td>50 to 2,000 Hz (300)</td>
+<td>Split point between the low and mid bands.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MID / HIGH</td>
+<td>1,000 to 12,000 Hz (4,000)</td>
+<td>Split point between the mid and high bands.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>LOW BAND ON</td>
+<td>on / off (on)</td>
+<td>Off = low band untouched.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>LOW SOLO</td>
+<td>on / off</td>
+<td>Hear only the low band.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>MID BAND ON</td>
+<td>on / off (on)</td>
+<td>Off = mid band untouched.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>MID SOLO</td>
+<td>on / off</td>
+<td>Hear only the mid band.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>HIGH BAND ON</td>
+<td>on / off (on)</td>
+<td>Off = high band untouched.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>HIGH SOLO</td>
+<td>on / off</td>
+<td>Hear only the high band.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>BYPASS</td>
+<td>on / off</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>17 to 19</td>
+<td>Harmonic activity</td>
+<td>LEDs</td>
+<td>Glow orange as each band (low, mid, high) adds harmonics.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Spectrum</td>
+<td>display</td>
+<td>The output's frequencies.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>A little goes a long way: try HIGH AMOUNT 20 to 40% first, and toggle BYPASS to make sure it is better, not just louder.</p>
+<h3 id="28-tape-machine">28 Tape Machine</h3>
+<p>The colour of recording to analog tape: gentle saturation, a low-end bump and softened highs. Small signals pass at the same level. It runs oversampled; the few samples of delay are compensated.</p>
+<figure><a href="img/plugin-28.jpg" target="_blank"><img src="img/plugin-28.jpg" alt="Tape Machine with numbered callouts" loading="lazy"></a><figcaption>Tape Machine with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DRIVE</td>
+<td>0 to 100% (30)</td>
+<td>Tape saturation: more = warmer and thicker.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HEAD BUMP</td>
+<td>0 to 100% (50)</td>
+<td>The low-end bump of tape playback heads (up to +6 dB at 80 Hz).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HF LOSS</td>
+<td>0 to 100% (25)</td>
+<td>Softens the highs, from 20 kHz (0%) down to 5 kHz (100%).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MIX</td>
+<td>0 to 100% (100)</td>
+<td>Balance between clean and tape sound.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OUTPUT</td>
+<td>-24 to +12 dB (0)</td>
+<td>Final volume.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OVERSAMPLING</td>
+<td>1x, 2x, 4x (2x)</td>
+<td>Higher = cleaner saturation, a little more CPU.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>BYPASS</td>
+<td>on / off (off)</td>
+<td>Off switch.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Waveform</td>
+<td>display</td>
+<td>Input and output envelopes.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>INPUT meters</td>
+<td></td>
+<td>Level in.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>On a full mix, DRIVE 20 to 40% and HF LOSS 10 to 20% give gentle glue.</p>
+<h3 id="29-loudness-metering-lab">29 Loudness / Metering Lab</h3>
+<p>Measures loudness the way streaming services do (EBU R128 / ITU-R BS.1770). It only measures: the sound passes through unchanged.</p>
+<figure><a href="img/plugin-29.jpg" target="_blank"><img src="img/plugin-29.jpg" alt="Loudness / Metering Lab with numbered callouts" loading="lazy"></a><figcaption>Loudness / Metering Lab with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LUFS-I graph</td>
+<td>display</td>
+<td>Integrated loudness over the last minute.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LUFS-S graph</td>
+<td>display</td>
+<td>Short-term loudness over the last 30 seconds.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LUFS-M graph</td>
+<td>display</td>
+<td>Momentary loudness over the last 10 seconds.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>LUFS-I</td>
+<td>readout</td>
+<td>Integrated loudness of everything since RESET (the number streaming services compare; many aim around -14).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LUFS-S</td>
+<td>readout</td>
+<td>Loudness of the last 3 seconds.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>LUFS-M</td>
+<td>readout</td>
+<td>Loudness of the last 0.4 seconds.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>LRA</td>
+<td>readout, LU</td>
+<td>Loudness range: how much the loudness varies through the song.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>TRUE PEAK</td>
+<td>readout, dBTP</td>
+<td>Highest peak since RESET, including peaks between samples. Keep it below -1 dBTP for streaming.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CREST</td>
+<td>readout, dB</td>
+<td>Peak-to-average ratio of the last 3 seconds: low = heavily compressed, high = dynamic.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>CORRELATION</td>
+<td>display</td>
+<td>Stereo correlation: +1 = mono, 0 = wide, below 0 = phase problems.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Correlation readout</td>
+<td>readout</td>
+<td>The same as a number.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>LOUDNESS HISTORY</td>
+<td>display</td>
+<td>Momentary (blue) and short-term (orange) loudness over the last 2 minutes.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>PEAK / RMS / VU</td>
+<td>choose one (PEAK)</td>
+<td>What the side meters show: sample peak, RMS (300 ms) or VU (classic needle response).</td>
+</tr>
+<tr>
+<td>14</td>
+<td>PEAK HOLD</td>
+<td>on / off (off)</td>
+<td>Keeps the highest meter mark until RESET.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>PAUSE</td>
+<td>on / off (off)</td>
+<td>Freezes every loudness value and graph (the meters keep moving).</td>
+</tr>
+<tr>
+<td>16</td>
+<td>RESET</td>
+<td>button</td>
+<td>Clears all measurements and starts again.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Meters</td>
+<td></td>
+<td>Left pair = input, right pair = output (the same signal), with a white hold mark.</td>
+</tr>
+</tbody>
+</table>
+<p>Press RESET, play the whole song once, then read LUFS-I and TRUE PEAK.</p>
+<h3 id="30-spectrum-spectrogram">30 Spectrum / Spectrogram</h3>
+<p>Shows which frequencies are in the sound: a spectrum (right now) and a spectrogram (over time). It only shows: the sound passes through unchanged.</p>
+<figure><a href="img/plugin-30.jpg" target="_blank"><img src="img/plugin-30.jpg" alt="Spectrum / Spectrogram with numbered callouts" loading="lazy"></a><figcaption>Spectrum / Spectrogram with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Spectrum</td>
+<td>display</td>
+<td>Level of each frequency right now, 20 Hz to 20 kHz. With MAX HOLD on, the orange line keeps the highest level seen.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Spectrogram</td>
+<td>display</td>
+<td>Frequencies over time: brighter = louder. FLAT is a heat map, DEPTH a 3-D waterfall.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FFT SIZE</td>
+<td>1024, 2048, 4096, 8192, 16384 (4096)</td>
+<td>Bigger = finer frequency detail, slower to react.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>WINDOW TYPE</td>
+<td>Hann, Hamming, Blackman-Harris, Flat Top, Rectangular (Hann)</td>
+<td>Analysis window. Hann is a good default; Flat Top reads levels most exactly; Blackman-Harris shows quiet tones next to loud ones best.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CHANNEL</td>
+<td>Mono (L+R), Left, Right, Side (L-R) (Mono (L+R))</td>
+<td>Which signal to analyse: Mono, Left, Right or Side (the stereo difference).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>AVERAGING</td>
+<td>0 to 100% (50)</td>
+<td>Smooths the spectrum: more = steadier, slower.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>HISTORY</td>
+<td>2 to 30 s (10)</td>
+<td>How much time the spectrogram shows.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>DISPLAY RANGE</td>
+<td>30 to 120 dB (90)</td>
+<td>How many dB the displays show below the top.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>PEAK / RMS</td>
+<td>Peak, RMS (Peak)</td>
+<td>PEAK follows each frequency's peaks; RMS shows the average power.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>MAX HOLD</td>
+<td>on / off (off)</td>
+<td>Keeps the highest level of each frequency (orange line).</td>
+</tr>
+<tr>
+<td>11</td>
+<td>FREEZE</td>
+<td>on / off (off)</td>
+<td>Stops both displays so you can study them.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>RESET</td>
+<td>button</td>
+<td>Clears MAX HOLD, the averaging and the spectrogram.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>FLAT / DEPTH</td>
+<td>Flat, Depth (Flat)</td>
+<td>Spectrogram style.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Peak frequency</td>
+<td>readout</td>
+<td>The loudest frequency right now.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Peak level</td>
+<td>readout, dBFS</td>
+<td>Its level.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>OUTPUT meters</td>
+<td></td>
+<td>Level out.</td>
+</tr>
+</tbody>
+</table>
+<p>Use CHANNEL = Side to see which frequencies make the mix wide.</p>
+<h3 id="31-delta-monitor">31 Delta Monitor</h3>
+<p>Lets you hear exactly what your other plugins are doing. It compares two points of the rack (for example the rack input and this slot's input) and plays the difference, the "delta". Put it in a slot after the plugins you want to check. It is only for listening: an export always passes the song through unchanged.</p>
+<figure><a href="img/plugin-31.jpg" target="_blank"><img src="img/plugin-31.jpg" alt="Delta Monitor with numbered callouts" loading="lazy"></a><figcaption>Delta Monitor with numbered callouts</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Control</th>
+<th>Range (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Delta view</td>
+<td>display</td>
+<td>Blue = dry, orange = processed, green = the difference. The text on the right shows the alignment in use.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Correlation</td>
+<td>display</td>
+<td>How alike dry and processed are: +1 = identical shape.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DRY level</td>
+<td>readout, dBFS</td>
+<td>Peak level of the dry signal.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>PROCESSED level</td>
+<td>readout, dBFS</td>
+<td>Peak level of the processed signal.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DELTA level</td>
+<td>readout, dBFS</td>
+<td>Peak level of the difference.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Correlation readout</td>
+<td>readout</td>
+<td>The same as a number.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MONITOR GAIN</td>
+<td>-24 to +24 dB (0)</td>
+<td>Listening volume (turn it up to hear a quiet delta).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>DELAY TRIM</td>
+<td>-10 to 10 ms (0)</td>
+<td>Fine alignment on top of AUTO ALIGN. Minus values delay the processed side.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>PROCESSED / DRY / DELTA</td>
+<td>Processed, Dry, Delta (Processed)</td>
+<td>What you hear.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>DRY SOURCE</td>
+<td>Rack Input, After Slot 1, After Slot 2, After Slot 3, After Slot 4, After Slot 5, After Slot 6, After Slot 7 (Rack Input)</td>
+<td>The point used as dry: the rack input, or after an earlier slot.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>AUTO ALIGN</td>
+<td>on / off (on)</td>
+<td>Lines dry and processed up exactly, using the delay the plugins in between report.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>PROCESSED SOURCE</td>
+<td>This Slot's Input, After Slot 1, After Slot 2, After Slot 3, After Slot 4, After Slot 5, After Slot 6, After Slot 7 (This Slot's Input)</td>
+<td>The point used as processed: this slot's input, or after an earlier slot. A point at or after this slot falls back to this slot's input.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Delta activity</td>
+<td>LED</td>
+<td>Brightens as the difference gets louder.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Meters</td>
+<td></td>
+<td>Dry (left pair), processed (middle pair) and delta (right pair).</td>
+</tr>
+</tbody>
+</table>
+<p>Put your mix plugins in slots 1 to 3 and Delta Monitor in slot 4, choose DELTA, and you hear only what those three plugins changed.</p>
+<h2 id="suno-fix-page">SUNO FIX page</h2>
+<p>SUNO FIX cleans every lane on its own, before the mixer: <strong>CLICKS</strong>, <strong>CLIP</strong>, <strong>SHIMMER</strong>, <strong>REVERB</strong>, <strong>BLEED</strong>, <strong>FIZZ</strong> and <strong>MUD</strong>. It is made for Suno WAVs and Suno stems: load each stem into its own lane and each one gets its own repair. Press key <strong>6</strong> or click the <strong>SUNO FIX</strong> tab.</p>
+<figure><a href="img/suno-fix-tab.jpg" target="_blank"><img src="img/suno-fix-tab.jpg" alt="SUNO FIX tab" loading="lazy"></a><figcaption>The SUNO FIX tab: one row per lane, a bar per repair, and what is being removed right now</figcaption></figure>
+<table>
+<thead><tr><th>Part</th><th>How to use it</th></tr></thead>
+<tbody>
+<tr><td>Lane rows</td><td>One row per lane. The seven bars show how far each repair is turned up on that lane. <strong>REMOVED</strong> shows what that lane loses right now (it holds the loudest moment for 1.5 seconds, so short clicks stay visible). Click a row to open the SUNO FIX plate on that lane.</td></tr>
+<tr><td>ANALYSIS</td><td>Listens to every loaded lane (in the background, the music keeps playing) and sets the knobs it thinks each lane needs. The plate's screen lists what it found. You can change any knob afterwards; <strong>RESET</strong> on the plate goes back to the ANALYSIS values.</td></tr>
+<tr><td>EXPORT ALL</td><td>Writes the full mix plus every loaded lane as its own cleaned WAV (after SUNO FIX, before the fader, pan and mute), all lined up to the same start.</td></tr>
+<tr><td>OPEN SUNO FIX</td><td>Opens the plate for the selected lane.</td></tr>
+</tbody></table>
+<h3 id="the-suno-fix-plate">The SUNO FIX plate</h3>
+<figure><a href="img/suno-fix-plate.jpg" target="_blank"><img src="img/suno-fix-plate.jpg" alt="The SUNO FIX plate on lane 3 after ANALYSIS (SHIMMER and FIZZ set)" loading="lazy"></a><figcaption>The SUNO FIX plate on lane 3 after ANALYSIS (SHIMMER and FIZZ set)</figcaption></figure>
+<table>
+<thead><tr><th>Part</th><th>How to use it</th></tr></thead>
+<tbody>
+<tr><td>1 - 13 lane buttons</td><td>Pick the lane the knobs work on.</td></tr>
+<tr><td>CLICKS</td><td>Removes short clicks and pops. Drum hits, consonants (t, k, p), plucked notes, voices and the edges of saw / square synths are left alone. Start around 30 - 50 %.</td></tr>
+<tr><td>CLIP</td><td>Rebuilds peaks that were cut flat (clipped).</td></tr>
+<tr><td>SHIMMER</td><td>Calms the watery, flickering highs above about 4 kHz that AI codecs leave on cymbals and "s" sounds.</td></tr>
+<tr><td>REVERB</td><td>Shortens tails and washy room sound. Held notes and new notes pass untouched.</td></tr>
+<tr><td>BLEED</td><td>Removes another stem leaking into this one (for example drums in the vocal stem). It compares this lane with the other loaded lanes.</td></tr>
+<tr><td>FIZZ</td><td>Lowers steady hiss and fizz. Works better after <strong>CAPTURE</strong>.</td></tr>
+<tr><td>MUD</td><td>Cuts a boomy 150 - 500 Hz build-up when it is too loud, plus rumble below 35 Hz. It is not suggested on bass or kick stems.</td></tr>
+<tr><td>KEY LISTEN</td><td>Plays only what SUNO FIX removes, on every lane. Use it to check that only junk is being taken out. Turn it off to hear the music again.</td></tr>
+<tr><td>BYPASS (top right)</td><td>This lane plays untouched (same timing).</td></tr>
+<tr><td>BYPASS (right column)</td><td>Every lane plays untouched: quick before / after comparison.</td></tr>
+<tr><td>CAPTURE</td><td>Turn it on while a part with only noise plays (an intro, a gap), then off. Every lane with FIZZ up learns that noise.</td></tr>
+<tr><td>LANE LOCK</td><td>While on, moving a knob sets that repair on all 13 lanes.</td></tr>
+<tr><td>RESET</td><td>This lane's knobs go back to the ANALYSIS values (or 0), the noise profile and the repair counters are cleared.</td></tr>
+<tr><td>Readouts</td><td><strong>SUNO FIX</strong>: on or off and the delay it adds. <strong>REMOVED</strong>: the loudest removed moment (held) and the average cut. <strong>REPAIRS</strong>: clicks and clips repaired since RESET, and whether a noise profile is captured.</td></tr>
+</tbody></table>
+<p><strong>Timing:</strong> while any SUNO FIX knob is above 0, every lane is delayed by the same 51 ms, processed or not, so stems never drift apart. Beat Forge waits the same 51 ms, so it stays on the beat with your stems. With every knob at 0, SUNO FIX switches itself off completely.</p>
+<p><strong>New in 2.0.9:</strong> the click finder was rebuilt. 2.0.8 mistook drum hits, sung notes and consonants for clicks (hundreds per minute) and dulled them. It now only repairs a spike that stands out from everything around it and is not the start of a new sound. ANALYSIS suggests lower CLICKS values to match. If a 2.0.8 project had CLICKS set high everywhere, press <strong>ANALYSIS</strong> again.</p>
+
+<h2 id="beat-forge-page">BEAT FORGE page</h2>
+<p>Beat Forge makes instrumentals from scratch: 8 tracks (KICK, SNARE, HATS, PERC, BASS, KEYS, LEAD, PAD) played by built-in synthesizers. There are no samples, so there is nothing to license: everything it makes is yours. Press key <strong>7</strong> or click the <strong>BEAT FORGE</strong> tab.</p>
+<figure><a href="img/beat-forge.jpg" target="_blank"><img src="img/beat-forge.jpg" alt="BEAT FORGE page" loading="lazy"></a><figcaption>BEAT FORGE: composer on top, tracks on the left, the selected track's notes on the right, its sound at the bottom</figcaption></figure>
+<h3 id="beat-forge-composer">Composer (top rows)</h3>
+<table>
+<thead><tr><th>Part</th><th>How to use it</th></tr></thead>
+<tbody>
+<tr><td>GENERATE</td><td>Writes a whole new beat in the genre, key and scale shown: chords, bass, drums, keys, pad and melody. Locked tracks stay as they are. Press it again for another idea.</td></tr>
+<tr><td>UNDO</td><td>Goes back to the beat before the last GENERATE, DICE, CLEAR TRACK or ASK CLAUDE.</td></tr>
+<tr><td>Genre</td><td>Trap, Pop Trap, Drill, Boom Bap, Outlaw Country, Folk, Gospel, Cinematic. Each has its own drum grooves, chord progressions, bass style and sounds.</td></tr>
+<tr><td>Key / Scale</td><td>The key and scale everything is written in. Pentatonic and Blues scales shape the melody; the chords come from the matching major or minor scale.</td></tr>
+<tr><td>Bars</td><td>Loop length: 1, 2, 4 or 8 bars.</td></tr>
+<tr><td>DENSITY</td><td>How busy: low = sparse (fewer drums, fewer tracks), high = full.</td></tr>
+<tr><td>VARIATION</td><td>How much changes from bar to bar: hat rolls, fills, kick changes, melody variations.</td></tr>
+<tr><td>HUMANIZE</td><td>Small timing and loudness differences so it feels played, not quantized.</td></tr>
+<tr><td>GENRE TEMPO</td><td>On: GENERATE also sets the tempo and swing for the genre. It never changes the tempo while stems are loaded (they would drift apart).</td></tr>
+<tr><td>BEAT FORGE ON</td><td>Off silences Beat Forge completely (no CPU).</td></tr>
+<tr><td>LEVEL</td><td>Beat Forge's overall level into the master bus.</td></tr>
+<tr><td>Text box + ASK CLAUDE</td><td>Type what you want ("dark outlaw country, slow, harmonica answers") and press ASK CLAUDE or Enter. Claude writes the notes; Beat Forge plays them. Needs your own key (see AI KEY). Takes about 20 - 60 seconds.</td></tr>
+<tr><td>edit this beat</td><td>On: Claude changes the current beat ("make the hats busier", "add a bass slide in bar 4"). Off: Claude starts from scratch.</td></tr>
+<tr><td>AI KEY</td><td>Paste your own Claude API key, pick Sonnet (about 4 cents a beat) or Opus (about 7 cents), see this month's spend. "Get a key" opens platform.claude.com.</td></tr>
+</tbody></table>
+<h3 id="beat-forge-tracks">Tracks and the note editor</h3>
+<table>
+<thead><tr><th>Part</th><th>How to use it</th></tr></thead>
+<tbody>
+<tr><td>Track name</td><td>Shows that track in the editor and its sound at the bottom. It lights up on every note.</td></tr>
+<tr><td>LOCK</td><td>Keeps the track when you press GENERATE or ASK CLAUDE.</td></tr>
+<tr><td>DICE</td><td>A new part for just this track, with the same chords and groove (for example a new melody over the same beat).</td></tr>
+<tr><td>M / S</td><td>Mute / solo the track.</td></tr>
+<tr><td>Slider</td><td>Track level.</td></tr>
+<tr><td>Editor (drums)</td><td>One row per sound (KICK; SNARE / CLAP / RIM; CLOSED / PEDAL / OPEN hat; toms, crash, tambourine, cowbell, shaker, clave). Click a box to add a hit; click a hit to remove it.</td></tr>
+<tr><td>Editor (melodic)</td><td>A piano roll. Click to add a note (you hear it), drag right to make it longer, click a note to remove it.</td></tr>
+<tr><td>Orange line</td><td>Where the loop is playing.</td></tr>
+</tbody></table>
+<h3 id="beat-forge-sound">Sound panel (bottom)</h3>
+<table>
+<thead><tr><th>Track</th><th>Sound types</th><th>Five knobs</th></tr></thead>
+<tbody>
+<tr><td>KICK</td><td>-</td><td>TUNE, DECAY, PUNCH (pitch drop at the start), CLICK (beater), DRIVE</td></tr>
+<tr><td>SNARE</td><td>-</td><td>TUNE, DECAY, TONE (body vs. noise), SNAP, DRIVE</td></tr>
+<tr><td>HATS</td><td>-</td><td>TUNE, CLOSED (closed hat length), OPEN (open hat length), TONE, WIDTH</td></tr>
+<tr><td>PERC</td><td>-</td><td>TUNE, LENGTH, TONE, DRIVE, WIDTH</td></tr>
+<tr><td>BASS</td><td>808, Reese, Pluck, Upright</td><td>DECAY, GLIDE (808 slides between overlapping notes), DRIVE, TONE, PUNCH</td></tr>
+<tr><td>KEYS</td><td>E-Piano, Bell, Organ, Guitar</td><td>TONE, DECAY, RELEASE, WIDTH, DRIVE</td></tr>
+<tr><td>LEAD</td><td>Saw, Square, Supersaw, Flute</td><td>CUTOFF, RESO, ENV, GLIDE, RELEASE</td></tr>
+<tr><td>PAD</td><td>Warm, Strings, Choir, Glass</td><td>CUTOFF, ATTACK, RELEASE, WIDTH, MOTION</td></tr>
+</tbody></table>
+<p><strong>PAN</strong>, <strong>REVERB</strong> and <strong>DELAY</strong> are the selected track's pan and its sends to Beat Forge's own reverb and tempo-synced ping-pong delay. <strong>REV SIZE</strong>, <strong>REV TONE</strong>, the delay time (1/16 to 1/2, dotted values marked D) and <strong>DLY FDBK</strong> set those two effects for every track. <strong>CHORDS</strong> shows the progression. <strong>CLEAR TRACK</strong> removes the selected track's notes.</p>
+<p><strong>PRINT TO LANES</strong> renders each playing Beat Forge track to its own WAV (8 to 128 bars, with the reverb and delay tails) and loads it into a free lane in STEM mode. Then Beat Forge switches itself off so nothing plays twice. From there it is ordinary audio: mix it on the Mixer page, clean it with SUNO FIX, export it, or use EXPORT ALL for stems. The WAVs are kept in Documents\Hybrid Elite Mafia\Beat Forge.</p>
+<p>Every control on the page is saved with the project and can be MIDI-learned (right-click it). Beat Forge goes through the Rack and the Master page like everything else, and plays in time with your stems, including SUNO FIX's delay.</p>
+
+<h3 id="make-a-beat-with-beat-forge">How to: make a beat with Beat Forge</h3>
+<figure><a href="img/howto-bf-make.jpg" target="_blank"><img src="img/howto-bf-make.jpg" alt="1 BEAT FORGE tab, 2 genre / key / scale / bars, 3 GENERATE and PLAY, 4 LOCK and DICE, 5 notes and sound, 6 PRINT TO LANES" loading="lazy"></a><figcaption>1 BEAT FORGE tab, 2 genre / key / scale / bars, 3 GENERATE and PLAY, 4 LOCK and DICE, 5 notes and sound, 6 PRINT TO LANES</figcaption></figure>
+<ol>
+<li>Click the <strong>BEAT FORGE</strong> tab (key 7).</li>
+<li>Pick a genre, key and scale, and how many bars.</li>
+<li>Press <strong>GENERATE</strong>, then <strong>PLAY</strong>. Press GENERATE again until you like the idea.</li>
+<li>Like the drums but not the melody? <strong>LOCK</strong> the tracks you like and press GENERATE, or press <strong>DICE</strong> on just the melody track.</li>
+<li>Change sounds at the bottom, fix single notes in the editor.</li>
+<li>Press <strong>PRINT TO LANES</strong> to turn it into audio lanes, then mix and export as usual.</li>
+</ol>
+<h3 id="keep-parts-and-re-roll">How to: keep the parts you like, re-roll the rest</h3>
+<figure><a href="img/howto-bf-lock.jpg" target="_blank"><img src="img/howto-bf-lock.jpg" alt="1 LOCK (kick, snare and hats locked here), 2 GENERATE, 3 DICE on one track, 4 UNDO" loading="lazy"></a><figcaption>1 LOCK (kick, snare and hats locked here), 2 GENERATE, 3 DICE on one track, 4 UNDO</figcaption></figure>
+<ol>
+<li>Press <strong>LOCK</strong> on every track you want to keep. It turns gold.</li>
+<li>Press <strong>GENERATE</strong>: every unlocked track gets a new part. New chords are picked too, so lock drums freely, but if you lock BASS, KEYS, LEAD or PAD, use DICE on the others instead (step 3) so everything stays on the same chords.</li>
+<li>Press <strong>DICE</strong> on one track for a new part on just that track, over the same chords and groove.</li>
+<li>Liked the old one better? Press <strong>UNDO</strong> (one step back).</li>
+</ol>
+<h3 id="edit-beat-forge-notes">How to: change single notes</h3>
+<figure><a href="img/howto-bf-notes.jpg" target="_blank"><img src="img/howto-bf-notes.jpg" alt="1 the track name, 2 the editor (piano roll for BASS here), 3 CLEAR TRACK, 4 the track's sound" loading="lazy"></a><figcaption>1 the track name, 2 the editor (piano roll for BASS here), 3 CLEAR TRACK, 4 the track's sound</figcaption></figure>
+<ol>
+<li>Click a track name (here <strong>BASS</strong>) to show it in the editor.</li>
+<li>In the editor: click an empty spot to add a note (you hear it), drag right while holding the mouse to make it longer, click a note to remove it. Drum tracks show one row per sound: click a box to add a hit, click a hit to remove it. The orange line shows where the loop is playing.</li>
+<li><strong>CLEAR TRACK</strong> empties the track so you can draw it yourself.</li>
+<li>Change how the track sounds with the type list and the knobs at the bottom.</li>
+</ol>
+<h3 id="ask-claude-with-your-own-key">How to: ask Claude for a beat (your own key)</h3>
+<figure><a href="img/howto-ai-key.jpg" target="_blank"><img src="img/howto-ai-key.jpg" alt="The AI KEY window: 1 Get a key, 2 paste the key here, 3 pick the model, 4 Save. On Windows the line above the key says it is encrypted with your Windows account; this picture came from the test build." loading="lazy"></a><figcaption>The AI KEY window: 1 Get a key, 2 paste the key here, 3 pick the model, 4 Save. On Windows the line above the key says it is encrypted with your Windows account; this picture came from the test build.</figcaption></figure>
+<figure><a href="img/howto-ask-claude.jpg" target="_blank"><img src="img/howto-ask-claude.jpg" alt="Then: 1 AI KEY, 2 type what you want, 3 ASK CLAUDE, 4 edit this beat and UNDO" loading="lazy"></a><figcaption>Then: 1 AI KEY, 2 type what you want, 3 ASK CLAUDE, 4 edit this beat and UNDO</figcaption></figure>
+<ol>
+<li>Get a Claude API key: go to <strong>platform.claude.com</strong>, sign in, open <strong>API keys</strong> and create one. On a Max plan, link that Console organization in claude.ai under <strong>Settings &gt; Billing</strong> to use the plan's monthly API credits (available after 7 days on Max).</li>
+<li>In Beat Forge press <strong>AI KEY</strong>, paste the key, pick the model, press <strong>Save</strong>. The key stays on this computer (encrypted with your Windows account) and is only ever sent to Claude.</li>
+<li>Type what you want in the text box and press <strong>ASK CLAUDE</strong>. The status line shows the cost of each answer and this month's total.</li>
+<li>Not what you wanted? <strong>UNDO</strong>, change the words, ask again. With <strong>edit this beat</strong> on you can ask for changes step by step.</li>
+</ol>
+<p>Everyone who installs Hybrid Studio uses their own key: requests are billed to that key's owner, never to anybody else.</p>
+
+<h3 id="print-beat-forge-to-lanes">How to: turn a Beat Forge beat into audio lanes</h3>
+<figure><a href="img/howto-bf-print.jpg" target="_blank"><img src="img/howto-bf-print.jpg" alt="1 how long, 2 Print" loading="lazy"></a><figcaption>1 how long, 2 Print</figcaption></figure>
+<figure><a href="img/howto-bf-print-result.jpg" target="_blank"><img src="img/howto-bf-print-result.jpg" alt="3 the result: one lane per Beat Forge track, already in STEM mode" loading="lazy"></a><figcaption>3 the result: one lane per Beat Forge track, already in STEM mode</figcaption></figure>
+<ol>
+<li>Press <strong>PRINT TO LANES</strong> (bottom right of Beat Forge) and pick the <strong>Length</strong>: 8 to 128 bars. The loop repeats to fill it.</li>
+<li>Press <strong>Print</strong>. A progress bar shows each track being rendered.</li>
+<li>Each track lands in its own free lane as a WAV (<strong>BF Kick</strong>, <strong>BF Snare</strong> and so on) in STEM mode, and Beat Forge switches itself off so nothing plays twice. Mix, fix (SUNO FIX, Rack) and export like any other stems.</li>
+</ol>
+<p>The WAVs are saved in <code>Documents\Hybrid Elite Mafia\Beat Forge</code>, in a folder named with the date and time.</p>
+
+<h2 id="song-forge-page">SONG FORGE page</h2>
+<p>SONG FORGE makes complete songs, vocals included, from a style and your lyrics, using <strong>ACE-Step 1.5</strong>: a free, open-source music model (MIT license) that runs on <strong>your own computer</strong>. No subscription, no upload, no account: the songs never leave your PC. Press key 8 or click the SONG FORGE tab.</p>
+<p class="tip"><strong>What you need:</strong> an NVIDIA graphics card (an RTX 5060 Laptop GPU with 8 GB works: up to 2 takes at a time and songs up to 8 minutes with SMART on), about 20 GB of free disk space for ACE-Step and its model, and the internet once to download them. The phone version does not have SONG FORGE.</p>
+<h3 id="song-forge-setup">How to: set up ACE-Step (once)</h3>
+<figure><a href="img/songforge-setup.jpg" target="_blank"><img src="img/songforge-setup.jpg" alt="The SET UP window: 1 GET ACE-STEP, 2 where you unpacked it (or BROWSE...), 3 SAVE" loading="lazy"></a><figcaption>The SET UP window: 1 GET ACE-STEP, 2 where you unpacked it (or BROWSE...), 3 SAVE</figcaption></figure>
+<ol>
+<li>On the SONG FORGE tab press <strong>SET UP</strong>, then <strong>GET ACE-STEP</strong>. Your browser opens ACE-Step's install page. Download the <strong>Windows portable package</strong> (<code>ACE-Step-1.5.7z</code>) and unpack it (7-Zip) to a short folder such as <code>C:\ACE-Step-1.5</code>.</li>
+<li>Press <strong>SET UP</strong> again, type that folder or press <strong>BROWSE...</strong> and pick it (the folder that has <code>start_api_server.bat</code> in it). Leave the server address as it is.</li>
+<li>Press <strong>SAVE</strong>, then <strong>START ENGINE</strong>. A black window opens: that is ACE-Step. The very first start downloads the model (several GB) and can take a long time. Leave the window open. When the light on the SONG FORGE tab turns <strong>green</strong> (ENGINE READY), you can make songs.</li>
+</ol>
+<p>Next time just press <strong>START ENGINE</strong> (about a minute until green). Closing the black window stops ACE-Step.</p>
+<h3 id="song-forge-make">How to: make a song</h3>
+<figure><a href="img/howto-songforge.jpg" target="_blank"><img src="img/howto-songforge.jpg" alt="1 START ENGINE / SET UP, 2 STYLE, 3 LYRICS, 4 length, tempo, takes, key, time, language, SMART, INSTRUMENTAL, 5 GENERATE, 6 the takes, 7 LOAD TO LANE" loading="lazy"></a><figcaption>1 START ENGINE / SET UP, 2 STYLE, 3 LYRICS, 4 length, tempo, takes, key, time, language, SMART, INSTRUMENTAL, 5 GENERATE, 6 the takes, 7 LOAD TO LANE</figcaption></figure>
+<ol>
+<li>Press <strong>START ENGINE</strong> and wait for the green light.</li>
+<li><strong>STYLE</strong>: genre, instruments, mood and voice in plain words, e.g. <em>dark outlaw country, slow, baritone male vocal, slide guitar, harmonica, dusty drums</em>.</li>
+<li><strong>LYRICS</strong>: your words with section tags: <code>[Verse]</code>, <code>[Chorus]</code>, <code>[Bridge]</code>, <code>[Outro]</code>. Leave it empty (or turn on INSTRUMENTAL) for no vocals.</li>
+<li>Settings: <strong>LENGTH</strong> in seconds (10 - 600), <strong>BPM</strong> (0 lets ACE-Step pick), <strong>TAKES</strong> (versions made at once; 2 at most on an 8 GB card), key, time signature, language of the lyrics. <strong>SMART</strong> lets ACE-Step plan the song first: better structure, a bit slower. <strong>INSTRUMENTAL</strong>: no vocals.</li>
+<li><strong>GENERATE</strong>. The line under it shows ACE-Step's progress. <strong>CANCEL</strong> stops waiting.</li>
+<li>The takes appear in the list (length, tempo, key). They are saved as WAV files in <code>Documents\Hybrid Elite Mafia\Song Forge</code>, in a folder named with the date and time, together with a text file of what you asked for. <strong>OPEN FOLDER</strong> shows them.</li>
+<li>Pick a take and press <strong>LOAD TO LANE</strong> (or double-click it): it goes into the next free lane in STEM mode, ready for SUNO FIX, the Rack, the mixer and EXPORT.</li>
+</ol>
+<figure><a href="img/songforge-lane.jpg" target="_blank"><img src="img/songforge-lane.jpg" alt="8 the take in lane 1 (STEM mode), playing" loading="lazy"></a><figcaption>8 the take in lane 1 (STEM mode), playing</figcaption></figure>
+<p class="tip"><strong>Good to know.</strong> ACE-Step's own write-up says its vocals are not as strong as its music yet, and results vary from one try to the next: make a few takes and keep the best. Everything you make is yours to use, including commercially, under ACE-Step's license. ACE-Step can also learn a personal style (a LoRA) from about 8 of your songs in its own window; Suno's terms of service forbid using songs made on Suno to train other AI models, so use music that did not come from Suno for that.</p>
+<p><strong>Troubleshooting.</strong> Light stays red: the black ACE-Step window is closed or still loading; look in it for errors. "Could not make the song: CUDA out of memory": lower TAKES to 1, turn SMART off, or make the song shorter. "ACE-Step refused the API key": you set a key in ACE-Step; type the same one in SET UP.</p>
+
+<h2 id="exporting-a-wav">Exporting a WAV</h2>
+<p>Click <strong>EXPORT</strong> (or Ctrl+E). The export renders the full master output (lanes, Rack plugins and Master page) into a WAV file in the background. It doesn't play through your speakers, and it uses the settings as they were when you clicked Export.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Choices</th>
+<th>Pick this when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Format</td>
+<td>16-bit PCM (TPDF dither), <strong>24-bit PCM</strong> (default), 32-bit float</td>
+<td>24-bit for mastering or sending to someone; 16-bit for CD-style files; 32-bit float to keep headroom for further processing.</td>
+</tr>
+<tr>
+<td>Sample rate</td>
+<td>44100, <strong>48000</strong> (default), 88200, 96000</td>
+<td>Match where the file is going: 44100 for CD/most streaming uploads, 48000 for video.</td>
+</tr>
+<tr>
+<td>Length</td>
+<td><strong>Longest stem</strong> or Pattern bars</td>
+<td><strong>Longest stem</strong> exports the whole song (chosen for you when stems are loaded). <strong>Pattern bars</strong> exports a set number of bars of the step sequencer, for beats and loops.</td>
+</tr>
+<tr>
+<td>Bars (pattern mode)</td>
+<td>1 to 512 (default 2)</td>
+<td>Only used with Pattern bars. One pass of the sequencer is 2 bars.</td>
+</tr>
+<tr>
+<td>Tail</td>
+<td>No tail, 1 s, 2 s, 4 s</td>
+<td>Adds time at the end so reverb or ringing can fade instead of being cut.</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>Export</strong>, choose a name and folder (it starts in <strong>Documents\Hybrid Elite Mafia\Exports</strong>, named "HEM Export.wav"), and save. The status line reports when it is finished. LOOP is ignored during export, so the file holds the song once.</p>
+<h2 id="midi-keyboards-midi-learn-and-midi-files">MIDI: keyboards, MIDI Learn and MIDI files</h2>
+<p><strong>Playing lanes from a keyboard or pad controller.</strong> Plug it in before opening the app (all MIDI inputs are switched on the first time; change them in <strong>File &gt; Audio / MIDI Settings</strong>). Notes 36 to 48 (C1 to C2) trigger lanes 1 to 13, on any MIDI channel. Only lanes in <strong>SEQ</strong> mode respond; STEM lanes ignore notes. Hits play at full level: how hard you strike doesn't change the volume yet.</p>
+<p><strong>MIDI Learn: control any knob or button from hardware.</strong></p>
+<ol>
+<li>Right-click the knob, fader, button or menu box on screen.</li>
+<li>Choose <strong>MIDI Learn</strong>. The status line says "MIDI Learn: move a hardware control...".</li>
+<li>Move a knob or fader on your controller. It is now linked, and the status says "MIDI mapping updated".</li>
+</ol>
+<p>Right-click the control again to see the link ("Mapped: Ch 1 CC 74") or <strong>Clear MIDI Mapping</strong>. Press <strong>Esc</strong> to cancel a learn. <strong>Edit &gt; Clear All MIDI Mappings</strong> removes every link. Links are saved with your project.</p>
+<p><strong>Importing a MIDI file as a beat</strong> (File &gt; Import MIDI Pattern..., or select a .mid in Open):</p>
+<ul>
+<li>Notes 36 to 48 go on the matching lanes (36 = lane 1). If the file uses other notes, its different pitches are placed on lanes 1 to 13 from lowest to highest.</li>
+<li>Notes snap to the nearest 16th. Only the first 2 bars fit (the grid is 32 steps); a message tells you how many notes were left out.</li>
+<li>More than 13 different pitches: the extras are left out, and a message says so.</li>
+<li>The file's tempo sets the BPM.</li>
+<li>Importing replaces the current pattern. Samples are not changed: load sounds into those lanes and set them to SEQ.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Suno chain preset made the song dull or thin</td>
+<td>Load the <strong>Light</strong> version of the same preset, or bypass slots one at a time to find which plugin does it. Put Delta Monitor in an empty slot and choose DELTA to hear what is being removed.</td>
+</tr>
+<tr>
+<td>After loading a chain my old rack is gone</td>
+<td>Loading a chain replaces all 8 slots. Plugins it did not use kept their settings: pick them again in a slot. Save the project (Ctrl+S) before trying chains if you want to come back.</td>
+</tr>
+<tr>
+<td>I press PLAY and hear nothing</td>
+<td>Read the status line (top right). "Silent: lane n is in SEQ mode with no steps lit" means that lane is waiting for steps: set it to <strong>STEM</strong> on the Mixer page, or light steps on the Sequencer. Also check MUTE/SOLO buttons and GAIN faders, and that the right speakers or headphones are chosen in <strong>File &gt; Audio / MIDI Settings</strong>.</td>
+</tr>
+<tr>
+<td>The meters move but I hear nothing</td>
+<td>The app is playing to a different output. Pick your device in <strong>File &gt; Audio / MIDI Settings</strong>.</td>
+</tr>
+<tr>
+<td>A file won't open</td>
+<td>Supported: WAV, AIFF, FLAC, OGG, MP3 audio; MID/MIDI files; .hemproj projects. Files longer than 15 minutes are refused. A message names the problem file.</td>
+</tr>
+<tr>
+<td>"All 13 lanes already have a sample"</td>
+<td>Empty a lane (lane name &gt; Clear Sample, or Edit &gt; Clear All Samples), or use <strong>File &gt; Import Audio to Lane</strong> to replace one.</td>
+</tr>
+<tr>
+<td>My song stops at the end</td>
+<td>Turn on <strong>LOOP</strong> to make it repeat.</td>
+</tr>
+<tr>
+<td>The export is only a few seconds long</td>
+<td>In the export window, set <strong>Length</strong> to <strong>Longest stem</strong>.</td>
+</tr>
+<tr>
+<td>Crackles or dropouts</td>
+<td>Raise the buffer size in <strong>File &gt; Audio / MIDI Settings</strong> (512 or 1024 samples), and remove Rack plugins you aren't using.</td>
+</tr>
+<tr>
+<td>A plugin window blinks or flickers</td>
+<td>Fixed in 2.0.3 (plugin windows are now drawn by the graphics card). Install the latest version.</td>
+</tr>
+<tr>
+<td>Master EQ frequencies show long decimals (80.0000000)</td>
+<td>Display bug in 2.0.2, fixed in 2.0.3. The sound was never affected.</td>
+</tr>
+</tbody>
+</table>
+<p>Your audio device choice is saved in <strong>%APPDATA%\Hybrid Elite Mafia</strong> and kept when you install an update. Projects are wherever you saved them; installing an update never touches them.</p>
+<h2 id="license">License</h2>
+<p>Hybrid Studio 2.0 is free software. © 2026 Steven Reliford / Hybrid Elite Mafia. All rights reserved.</p>
+<ul>
+<li>Free to install and use on your own computers, online or offline.</li>
+<li>Everything you make with it (songs, beats, stems, exports) is yours to use and sell.</li>
+<li>Not for resale, re-uploading, modification or reverse engineering. Share the official download link instead.</li>
+<li>The full agreement is shown when you install and saved as <strong>License.txt</strong> in the install folder (Start menu: "Hybrid Studio 2.0 License").</li>
+</ul></main></body></html>
