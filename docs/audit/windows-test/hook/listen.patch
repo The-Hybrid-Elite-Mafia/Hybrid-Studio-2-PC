@@ -7,7 +7,15 @@
  #include "IO/WavExporter.h"
  #include "IO/FileRouting.h"
  #ifndef HEM_VERSION_STRING
-@@ -114,7 +116,7 @@
+@@ -10,6 +12,7 @@
+  #include "HEMBinaryData.h"
+ #endif
+ 
++extern juce::CriticalSection auditMidiLock; extern juce::MidiBuffer auditMidi;
+ namespace hem
+ {
+ namespace
+@@ -114,7 +117,7 @@
  
     #if ! JUCE_ANDROID
      openGL.setComponentPaintingEnabled (true);
@@ -16,7 +24,7 @@
     #else
      nav.setThumbnail (canvas.faceplate);
      nav.addAction ("Menu", [this] { showMenu (0, nav.getActionButton (0)); });
-@@ -252,6 +254,7 @@
+@@ -252,6 +255,7 @@
  
  void MainComponent::onFrame()
  {
@@ -24,7 +32,7 @@
      ++frameCount;
      {
          const bool playing = engine.getAPVTS().getRawParameterValue (pid::play)->load() > 0.5f;
-@@ -717,15 +720,65 @@
+@@ -717,15 +721,66 @@
          if (auto* l = dynamic_cast<juce::Label*> (&c))      o->setProperty ("text", l->getText());
          if (auto* cb = dynamic_cast<juce::ComboBox*> (&c))  o->setProperty ("text", cb->getText());
          if (auto* lb = dynamic_cast<LearnableBase*> (&c))  o->setProperty ("param", lb->learnParamId());
@@ -48,6 +56,7 @@
 +}
  void MainComponent::runScreenshotHooks()
  {
++    if (envStr ("HEM_CTL").isNotEmpty()) juce::SystemStats::setApplicationCrashHandler ([] (void*) { juce::File (envStr ("HEM_CTL") + ".crash").replaceWithText (juce::SystemStats::getStackBacktrace()); });
      auto& apvts = engine.getAPVTS();
 +    if (const auto ctl = envStr ("HEM_CTL"); ctl.isNotEmpty())   // audit listening post: read state only (+ set / page / module helpers)
 +        std::thread ([this, ctl]
@@ -81,7 +90,7 @@
 +                        else if (a[0] == "lanes") { for (int i = 0; i < kNumLanes; ++i) { auto s = engine.getLaneSample (i); out << "|" << (s != nullptr && ! s->isEmpty() ? s->getFile().getFileName() + ":" + juce::String (s->getNumFrames()) : juce::String()); } }
 +                        else if (a[0] == "file") out = "OK " + project.getCurrentFile().getFullPathName();
 +                        else if (a[0] == "drop") { juce::StringArray f; for (int i = 4; i < a.size(); ++i) f.add (a[i].unquoted()); if (auto* peer = getPeer()) { juce::ComponentPeer::DragInfo di; di.files = f; di.position = { a[2].getIntValue(), a[3].getIntValue() }; peer->handleDragMove (di); out = peer->handleDragDrop (di) ? "OK dropped" : "OK refused"; } }
-+                        else if (a[0] == "midi") { juce::MidiBuffer mb; mb.addEvent (juce::MidiMessage (a[1].getIntValue(), a[2].getIntValue(), a[3].getIntValue()), 0); juce::AudioBuffer<float> b (2, 64); engine.suspendProcessing (true); juce::Thread::sleep (15); engine.processBlock (b, mb); engine.suspendProcessing (false); }
++                        else if (a[0] == "midi") { const juce::ScopedLock sl (auditMidiLock); auditMidi.addEvent (juce::MidiMessage (a[1].getIntValue(), a[2].getIntValue(), a[3].getIntValue()), 0); }
 +                        juce::File (ctl + ".tmp").replaceWithText (out); juce::File (ctl + ".tmp").moveFileTo (juce::File (ctl + ".out"));
 +                    });
 +                }
@@ -112,3 +121,21 @@
      setVisible (true);
  }
  
+--- a/Source/Main.cpp
++++ b/Source/Main.cpp
+@@ -10,6 +10,7 @@
+ 
+ #include <juce_audio_utils/juce_audio_utils.h>
+ 
++juce::CriticalSection auditMidiLock; juce::MidiBuffer auditMidi;   // audit only: hardware MIDI stand-in
+ namespace hem
+ {
+ /** Owns the audio graph. Destruction order matters: the player is detached from
+@@ -88,6 +89,7 @@
+         {
+             buf.clear();
+             midi.clear();
++            { const juce::ScopedLock sl (auditMidiLock); midi.swapWith (auditMidi); auditMidi.clear(); }
+             engine.processBlock (buf, midi);
+             next += 512.0 * 1000.0 / 48000.0;
+             const auto wait = next - juce::Time::getMillisecondCounterHiRes();
