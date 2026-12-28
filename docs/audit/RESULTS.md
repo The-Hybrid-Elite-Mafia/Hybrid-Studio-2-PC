@@ -1,6 +1,6 @@
 # Hybrid Studio 2.1.0 - full results list
 
-Every control, one line each. Total 2,375: 2,297 PASS, 69 FAIL, 0 DEAD, 0 FAKE, 9 NOT TESTED.
+Every control, one line each. Total 2,375: 2,366 PASS, 0 FAIL, 0 DEAD, 0 FAKE, 9 NOT TESTED.
 
 Short report: [REPORT.md](REPORT.md). Same list as a spreadsheet: [results-full.csv](results-full.csv).
 
@@ -12,12 +12,12 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | File menu | 21 | 21 | 0 | 0 | 0 | 0 |
 | Edit menu | 6 | 6 | 0 | 0 | 0 | 0 |
 | Studio menu | 11 | 11 | 0 | 0 | 0 | 0 |
-| Keyboard shortcuts | 16 | 15 | 1 | 0 | 0 | 0 |
+| Keyboard shortcuts | 16 | 16 | 0 | 0 | 0 | 0 |
 | Right-click menu (every control) | 4 | 4 | 0 | 0 | 0 | 0 |
 | Drag and drop | 3 | 3 | 0 | 0 | 0 | 0 |
 | Transport bar | 8 | 8 | 0 | 0 | 0 | 0 |
-| Mixer | 169 | 156 | 13 | 0 | 0 | 0 |
-| Sequencer | 521 | 508 | 13 | 0 | 0 | 0 |
+| Mixer | 169 | 169 | 0 | 0 | 0 | 0 |
+| Sequencer | 521 | 521 | 0 | 0 | 0 | 0 |
 | Master | 32 | 32 | 0 | 0 | 0 | 0 |
 | Analyzer | 5 | 5 | 0 | 0 | 0 | 0 |
 | Rack | 59 | 59 | 0 | 0 | 0 | 0 |
@@ -28,10 +28,10 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | Plugin 04 Multiband Dynamics | 71 | 71 | 0 | 0 | 0 | 0 |
 | Plugin 05 Vocal Rider | 15 | 15 | 0 | 0 | 0 | 0 |
 | Plugin 06 Breath / Mouth Control | 49 | 49 | 0 | 0 | 0 | 0 |
-| Plugin 07 Plosive Control | 15 | 14 | 1 | 0 | 0 | 0 |
+| Plugin 07 Plosive Control | 15 | 15 | 0 | 0 | 0 | 0 |
 | Plugin 08 Smart Gate / Expander | 22 | 22 | 0 | 0 | 0 | 0 |
 | Plugin 09 Clip Repair | 16 | 16 | 0 | 0 | 0 | 0 |
-| Plugin 10 Hum & Buzz Remover | 16 | 15 | 1 | 0 | 0 | 0 |
+| Plugin 10 Hum & Buzz Remover | 16 | 16 | 0 | 0 | 0 | 0 |
 | Plugin 11 DC / Subsonic Cleaner | 12 | 12 | 0 | 0 | 0 | 0 |
 | Plugin 12 Stereo Phase Lab | 16 | 16 | 0 | 0 | 0 | 0 |
 | Plugin 13 Mid/Side EQ | 61 | 61 | 0 | 0 | 0 | 0 |
@@ -41,7 +41,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | Plugin 17 Pitch / Formant Processor | 21 | 21 | 0 | 0 | 0 | 0 |
 | Plugin 18 Time / Pitch Stretch | 26 | 26 | 0 | 0 | 0 | 0 |
 | Plugin 19 Convolution Reverb | 21 | 21 | 0 | 0 | 0 | 0 |
-| Plugin 20 Algorithmic Reverb | 19 | 18 | 1 | 0 | 0 | 0 |
+| Plugin 20 Algorithmic Reverb | 19 | 19 | 0 | 0 | 0 | 0 |
 | Plugin 21 Multitap Delay | 78 | 78 | 0 | 0 | 0 | 0 |
 | Plugin 22 Tape Delay | 21 | 21 | 0 | 0 | 0 | 0 |
 | Plugin 23 Chorus / Flanger / Phaser | 21 | 21 | 0 | 0 | 0 | 0 |
@@ -54,7 +54,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | Plugin 30 Spectrum / Spectrogram | 19 | 19 | 0 | 0 | 0 | 0 |
 | Plugin 31 Delta Monitor | 21 | 21 | 0 | 0 | 0 | 0 |
 | SUNO FIX tab | 120 | 120 | 0 | 0 | 0 | 0 |
-| SUNO FIX plate | 152 | 113 | 39 | 0 | 0 | 0 |
+| SUNO FIX plate | 152 | 152 | 0 | 0 | 0 | 0 |
 | BEAT FORGE | 144 | 142 | 0 | 0 | 0 | 2 |
 | SONG FORGE | 19 | 19 | 0 | 0 | 0 | 0 |
 | Export WAV window | 7 | 7 | 0 | 0 | 0 | 0 |
@@ -64,7 +64,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | SONG SETUP window | 7 | 7 | 0 | 0 | 0 | 0 |
 | Audio / MIDI Settings window | 7 | 0 | 0 | 0 | 0 | 7 |
 | Save Preset window | 3 | 3 | 0 | 0 | 0 | 0 |
-| **All** | **2375** | **2297** | **69** | **0** | **0** | **9** |
+| **All** | **2375** | **2366** | **0** | **0** | **0** | **9** |
 
 ## Main window (29)
 
@@ -84,9 +84,9 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 12 | SONG FORGE tab | PASS | click shows the page |
 | 13 | Minimise button | PASS | Windows, real mouse/keys: minimises; comes back when picked again |
 | 14 | Maximise / restore button | PASS | Windows, real mouse/keys: fills the screen, click again restores the size |
-| 15 | Close button | PASS | closes the app at once, as the manual says. DANGER: no "save first?" question; unsaved work is lost (seen on Windows) |
+| 15 | Close button | PASS | Windows, real mouse/keys: same question as Quit when work is not saved (before: closed at once, work lost) |
 | 16 | Title area (double-click maximises) | PASS | Windows, real mouse/keys: double-click fills / restores, dragging moves the window |
-| 17 | Status line | PASS | shows what just happened on every action. NOTE: long messages are cut off with "..." (for example "Silent: lane 1 is in SEQ mode with no steps lit. Set...") |
+| 17 | Status line | PASS | shows what just happened on every action; a message too long for the corner is also shown in full for a few seconds above the transport bar |
 | 18 | INPUT L meter | PASS | test tone at -12.0 dBFS left: reads -12.0; meter moves with his song |
 | 19 | INPUT R meter | PASS | test tone at -18.0 dBFS right: reads -18.0; meter moves with his song |
 | 20 | OUTPUT L meter | PASS | test tone -12.0 left: reads -12.3 (default master chain in line); meter moves with his song |
@@ -124,7 +124,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 47 | Save As... | PASS | "Save Hybrid Studio Project" window, file written, title follows; Saved mine.hemproj |
 | 48 | Export WAV... | PASS | asks where to save ("Export WAV"), writes the file; "Exported e88.wav". NOTE every file fades in over its first 20 ms, see the bug list |
 | 49 | Audio / MIDI Settings... | PASS | opens the window |
-| 50 | Quit | PASS | closes the app at once, as the manual says. DANGER: no "save first?" question; unsaved work is lost (seen on Windows) |
+| 50 | Quit | PASS | Windows, real mouse/keys: nothing changed: closes. Unsaved work: asks Save / Don't Save / Cancel and each one does what it says |
 
 ## Edit menu (6)
 
@@ -133,7 +133,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 51 | Clear Pattern | PASS | all steps off, no question asked; "Pattern cleared" |
 | 52 | Clear All Samples | PASS | all 13 lanes empty (no question asked) |
 | 53 | Reset Mixer | PASS | every fader, pan, tune, mute, solo, mode, choke back to default. This also flips every STEM lane to SEQ, so the song goes silent until you set STEM again |
-| 54 | Reset Master Bus | PASS | resets EQ, compressor, limiter and drive, as the manual says. TRAP: the MICRO-CLIPPER on the same page is not reset, it stays on with its DRIVE |
+| 54 | Reset Master Bus | PASS | resets EQ, compressor, limiter and drive, as the manual says. The micro-clipper stays as it is (the manual now says so) |
 | 55 | Cancel MIDI Learn | PASS | after Cancel the next knob you turn is not picked up |
 | 56 | Clear All MIDI Mappings | PASS | the mapped knob stops following |
 
@@ -158,7 +158,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | No. | Control | Result | What was measured |
 |---|---|---|---|
 | 68 | F1 | PASS | asks the web browser to open the manual |
-| 69 | Spacebar | **FAIL** | Windows, real mouse/keys: plays and stops (also right after start). FAILS when a plugin window is in front: Space does nothing until you click the main window |
+| 69 | Spacebar | PASS | Windows, real mouse/keys: plays and stops, right after start and also with a plugin window or the SUNO FIX window in front (before: dead there) |
 | 70 | Ctrl+S | PASS | Windows, real mouse/keys: saves the project |
 | 71 | Ctrl+Shift+S | PASS | Windows, real mouse/keys: opens the Save As window, file written |
 | 72 | Ctrl+O | PASS | Windows, real mouse/keys: opens the file window, file loads |
@@ -212,7 +212,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 100 | Lane 1 name button | PASS | shows the file name; click opens: Lane 1, Load Sample..., Clear Sample, Audition |
 | 101 | Lane 1 name menu > Load Sample... | PASS | picker "Load sample into lane 1"; his stem lands in lane 1; Lane 1 loaded: 01 mix.wav  (0:40, set to STEM - press PLAY) |
 | 102 | Lane 1 name menu > Clear Sample | PASS | empties only this lane |
-| 103 | Lane 1 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 103 | Lane 1 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 104 | Lane 1 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 105 | Lane 1 CHOKE | PASS | same group: this lane is cut dead when lane 2 starts (only the new sound left, -141 dB); different groups: both ring |
 | 106 | Lane 1 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -225,7 +225,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 113 | Lane 2 name button | PASS | shows the file name; click opens: Lane 2, Load Sample..., Clear Sample, Audition |
 | 114 | Lane 2 name menu > Load Sample... | PASS | picker "Load sample into lane 2"; his stem lands in lane 2; Lane 2 loaded: 02 vocals.wav  (0:40, set to STEM - press PLAY) |
 | 115 | Lane 2 name menu > Clear Sample | PASS | empties only this lane |
-| 116 | Lane 2 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 116 | Lane 2 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 117 | Lane 2 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 118 | Lane 2 CHOKE | PASS | same group: this lane is cut dead when lane 3 starts (only the new sound left, -141 dB); different groups: both ring |
 | 119 | Lane 2 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -238,7 +238,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 126 | Lane 3 name button | PASS | shows the file name; click opens: Lane 3, Load Sample..., Clear Sample, Audition |
 | 127 | Lane 3 name menu > Load Sample... | PASS | picker "Load sample into lane 3"; his stem lands in lane 3; Lane 3 loaded: 03 backing.wav  (0:40, set to STEM - press PLAY) |
 | 128 | Lane 3 name menu > Clear Sample | PASS | empties only this lane |
-| 129 | Lane 3 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 129 | Lane 3 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -142 dB) |
 | 130 | Lane 3 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -142 / -142 dB); STEM: plays the whole file from the top |
 | 131 | Lane 3 CHOKE | PASS | same group: this lane is cut dead when lane 4 starts (only the new sound left, -142 dB); different groups: both ring |
 | 132 | Lane 3 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -251,7 +251,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 139 | Lane 4 name button | PASS | shows the file name; click opens: Lane 4, Load Sample..., Clear Sample, Audition |
 | 140 | Lane 4 name menu > Load Sample... | PASS | picker "Load sample into lane 4"; his stem lands in lane 4; Lane 4 loaded: 04 drums.wav  (0:40, set to STEM - press PLAY) |
 | 141 | Lane 4 name menu > Clear Sample | PASS | empties only this lane |
-| 142 | Lane 4 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 142 | Lane 4 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 143 | Lane 4 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 144 | Lane 4 CHOKE | PASS | same group: this lane is cut dead when lane 5 starts (only the new sound left, -141 dB); different groups: both ring |
 | 145 | Lane 4 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -264,7 +264,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 152 | Lane 5 name button | PASS | shows the file name; click opens: Lane 5, Load Sample..., Clear Sample, Audition |
 | 153 | Lane 5 name menu > Load Sample... | PASS | picker "Load sample into lane 5"; his stem lands in lane 5; Lane 5 loaded: 05 bass.wav  (0:40, set to STEM - press PLAY) |
 | 154 | Lane 5 name menu > Clear Sample | PASS | empties only this lane |
-| 155 | Lane 5 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 155 | Lane 5 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 156 | Lane 5 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 157 | Lane 5 CHOKE | PASS | same group: this lane is cut dead when lane 6 starts (only the new sound left, -141 dB); different groups: both ring |
 | 158 | Lane 5 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -277,7 +277,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 165 | Lane 6 name button | PASS | shows the file name; click opens: Lane 6, Load Sample..., Clear Sample, Audition |
 | 166 | Lane 6 name menu > Load Sample... | PASS | picker "Load sample into lane 6"; his stem lands in lane 6; Lane 6 loaded: 06 guitar.wav  (0:40, set to STEM - press PLAY) |
 | 167 | Lane 6 name menu > Clear Sample | PASS | empties only this lane |
-| 168 | Lane 6 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 168 | Lane 6 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 169 | Lane 6 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 170 | Lane 6 CHOKE | PASS | same group: this lane is cut dead when lane 7 starts (only the new sound left, -141 dB); different groups: both ring |
 | 171 | Lane 6 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -290,7 +290,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 178 | Lane 7 name button | PASS | shows the file name; click opens: Lane 7, Load Sample..., Clear Sample, Audition |
 | 179 | Lane 7 name menu > Load Sample... | PASS | picker "Load sample into lane 7"; his stem lands in lane 7; Lane 7 loaded: 07 keyboard.wav  (0:40, set to STEM - press PLAY) |
 | 180 | Lane 7 name menu > Clear Sample | PASS | empties only this lane |
-| 181 | Lane 7 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 181 | Lane 7 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 182 | Lane 7 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 183 | Lane 7 CHOKE | PASS | same group: this lane is cut dead when lane 8 starts (only the new sound left, -136 dB); different groups: both ring |
 | 184 | Lane 7 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -303,7 +303,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 191 | Lane 8 name button | PASS | shows the file name; click opens: Lane 8, Load Sample..., Clear Sample, Audition |
 | 192 | Lane 8 name menu > Load Sample... | PASS | picker "Load sample into lane 8"; his stem lands in lane 8; Lane 8 loaded: 08 percussion.wav  (0:26, set to STEM - press PLAY) |
 | 193 | Lane 8 name menu > Clear Sample | PASS | empties only this lane |
-| 194 | Lane 8 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 194 | Lane 8 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -126 dB) |
 | 195 | Lane 8 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -126 / -126 dB); STEM: plays the whole file from the top |
 | 196 | Lane 8 CHOKE | PASS | same group: this lane is cut dead when lane 9 starts (only the new sound left, -122 dB); different groups: both ring |
 | 197 | Lane 8 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -316,7 +316,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 204 | Lane 9 name button | PASS | shows the file name; click opens: Lane 9, Load Sample..., Clear Sample, Audition |
 | 205 | Lane 9 name menu > Load Sample... | PASS | picker "Load sample into lane 9"; his stem lands in lane 9; Lane 9 loaded: 09 strings.wav  (0:40, set to STEM - press PLAY) |
 | 206 | Lane 9 name menu > Clear Sample | PASS | empties only this lane |
-| 207 | Lane 9 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 207 | Lane 9 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 208 | Lane 9 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 209 | Lane 9 CHOKE | PASS | same group: this lane is cut dead when lane 10 starts (only the new sound left, -89 dB); different groups: both ring |
 | 210 | Lane 9 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -329,7 +329,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 217 | Lane 10 name button | PASS | shows the file name; click opens: Lane 10, Load Sample..., Clear Sample, Audition |
 | 218 | Lane 10 name menu > Load Sample... | PASS | picker "Load sample into lane 10"; his stem lands in lane 10; Lane 10 loaded: 10 synth.wav  (0:40, set to STEM - press PLAY) |
 | 219 | Lane 10 name menu > Clear Sample | PASS | empties only this lane |
-| 220 | Lane 10 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 220 | Lane 10 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 221 | Lane 10 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 222 | Lane 10 CHOKE | PASS | same group: this lane is cut dead when lane 11 starts (only the new sound left, -141 dB); different groups: both ring |
 | 223 | Lane 10 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -342,7 +342,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 230 | Lane 11 name button | PASS | shows the file name; click opens: Lane 11, Load Sample..., Clear Sample, Audition |
 | 231 | Lane 11 name menu > Load Sample... | PASS | picker "Load sample into lane 11"; his stem lands in lane 11; Lane 11 loaded: 11 fx.wav  (0:40, set to STEM - press PLAY) |
 | 232 | Lane 11 name menu > Clear Sample | PASS | empties only this lane |
-| 233 | Lane 11 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 233 | Lane 11 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 234 | Lane 11 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 235 | Lane 11 CHOKE | PASS | same group: this lane is cut dead when lane 12 starts (only the new sound left, -141 dB); different groups: both ring |
 | 236 | Lane 11 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -355,7 +355,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 243 | Lane 12 name button | PASS | shows the file name; click opens: Lane 12, Load Sample..., Clear Sample, Audition |
 | 244 | Lane 12 name menu > Load Sample... | PASS | picker "Load sample into lane 12"; his stem lands in lane 12; Lane 12 loaded: 12 brass.wav  (0:40, set to STEM - press PLAY) |
 | 245 | Lane 12 name menu > Clear Sample | PASS | empties only this lane |
-| 246 | Lane 12 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 246 | Lane 12 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -141 dB) |
 | 247 | Lane 12 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -141 / -141 dB); STEM: plays the whole file from the top |
 | 248 | Lane 12 CHOKE | PASS | same group: this lane is cut dead when lane 13 starts (only the new sound left, -141 dB); different groups: both ring |
 | 249 | Lane 12 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -368,7 +368,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 256 | Lane 13 name button | PASS | shows the file name; click opens: Lane 13, Load Sample..., Clear Sample, Audition |
 | 257 | Lane 13 name menu > Load Sample... | PASS | picker "Load sample into lane 13"; his stem lands in lane 13; Lane 13 loaded: 13 woodwinds.wav  (0:40, set to STEM - press PLAY) |
 | 258 | Lane 13 name menu > Clear Sample | PASS | empties only this lane |
-| 259 | Lane 13 name menu > Audition | **FAIL** | SEQ lane: plays the sound once (match -141 dB). STEM lane (every loaded stem): silent |
+| 259 | Lane 13 name menu > Audition | PASS | plays the sound once, no PLAY needed (match -142 dB) |
 | 260 | Lane 13 Mode SEQ/STEM | PASS | SEQ: plays only on lit steps 1 and 5 (match -142 / -142 dB); STEM: plays the whole file from the top |
 | 261 | Lane 13 CHOKE | PASS | same group: this lane is cut dead when lane 1 starts (only the new sound left, -141 dB); different groups: both ring |
 | 262 | Lane 13 TUNE | PASS | +12 semitones: speed measured 2.000x, 4 s file ends after 2 s; -12 plays half speed |
@@ -382,7 +382,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 
 | No. | Control | Result | What was measured |
 |---|---|---|---|
-| 268 | Lane 1 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 268 | Lane 1 row label (click = hear it) | PASS | right-click shows "Lane 1" + 7 items; left click plays the sample once (5 of 5 clicks showed in the MASTER OUT waveform) |
 | 269 | Lane 1 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 270 | Lane 1 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 271 | Lane 1 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -422,7 +422,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 305 | Lane 1 row menu > Fill Every 2 | PASS | every second step on |
 | 306 | Lane 1 row menu > Fill All | PASS | all 32 on |
 | 307 | Lane 1 row menu > Invert | PASS | on becomes off and the other way round |
-| 308 | Lane 2 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 308 | Lane 2 row label (click = hear it) | PASS | right-click shows "Lane 2" + 7 items; left click plays the sample once (5 of 5 clicks showed in the MASTER OUT waveform) |
 | 309 | Lane 2 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 310 | Lane 2 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 311 | Lane 2 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -462,7 +462,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 345 | Lane 2 row menu > Fill Every 2 | PASS | every second step on |
 | 346 | Lane 2 row menu > Fill All | PASS | all 32 on |
 | 347 | Lane 2 row menu > Invert | PASS | on becomes off and the other way round |
-| 348 | Lane 3 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 348 | Lane 3 row label (click = hear it) | PASS | right-click shows "Lane 3" + 7 items; left click plays the sample once (picture changed by 8393471 on the meters / waveform) |
 | 349 | Lane 3 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 350 | Lane 3 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 351 | Lane 3 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -502,7 +502,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 385 | Lane 3 row menu > Fill Every 2 | PASS | every second step on |
 | 386 | Lane 3 row menu > Fill All | PASS | all 32 on |
 | 387 | Lane 3 row menu > Invert | PASS | on becomes off and the other way round |
-| 388 | Lane 4 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 388 | Lane 4 row label (click = hear it) | PASS | right-click shows "Lane 4" + 7 items; left click plays the sample once (picture changed by 22548783 on the meters / waveform) |
 | 389 | Lane 4 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 390 | Lane 4 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 391 | Lane 4 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -542,7 +542,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 425 | Lane 4 row menu > Fill Every 2 | PASS | every second step on |
 | 426 | Lane 4 row menu > Fill All | PASS | all 32 on |
 | 427 | Lane 4 row menu > Invert | PASS | on becomes off and the other way round |
-| 428 | Lane 5 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 428 | Lane 5 row label (click = hear it) | PASS | right-click shows "Lane 5" + 7 items; left click plays the sample once (picture changed by 17352587 on the meters / waveform) |
 | 429 | Lane 5 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 430 | Lane 5 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 431 | Lane 5 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -582,7 +582,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 465 | Lane 5 row menu > Fill Every 2 | PASS | every second step on |
 | 466 | Lane 5 row menu > Fill All | PASS | all 32 on |
 | 467 | Lane 5 row menu > Invert | PASS | on becomes off and the other way round |
-| 468 | Lane 6 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 468 | Lane 6 row label (click = hear it) | PASS | right-click shows "Lane 6" + 7 items; left click plays the sample once (picture changed by 21252346 on the meters / waveform) |
 | 469 | Lane 6 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 470 | Lane 6 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 471 | Lane 6 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -622,7 +622,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 505 | Lane 6 row menu > Fill Every 2 | PASS | every second step on |
 | 506 | Lane 6 row menu > Fill All | PASS | all 32 on |
 | 507 | Lane 6 row menu > Invert | PASS | on becomes off and the other way round |
-| 508 | Lane 7 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 508 | Lane 7 row label (click = hear it) | PASS | right-click shows "Lane 7" + 7 items; left click plays the sample once (picture changed by 19403787 on the meters / waveform) |
 | 509 | Lane 7 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 510 | Lane 7 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 511 | Lane 7 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -662,7 +662,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 545 | Lane 7 row menu > Fill Every 2 | PASS | every second step on |
 | 546 | Lane 7 row menu > Fill All | PASS | all 32 on |
 | 547 | Lane 7 row menu > Invert | PASS | on becomes off and the other way round |
-| 548 | Lane 8 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 548 | Lane 8 row label (click = hear it) | PASS | right-click shows "Lane 8" + 7 items; left click plays the sample once (5 of 5 clicks showed in the MASTER OUT waveform) |
 | 549 | Lane 8 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 550 | Lane 8 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 551 | Lane 8 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -702,7 +702,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 585 | Lane 8 row menu > Fill Every 2 | PASS | every second step on |
 | 586 | Lane 8 row menu > Fill All | PASS | all 32 on |
 | 587 | Lane 8 row menu > Invert | PASS | on becomes off and the other way round |
-| 588 | Lane 9 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 588 | Lane 9 row label (click = hear it) | PASS | right-click shows "Lane 9" + 7 items; left click plays the sample once (picture changed by 23062337 on the meters / waveform) |
 | 589 | Lane 9 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 590 | Lane 9 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 591 | Lane 9 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -742,7 +742,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 625 | Lane 9 row menu > Fill Every 2 | PASS | every second step on |
 | 626 | Lane 9 row menu > Fill All | PASS | all 32 on |
 | 627 | Lane 9 row menu > Invert | PASS | on becomes off and the other way round |
-| 628 | Lane 10 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 628 | Lane 10 row label (click = hear it) | PASS | right-click shows "Lane 10" + 7 items; left click plays the sample once (picture changed by 9148106 on the meters / waveform) |
 | 629 | Lane 10 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 630 | Lane 10 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 631 | Lane 10 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -782,7 +782,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 665 | Lane 10 row menu > Fill Every 2 | PASS | every second step on |
 | 666 | Lane 10 row menu > Fill All | PASS | all 32 on |
 | 667 | Lane 10 row menu > Invert | PASS | on becomes off and the other way round |
-| 668 | Lane 11 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 668 | Lane 11 row label (click = hear it) | PASS | right-click shows "Lane 11" + 7 items; left click plays the sample once (picture changed by 5873641 on the meters / waveform) |
 | 669 | Lane 11 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 670 | Lane 11 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 671 | Lane 11 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -822,7 +822,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 705 | Lane 11 row menu > Fill Every 2 | PASS | every second step on |
 | 706 | Lane 11 row menu > Fill All | PASS | all 32 on |
 | 707 | Lane 11 row menu > Invert | PASS | on becomes off and the other way round |
-| 708 | Lane 12 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 708 | Lane 12 row label (click = hear it) | PASS | right-click shows "Lane 12" + 7 items; left click plays the sample once (picture changed by 7666806 on the meters / waveform) |
 | 709 | Lane 12 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 710 | Lane 12 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 711 | Lane 12 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -862,7 +862,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 745 | Lane 12 row menu > Fill Every 2 | PASS | every second step on |
 | 746 | Lane 12 row menu > Fill All | PASS | all 32 on |
 | 747 | Lane 12 row menu > Invert | PASS | on becomes off and the other way round |
-| 748 | Lane 13 row label (click = hear it) | **FAIL** | right-click menu PASS; left-click plays the sound once on a SEQ lane, but is silent on a STEM lane (every loaded stem) |
+| 748 | Lane 13 row label (click = hear it) | PASS | right-click shows "Lane 13" + 7 items; left click plays the sample once (5 of 5 clicks showed in the MASTER OUT waveform) |
 | 749 | Lane 13 step 1 | PASS | lit: his drum hit plays exactly at step 1 (match -141 dB); unlit: silence (-180 dB) |
 | 750 | Lane 13 step 2 | PASS | lit: his drum hit plays exactly at step 2 (match -141 dB); unlit: silence (-180 dB) |
 | 751 | Lane 13 step 3 | PASS | lit: his drum hit plays exactly at step 3 (match -141 dB); unlit: silence (-180 dB) |
@@ -902,7 +902,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 785 | Lane 13 row menu > Fill Every 2 | PASS | every second step on |
 | 786 | Lane 13 row menu > Fill All | PASS | all 32 on |
 | 787 | Lane 13 row menu > Invert | PASS | on becomes off and the other way round |
-| 788 | Playhead | PASS | a light bar moves over the grid while playing (columns changing: [278, 419]) |
+| 788 | Playhead | PASS | a light bar moves over the grid while playing (columns changing: [304, 509]) |
 
 ## Master (32)
 
@@ -925,9 +925,9 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 803 | BUS COMPRESSOR KNEE | PASS | 0/6/24 dB with a high threshold -> [0.23, 0.26, 0.8] dB (starts earlier) |
 | 804 | BUS COMPRESSOR MAKEUP | PASS | 0/6/24 -> [0.0, 6.0, 24.0] dB |
 | 805 | BUS COMPRESSOR MIX | PASS | 0/50/100 % -> difference from original [-141.1, -9.6, -3.5] dB |
-| 806 | BRICKWALL LIMITER DRIVE | PASS | -12/0/12/24 -> [-12.0, 0.0, 12.0, 24.0] dB into the limiter; limiter then works [0.0, 0.5, 3.0] dB |
+| 806 | BRICKWALL LIMITER DRIVE | PASS | -12/0/12/24 -> [-12.0, 0.0, 12.0, 24.0] dB into the limiter; limiter then works [0.0, 0.6, 3.1] dB |
 | 807 | BRICKWALL LIMITER CEILING | PASS | -12/-6/-1/0 dB, pushed 12 dB -> highest peak [-12.0, -6.0, -1.0, 0.0] dB, never over |
-| 808 | BRICKWALL LIMITER RELEASE | PASS | 1/80/1000 ms -> average [1.9, 3.0, 6.5] dB held down (slower recovery) |
+| 808 | BRICKWALL LIMITER RELEASE | PASS | 1/80/1000 ms -> average [2.0, 3.1, 6.7] dB held down (slower recovery) |
 | 809 | MICRO-CLIPPER DRIVE | PASS | 0/3/6/12 -> louder by [-0.0, 2.98, 5.69, 9.59] dB with peaks shaved |
 | 810 | MICRO-CLIPPER CEILING | PASS | -6/-3/-.1/0 -> highest peak [-6.0, -3.0, -0.1, 0.0] dB |
 | 811 | PARAMETRIC EQ BYPASS | PASS | bypassed with big settings: original (-141 dB); on: 6 dB |
@@ -945,9 +945,9 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 
 | No. | Control | Result | What was measured |
 |---|---|---|---|
-| 821 | SPECTRUM | PASS | follows his song and test tones. NOTE: shows nothing for sound that is out of phase left/right (it looks at left+right added together) |
+| 821 | SPECTRUM | PASS | follows his song and test tones; sound that is out of phase left/right now shows too (before: blank) |
 | 822 | SPECTROGRAM | PASS | scrolls with his song, tones show as a line at the right height |
-| 823 | WAVEFORM | PASS | draws his song. NOTE: same blind spot as SPECTRUM for out-of-phase sound |
+| 823 | WAVEFORM | PASS | draws his song; out-of-phase sound now shows too |
 | 824 | PHASE | PASS | line for mono, turns the other way out of phase; bar +1 / -1 |
 | 825 | Correlation | PASS | line for mono, turns the other way out of phase; bar +1 / -1 |
 
@@ -960,57 +960,57 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 828 | Slot 1 OPEN | PASS | opens "HEM  /  Transient Architect" |
 | 829 | Slot 1 BYPASS | PASS | switches that plugin's own bypass (m01_bypass); the plate's BYPASS follows |
 | 830 | Slot 1 info line | PASS | reads "in / out" |
-| 831 | Slot 1 in meter | PASS | dark when empty, lit while his song plays (light 6920 -> 112098) |
-| 832 | Slot 1 out meter | PASS | dark when empty, lit while his song plays (6909 -> 112128) |
+| 831 | Slot 1 in meter | PASS | dark when empty, lit while his song plays (light 6920 -> 104082) |
+| 832 | Slot 1 out meter | PASS | dark when empty, lit while his song plays (6909 -> 104117) |
 | 833 | Slot 2 number | PASS | shows SLOT 2 |
 | 834 | Slot 2 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 09 puts it in the slot; a plugin already in slot 1 moves to slot 2 (0/1) |
 | 835 | Slot 2 OPEN | PASS | opens "HEM  /  Clip Repair" |
 | 836 | Slot 2 BYPASS | PASS | switches that plugin's own bypass (m09_bypass); the plate's BYPASS follows |
 | 837 | Slot 2 info line | PASS | reads "in / out    latency 264 smp" |
-| 838 | Slot 2 in meter | PASS | dark when empty, lit while his song plays (light 6806 -> 111428) |
-| 839 | Slot 2 out meter | PASS | dark when empty, lit while his song plays (6817 -> 106216) |
+| 838 | Slot 2 in meter | PASS | dark when empty, lit while his song plays (light 6806 -> 109417) |
+| 839 | Slot 2 out meter | PASS | dark when empty, lit while his song plays (6817 -> 104177) |
 | 840 | Slot 3 number | PASS | shows SLOT 3 |
 | 841 | Slot 3 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 13 puts it in the slot |
 | 842 | Slot 3 OPEN | PASS | opens "HEM  /  Mid/Side EQ" |
 | 843 | Slot 3 BYPASS | PASS | switches that plugin's own bypass (m13_bypass); the plate's BYPASS follows |
 | 844 | Slot 3 info line | PASS | reads "in / out" |
-| 845 | Slot 3 in meter | PASS | dark when empty, lit while his song plays (light 6833 -> 107717) |
-| 846 | Slot 3 out meter | PASS | dark when empty, lit while his song plays (6836 -> 107776) |
+| 845 | Slot 3 in meter | PASS | dark when empty, lit while his song plays (light 6833 -> 108063) |
+| 846 | Slot 3 out meter | PASS | dark when empty, lit while his song plays (6836 -> 105897) |
 | 847 | Slot 4 number | PASS | shows SLOT 4 |
 | 848 | Slot 4 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 20 puts it in the slot |
 | 849 | Slot 4 OPEN | PASS | opens "HEM  /  Algorithmic Reverb" |
 | 850 | Slot 4 BYPASS | PASS | switches that plugin's own bypass (m20_bypass); the plate's BYPASS follows |
 | 851 | Slot 4 info line | PASS | reads "in / out" |
-| 852 | Slot 4 in meter | PASS | dark when empty, lit while his song plays (light 6929 -> 108280) |
-| 853 | Slot 4 out meter | PASS | dark when empty, lit while his song plays (6886 -> 105380) |
+| 852 | Slot 4 in meter | PASS | dark when empty, lit while his song plays (light 6929 -> 112729) |
+| 853 | Slot 4 out meter | PASS | dark when empty, lit while his song plays (6886 -> 108981) |
 | 854 | Slot 5 number | PASS | shows SLOT 5 |
 | 855 | Slot 5 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 28 puts it in the slot |
 | 856 | Slot 5 OPEN | PASS | opens "HEM  /  Tape Machine" |
 | 857 | Slot 5 BYPASS | PASS | switches that plugin's own bypass (m28_bypass); the plate's BYPASS follows |
 | 858 | Slot 5 info line | PASS | reads "in / out    latency 4 smp" |
-| 859 | Slot 5 in meter | PASS | dark when empty, lit while his song plays (light 7169 -> 105587) |
-| 860 | Slot 5 out meter | PASS | dark when empty, lit while his song plays (7199 -> 101889) |
+| 859 | Slot 5 in meter | PASS | dark when empty, lit while his song plays (light 7169 -> 111889) |
+| 860 | Slot 5 out meter | PASS | dark when empty, lit while his song plays (7199 -> 111265) |
 | 861 | Slot 6 number | PASS | shows SLOT 6 |
 | 862 | Slot 6 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 27 puts it in the slot |
 | 863 | Slot 6 OPEN | PASS | opens "HEM  /  Exciter" |
 | 864 | Slot 6 BYPASS | PASS | switches that plugin's own bypass (m27_bypass); the plate's BYPASS follows |
 | 865 | Slot 6 info line | PASS | reads "in / out" |
-| 866 | Slot 6 in meter | PASS | dark when empty, lit while his song plays (light 7790 -> 102529) |
-| 867 | Slot 6 out meter | PASS | dark when empty, lit while his song plays (7643 -> 105368) |
+| 866 | Slot 6 in meter | PASS | dark when empty, lit while his song plays (light 7790 -> 112149) |
+| 867 | Slot 6 out meter | PASS | dark when empty, lit while his song plays (7643 -> 112996) |
 | 868 | Slot 7 number | PASS | shows SLOT 7 |
 | 869 | Slot 7 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 26 puts it in the slot |
 | 870 | Slot 7 OPEN | PASS | opens "HEM  /  Parallel Distortion" |
 | 871 | Slot 7 BYPASS | PASS | switches that plugin's own bypass (m26_bypass); the plate's BYPASS follows |
 | 872 | Slot 7 info line | PASS | reads "in / out    latency 4 smp" |
-| 873 | Slot 7 in meter | PASS | dark when empty, lit while his song plays (light 7646 -> 104034) |
-| 874 | Slot 7 out meter | PASS | dark when empty, lit while his song plays (7723 -> 101873) |
+| 873 | Slot 7 in meter | PASS | dark when empty, lit while his song plays (light 7646 -> 110961) |
+| 874 | Slot 7 out meter | PASS | dark when empty, lit while his song plays (7723 -> 108489) |
 | 875 | Slot 8 number | PASS | shows SLOT 8 |
 | 876 | Slot 8 plugin picker | PASS | list has 32 entries (31 plugins + Empty); picking plugin 11 puts it in the slot |
 | 877 | Slot 8 OPEN | PASS | opens "HEM  /  DC / Subsonic Cleaner" |
 | 878 | Slot 8 BYPASS | PASS | switches that plugin's own bypass (m11_bypass); the plate's BYPASS follows |
 | 879 | Slot 8 info line | PASS | reads "in / out" |
-| 880 | Slot 8 in meter | PASS | dark when empty, lit while his song plays (light 8622 -> 109900) |
-| 881 | Slot 8 out meter | PASS | dark when empty, lit while his song plays (8729 -> 109220) |
+| 880 | Slot 8 in meter | PASS | dark when empty, lit while his song plays (light 8622 -> 111165) |
+| 881 | Slot 8 out meter | PASS | dark when empty, lit while his song plays (8729 -> 117365) |
 | 882 | SUNO REPAIR / CHAIN PRESETS button | PASS | 15 groups; picking "Vocal Clean (Light)" fills the rack |
 | 883 | CLEAR RACK | PASS | all 8 slots empty, "Rack cleared." |
 | 884 | Info line (chain name) | PASS | reads "Loaded Vocal Clean (Light):  Low cut, metallic ring and sibilant static, clicks and pops, level riding." |
@@ -1079,7 +1079,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 942 | Suno Stem: Lead Vocal > Vocal De-Reverb (Light) | PASS | all 4 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -1.4 dB, low/low-mid/mid/high [-1.8, -1.3, -1.9, -0.8] dB, change -9 dB |
 | 943 | Suno Stem: Lead Vocal > Vocal De-Reverb (Medium) | PASS | all 4 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -1.8 dB, low/low-mid/mid/high [-2.4, -1.6, -2.3, -1.2] dB, change -9 dB |
 | 944 | Suno Stem: Lead Vocal > Vocal De-Reverb (Strong) | PASS | all 4 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -2.1 dB, low/low-mid/mid/high [-2.9, -1.9, -2.7, -1.5] dB, change -8 dB |
-| 945 | Suno Stem: Lead Vocal > Vocal De-Reverb + Clean Plate | PASS | all 5 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -3.0 dB, low/low-mid/mid/high [-3.1, -2.8, -4.3, -2.6] dB, change -7 dB |
+| 945 | Suno Stem: Lead Vocal > Vocal De-Reverb + Clean Plate | PASS | all 5 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -3.0 dB, low/low-mid/mid/high [-3.1, -2.7, -4.2, -2.5] dB, change -7 dB |
 | 946 | Suno Stem: Lead Vocal > Vocal Metallic / Robotic Fix | PASS | all 3 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -0.9 dB, low/low-mid/mid/high [-0.8, -0.3, -4.5, -2.8] dB, change -9 dB |
 | 947 | Suno Stem: Lead Vocal > Vocal Bleed Gate | PASS | all 3 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -0.5 dB, low/low-mid/mid/high [-1.0, -0.3, -1.2, -0.2] dB, change -9 dB |
 | 948 | Suno Stem: Lead Vocal > Vocal Clicks & Crackle | PASS | all 4 plugins in the right slots, every setting right; plugin list matches the manual; on his vocals: level -0.1 dB, low/low-mid/mid/high [-0.7, -0.0, -0.1, -2.4] dB, change -10 dB |
@@ -1477,7 +1477,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 1305 | Sensitivity | PASS | 0/25/50/75/100 % -> removed [-180.0, -180.0, -180.0, -66.5, -54.1] dBFS |
 | 1306 | Reduction | PASS | 0/3/6/24 dB -> deepest cut [0.0, 3.0, 6.0, 8.3] dB |
 | 1307 | Attack | PASS | .1/1/5/20 ms -> removed [-62.0, -63.0, -65.7, -68.6] dBFS (slower catches less) |
-| 1308 | Release | **FAIL** | 10/80/250/500 ms -> removed [-60.0, -63.0, -180.0, -180.0] dBFS. Above about 150 ms it stops catching pops at all |
+| 1308 | Release | PASS | 10/80/250/500 ms -> removed [-65.6, -63.0, -59.5, -57.7] dBFS (long release still catches pops) |
 | 1309 | Focus | PASS | 100/150/400 Hz -> what is removed sits around [92.0, 122.0, 267.0] Hz |
 | 1310 | Output | PASS | set (-24, -12, 0, 12) dB -> measured [-24.0, -12.0, 0.0, 12.0] dB |
 | 1311 | Listen Removed | PASS | removed + output = the untouched sound to -154 dB; removed part is 27 dB more low end than voice |
@@ -1544,15 +1544,15 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 |---|---|---|---|
 | 1358 | Harmonics | PASS | 1/2/8/12/16 -> cut at 60,120,240,480,720 Hz: [[-30.0, -0.0, -0.0, -0.0, -0.0], [-30.0, -30.0, -0.0, -0.0, -0.0], [-30.0, -30.0, -30.0, -30.0, -0.0], [-30.0, -30.0, -30.0, -30.0, -30.0], [-30.0, -30.0, -30.0, -30.0, -30.0]] dB |
 | 1359 | Attenuation | PASS | 0/12/30/60 dB -> 480 Hz hum cut [-0.0, -12.0, -30.1, -64.3] dB |
-| 1360 | Sensitivity | PASS | 0/30/70/100 % -> hum detection strength [0.68, 1.0, 1.0, 1.0] |
+| 1360 | Sensitivity | PASS | 0/30/70/100 % -> hum detection strength [0.67, 1.0, 1.0, 1.0] |
 | 1361 | Notch Width | PASS | .5/3/10/20 Hz -> amount removed [-33.3, -28.8, -23.7, -22.2] dB (wider takes more) |
 | 1362 | Output | PASS | set (-24, -12, 0, 12) dB -> measured [-24.0, -12.0, 0.0, 12.0] dB |
-| 1363 | Base Frequency = 50 Hz | PASS | 60 Hz hum: 50 Hz setting cuts -0.1 dB, 60 Hz setting -30.1 dB |
-| 1364 | Base Frequency = 60 Hz | PASS | 60 Hz hum: 50 Hz setting cuts -0.1 dB, 60 Hz setting -30.1 dB |
-| 1365 | Fine Tune | PASS | hum at 60.8 Hz: FINE 0 cuts -0.8 dB, FINE +0.8 cuts -29.9 dB |
+| 1363 | Base Frequency = 50 Hz | PASS | 60 Hz hum: 50 Hz setting cuts -0.0 dB, 60 Hz setting -30.1 dB |
+| 1364 | Base Frequency = 60 Hz | PASS | 60 Hz hum: 50 Hz setting cuts -0.0 dB, 60 Hz setting -30.1 dB |
+| 1365 | Fine Tune | PASS | hum at 60.8 Hz: FINE 0 cuts -0.6 dB, FINE +0.8 cuts -29.9 dB |
 | 1366 | Listen Removed | PASS | removed + output = original to -141 dB; what you hear is hum band, 54 dB above the highs |
 | 1367 | Bypass | PASS | bypassed output vs original: largest difference 3.0e-08; plugin on differs by -5.9 dB |
-| 1368 | HUM DETECTED light | **FAIL** | brightness 1.00 with hum; without hum: his clean bass 1.00, his drums 0.99 |
+| 1368 | HUM DETECTED light | PASS | brightness 1.00 with hum; without hum: his clean bass 0.00, his drums 0.00 |
 | 1369 | HARMONIC ANALYSIS | PASS | picture follows the real sound and the knobs (compared with his song playing, stopped, and knobs moved) |
 | 1370 | INPUT L meter | PASS | meter vs real peak, typical error 0.00 dB over 1086 blocks |
 | 1371 | INPUT R meter | PASS | meter vs real peak, typical error 0.00 dB over 1086 blocks |
@@ -1726,7 +1726,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 1509 | Slot 1 LOAD | PASS | loaded one of his drum hits; slot 1 now plays it (differs from built-in by 0 dB) |
 | 1510 | Slot 1 sample name | PASS | "Built-in Kick" -> "myhit" |
 | 1511 | Sample 1 Enable | PASS | on: sample heard (-12 dB, centred 84 Hz); all off: silence |
-| 1512 | Sample 1 Solo | PASS | with all 4 on, solo leaves only sample 1 (null -165 dB) |
+| 1512 | Sample 1 Solo | PASS | with all 4 on, solo leaves only sample 1 (null -164 dB) |
 | 1513 | Sample 1 Level | PASS | -24/-12/0/12 -> [-24.0, -12.0, -0.0, 12.0] dB |
 | 1514 | Slot 2 LOAD | PASS | loaded one of his drum hits; slot 2 now plays it (differs from built-in by 1 dB) |
 | 1515 | Slot 2 sample name | PASS | "Built-in Snare" -> "myhit" |
@@ -1761,22 +1761,22 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | No. | Control | Result | What was measured |
 |---|---|---|---|
 | 1541 | Pitch | PASS | -12/-5/+5/+7/+12 -> sung note moves -11.98/-5.0/5.01/7.04/12.00 semitones |
-| 1542 | Pitch Fine | PASS | -100/-50/+50/+100 cents -> [-100.0, -49.0, 51.0, 100.0] cents |
+| 1542 | Pitch Fine | PASS | -100/-50/+50/+100 cents -> [-100.0, -49.0, 50.0, 100.0] cents |
 | 1543 | Formant | PASS | -6/-3/+3/+6 -> voice character moves [-4.5, -1.8, 2.7, 6.0] semitones, sung note stays ([-0.01, 0.0]) |
 | 1544 | Formant Fine | PASS | +100 cents equals +1 on the FORMANT fader (null -159 dB); -100/+100 -> [-0.6, 0.6] semitones |
 | 1545 | Key | PASS | major, keys C..B, notes on the scale before->after %: [(97, 100), (59, 100), (37, 100), (96, 100), (1, 100), (96, 100), (20, 100), (78, 99), (59, 100), (37, 100), (96, 100), (1, 100)] |
 | 1546 | Scale | PASS | share of notes on the scale before->after: Chrom 97->99%, Maj 97->100%, Min 96->100%, HMin 97->100%, MajP 77->100%, MinP 59->100%, Blues 59->100% |
 | 1547 | Correction Enable | PASS | off-pitch amount 5 -> 2 cents (chromatic, SPEED 0); off = sound unchanged |
 | 1548 | Correction Amount | PASS | 0/50/100 % -> off-scale by [7.0, 5.0, 1.0] cents |
-| 1549 | Speed | PASS | 0/50/100 % -> off-scale by [1.0, 5.0, 6.0] cents (slower glide = looser) |
-| 1550 | Mix | PASS | 0/25/50/100 % -> difference from dry [-141.1, -10.7, -4.7, 1.3] dB (0 % = original) |
+| 1549 | Speed | PASS | 0/50/100 % -> off-scale by [1.0, 6.0, 7.0] cents (slower glide = looser) |
+| 1550 | Mix | PASS | 0/25/50/100 % -> difference from dry [-141.1, -10.7, -4.7, 1.4] dB (0 % = original) |
 | 1551 | Output | PASS | set (-24, -12, 0, 12) dB -> measured [-24.0, -12.0, 0.0, 12.0] dB |
-| 1552 | Bypass | PASS | bypassed output vs original: largest difference 3.0e-08; plugin on differs by 1.3 dB |
+| 1552 | Bypass | PASS | bypassed output vs original: largest difference 3.0e-08; plugin on differs by 1.4 dB |
 | 1553 | PITCH TRACKING | PASS | picture follows the real sound and the knobs (compared with his song playing, stopped, and knobs moved) |
 | 1554 | INPUT NOTE | PASS | reads note 50.0 (typical), my own tracker 50.0; text "--" |
 | 1555 | OUTPUT NOTE | PASS | reads 3.00 semitones above the input with PITCH +3 |
 | 1556 | INPUT dBFS readout | PASS | vs input meter: highest reading -6.3, true peak -6.3 dBFS (falls slowly) |
-| 1557 | OUTPUT dBFS readout | PASS | vs output meter: highest reading -8.9, true peak -8.9 dBFS (falls slowly) |
+| 1557 | OUTPUT dBFS readout | PASS | vs output meter: highest reading -8.8, true peak -8.8 dBFS (falls slowly) |
 | 1558 | INPUT L meter | PASS | meter vs real peak, typical error 0.00 dB over 706 blocks |
 | 1559 | INPUT R meter | PASS | meter vs real peak, typical error 0.00 dB over 706 blocks |
 | 1560 | OUTPUT L meter | PASS | meter vs real peak, typical error 0.00 dB over 708 blocks |
@@ -1846,15 +1846,15 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 1609 | Size | PASS | 0/50/100 % -> first reflections arrive at [19.7, 39.5, 78.9] ms (bigger room) |
 | 1610 | Decay | PASS | .5/1/2.5/5 s -> measured RT60 [0.56, 0.97, 2.45, 4.98] s |
 | 1611 | Predelay | PASS | 0/50/150/250 ms -> starts at [21.1, 71.1, 171.1, 271.1] ms |
-| 1612 | Diffusion | PASS | 0/50/100 % -> spikiness of the tail [521.7, 38.1, 10.1] (lower = smoother wash) |
+| 1612 | Diffusion | PASS | 0/50/100 % -> spikiness of the tail [528.7, 38.6, 10.3] (lower = smoother wash) |
 | 1613 | Mod Depth | PASS | 1/30/100 % -> tail moves away from the still version by [-22.6, 0.6, 2.3] dB |
 | 1614 | Mod Rate | PASS | .3/1/5 Hz -> movement measured at [1.7, 5.0, 25.0] per second (1 kHz test tone as extra check); on the vocal the tail changes too ([2.4, 2.4] dB) |
 | 1615 | Damping | PASS | 0/40/100 % -> highs vs mids in the reverb [-15.3, -19.1, -22.1] dB (darker) |
-| 1616 | Mix | PASS | 0/25/50/100 % -> difference from dry [-141.1, -8.7, -2.7, 3.3] dB (0 % = original) |
+| 1616 | Mix | PASS | 0/25/50/100 % -> difference from dry [-141.1, -8.7, -2.7, 3.4] dB (0 % = original) |
 | 1617 | Output | PASS | set (-24, -12, 0, 12) dB -> measured [-24.0, -12.0, 0.0, 12.0] dB |
-| 1618 | Algorithm = Hall | PASS | HALL/ROOM/PLATE: early reflections vs tail [1.3, 4.0, -1.7] dB (ROOM strongest), highs vs mids on the vocal [-19.8, -20.4, -24.3] dB, on noise (extra check) [1.0, 0.4, -4.0] dB: PLATE is NOT brighter, it is the darkest |
-| 1619 | Algorithm = Room | PASS | HALL/ROOM/PLATE: early reflections vs tail [1.3, 4.0, -1.7] dB (ROOM strongest), highs vs mids on the vocal [-19.8, -20.4, -24.3] dB, on noise (extra check) [1.0, 0.4, -4.0] dB: PLATE is NOT brighter, it is the darkest |
-| 1620 | Algorithm = Plate | **FAIL** | HALL/ROOM/PLATE: early reflections vs tail [1.3, 4.0, -1.7] dB (ROOM strongest), highs vs mids on the vocal [-19.8, -20.4, -24.3] dB, on noise (extra check) [1.0, 0.4, -4.0] dB: PLATE is NOT brighter, it is the darkest |
+| 1618 | Algorithm = Hall | PASS | HALL/ROOM/PLATE: early reflections vs tail [1.3, 4.0, -1.8] dB (ROOM strongest), highs vs mids on the vocal [-19.8, -20.4, -17.4] dB, on noise (extra check) [1.0, 0.4, 3.0] dB: PLATE is the brightest |
+| 1619 | Algorithm = Room | PASS | HALL/ROOM/PLATE: early reflections vs tail [1.3, 4.0, -1.8] dB (ROOM strongest), highs vs mids on the vocal [-19.8, -20.4, -17.4] dB, on noise (extra check) [1.0, 0.4, 3.0] dB: PLATE is the brightest |
+| 1620 | Algorithm = Plate | PASS | HALL/ROOM/PLATE: early reflections vs tail [1.3, 4.0, -1.8] dB (ROOM strongest), highs vs mids on the vocal [-19.8, -20.4, -17.4] dB, on noise (extra check) [1.0, 0.4, 3.0] dB: PLATE is the brightest |
 | 1621 | Solo Wet | PASS | solo is exactly the reverb part (null -141 dB) |
 | 1622 | Bypass | PASS | bypassed output vs original: largest difference 3.0e-08; plugin on differs by -1.1 dB |
 | 1623 | REVERB TAIL | PASS | picture follows the real sound and the knobs (compared with his song playing, stopped, and knobs moved) |
@@ -1961,7 +1961,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 1714 | Mix | PASS | 0/25/50/100 % -> difference from dry [-141.1, -9.1, -3.1, 2.9] dB (0 % = original) |
 | 1715 | Output | PASS | set (-24, -12, 0, 12) dB -> measured [-24.0, -12.0, 0.0, 12.02] dB |
 | 1716 | Tempo Sync | PASS | off 600 ms; on "1/2 T" = 666.7 ms at 120 |
-| 1717 | TAP TEMPO | PASS | tapped at 150 BPM -> TEMPO 150.0, TEMPO SYNC on |
+| 1717 | TAP TEMPO | PASS | tapped at 150 BPM -> TEMPO 149.0, TEMPO SYNC on |
 | 1718 | Tempo | PASS | 60/120/240 -> 1333/667/333 ms |
 | 1719 | Low Cut On | PASS | off: no change; on -45 dB |
 | 1720 | High Cut On | PASS | off: no change; on -38 dB |
@@ -2315,141 +2315,141 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 2018 | Lane 13 MUD bar | PASS | knob at 75 % -> bar filled 76 %; empty at 0, full at 100 |
 | 2019 | Lane 13 REMOVED meter | PASS | engine value -8.3 dB, really removed -8.3 dB; other lanes 0 |
 | 2020 | OPEN SUNO FIX | PASS | opens the plate |
-| 2021 | ANALYSIS | PASS | "SUNO FIX: analysed 13 lane(s), 2 knob(s) set. Listen, adjust, or press RESET to go back to these values." |
+| 2021 | ANALYSIS | PASS | "SUNO FIX: analysed 13 lane(s), 3 knob(s) set. Listen, adjust, or press RESET to go back to these values." |
 | 2022 | EXPORT ALL | PASS | opens the Export All window |
 
 ## SUNO FIX plate (152)
 
 | No. | Control | Result | What was measured |
 |---|---|---|---|
-| 2023 | Lane button 1 | **FAIL** | lane 1 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 13. Click the same lane a second time and they follow (lane 1) |
-| 2024 | ANALYSIS LIST line 1 | **FAIL** | click picks lane 1, but the knobs still belong to lane 13 (same fault as the lane buttons) |
+| 2023 | Lane button 1 | PASS | one click: lane 1 lights up and the 7 knobs and BYPASS belong to lane 1 |
+| 2024 | ANALYSIS LIST line 1 | PASS | one click picks lane 1 and the knobs belong to lane 1 |
 | 2025 | Lane 1 BYPASS (this lane) | PASS | lane 1 untouched, same timing (-140 dB) |
 | 2026 | Lane 1 CLICKS knob | PASS | moves only lane 1 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2027 | Lane 1 CLIP knob | PASS | moves only lane 1 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2027 | Lane 1 CLIP knob | PASS | moves only lane 1 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2028 | Lane 1 SHIMMER knob | PASS | moves only lane 1 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2029 | Lane 1 REVERB knob | PASS | moves only lane 1 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2030 | Lane 1 BLEED knob | **FAIL** | moves only lane 1 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2030 | Lane 1 BLEED knob | PASS | moves only lane 1 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2031 | Lane 1 FIZZ knob | PASS | moves only lane 1 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2032 | Lane 1 MUD knob | PASS | moves only lane 1 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2033 | Lane button 2 | **FAIL** | lane 2 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 1. Click the same lane a second time and they follow (lane 2) |
-| 2034 | ANALYSIS LIST line 2 | **FAIL** | click picks lane 2, but the knobs still belong to lane 1 (same fault as the lane buttons) |
+| 2033 | Lane button 2 | PASS | one click: lane 2 lights up and the 7 knobs and BYPASS belong to lane 2 |
+| 2034 | ANALYSIS LIST line 2 | PASS | one click picks lane 2 and the knobs belong to lane 2 |
 | 2035 | Lane 2 BYPASS (this lane) | PASS | lane 2 untouched, same timing (-140 dB) |
 | 2036 | Lane 2 CLICKS knob | PASS | moves only lane 2 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2037 | Lane 2 CLIP knob | PASS | moves only lane 2 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2037 | Lane 2 CLIP knob | PASS | moves only lane 2 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2038 | Lane 2 SHIMMER knob | PASS | moves only lane 2 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2039 | Lane 2 REVERB knob | PASS | moves only lane 2 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2040 | Lane 2 BLEED knob | **FAIL** | moves only lane 2 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2040 | Lane 2 BLEED knob | PASS | moves only lane 2 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2041 | Lane 2 FIZZ knob | PASS | moves only lane 2 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2042 | Lane 2 MUD knob | PASS | moves only lane 2 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2043 | Lane button 3 | **FAIL** | lane 3 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 2. Click the same lane a second time and they follow (lane 3) |
-| 2044 | ANALYSIS LIST line 3 | **FAIL** | click picks lane 3, but the knobs still belong to lane 2 (same fault as the lane buttons) |
+| 2043 | Lane button 3 | PASS | one click: lane 3 lights up and the 7 knobs and BYPASS belong to lane 3 |
+| 2044 | ANALYSIS LIST line 3 | PASS | one click picks lane 3 and the knobs belong to lane 3 |
 | 2045 | Lane 3 BYPASS (this lane) | PASS | lane 3 untouched, same timing (-140 dB) |
 | 2046 | Lane 3 CLICKS knob | PASS | moves only lane 3 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2047 | Lane 3 CLIP knob | PASS | moves only lane 3 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2047 | Lane 3 CLIP knob | PASS | moves only lane 3 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2048 | Lane 3 SHIMMER knob | PASS | moves only lane 3 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2049 | Lane 3 REVERB knob | PASS | moves only lane 3 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2050 | Lane 3 BLEED knob | **FAIL** | moves only lane 3 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2050 | Lane 3 BLEED knob | PASS | moves only lane 3 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2051 | Lane 3 FIZZ knob | PASS | moves only lane 3 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2052 | Lane 3 MUD knob | PASS | moves only lane 3 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2053 | Lane button 4 | **FAIL** | lane 4 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 3. Click the same lane a second time and they follow (lane 4) |
-| 2054 | ANALYSIS LIST line 4 | **FAIL** | click picks lane 4, but the knobs still belong to lane 3 (same fault as the lane buttons) |
+| 2053 | Lane button 4 | PASS | one click: lane 4 lights up and the 7 knobs and BYPASS belong to lane 4 |
+| 2054 | ANALYSIS LIST line 4 | PASS | one click picks lane 4 and the knobs belong to lane 4 |
 | 2055 | Lane 4 BYPASS (this lane) | PASS | lane 4 untouched, same timing (-140 dB) |
 | 2056 | Lane 4 CLICKS knob | PASS | moves only lane 4 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2057 | Lane 4 CLIP knob | PASS | moves only lane 4 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2057 | Lane 4 CLIP knob | PASS | moves only lane 4 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2058 | Lane 4 SHIMMER knob | PASS | moves only lane 4 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2059 | Lane 4 REVERB knob | PASS | moves only lane 4 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2060 | Lane 4 BLEED knob | **FAIL** | moves only lane 4 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2060 | Lane 4 BLEED knob | PASS | moves only lane 4 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2061 | Lane 4 FIZZ knob | PASS | moves only lane 4 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2062 | Lane 4 MUD knob | PASS | moves only lane 4 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2063 | Lane button 5 | **FAIL** | lane 5 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 4. Click the same lane a second time and they follow (lane 5) |
-| 2064 | ANALYSIS LIST line 5 | **FAIL** | click picks lane 5, but the knobs still belong to lane 4 (same fault as the lane buttons) |
+| 2063 | Lane button 5 | PASS | one click: lane 5 lights up and the 7 knobs and BYPASS belong to lane 5 |
+| 2064 | ANALYSIS LIST line 5 | PASS | one click picks lane 5 and the knobs belong to lane 5 |
 | 2065 | Lane 5 BYPASS (this lane) | PASS | lane 5 untouched, same timing (-140 dB) |
 | 2066 | Lane 5 CLICKS knob | PASS | moves only lane 5 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2067 | Lane 5 CLIP knob | PASS | moves only lane 5 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2067 | Lane 5 CLIP knob | PASS | moves only lane 5 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2068 | Lane 5 SHIMMER knob | PASS | moves only lane 5 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2069 | Lane 5 REVERB knob | PASS | moves only lane 5 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2070 | Lane 5 BLEED knob | **FAIL** | moves only lane 5 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2070 | Lane 5 BLEED knob | PASS | moves only lane 5 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2071 | Lane 5 FIZZ knob | PASS | moves only lane 5 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2072 | Lane 5 MUD knob | PASS | moves only lane 5 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2073 | Lane button 6 | **FAIL** | lane 6 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 5. Click the same lane a second time and they follow (lane 6) |
-| 2074 | ANALYSIS LIST line 6 | **FAIL** | click picks lane 6, but the knobs still belong to lane 5 (same fault as the lane buttons) |
+| 2073 | Lane button 6 | PASS | one click: lane 6 lights up and the 7 knobs and BYPASS belong to lane 6 |
+| 2074 | ANALYSIS LIST line 6 | PASS | one click picks lane 6 and the knobs belong to lane 6 |
 | 2075 | Lane 6 BYPASS (this lane) | PASS | lane 6 untouched, same timing (-140 dB) |
 | 2076 | Lane 6 CLICKS knob | PASS | moves only lane 6 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2077 | Lane 6 CLIP knob | PASS | moves only lane 6 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2077 | Lane 6 CLIP knob | PASS | moves only lane 6 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2078 | Lane 6 SHIMMER knob | PASS | moves only lane 6 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2079 | Lane 6 REVERB knob | PASS | moves only lane 6 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2080 | Lane 6 BLEED knob | **FAIL** | moves only lane 6 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2080 | Lane 6 BLEED knob | PASS | moves only lane 6 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2081 | Lane 6 FIZZ knob | PASS | moves only lane 6 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2082 | Lane 6 MUD knob | PASS | moves only lane 6 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2083 | Lane button 7 | **FAIL** | lane 7 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 6. Click the same lane a second time and they follow (lane 7) |
-| 2084 | ANALYSIS LIST line 7 | **FAIL** | click picks lane 7, but the knobs still belong to lane 6 (same fault as the lane buttons) |
+| 2083 | Lane button 7 | PASS | one click: lane 7 lights up and the 7 knobs and BYPASS belong to lane 7 |
+| 2084 | ANALYSIS LIST line 7 | PASS | one click picks lane 7 and the knobs belong to lane 7 |
 | 2085 | Lane 7 BYPASS (this lane) | PASS | lane 7 untouched, same timing (-140 dB) |
 | 2086 | Lane 7 CLICKS knob | PASS | moves only lane 7 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2087 | Lane 7 CLIP knob | PASS | moves only lane 7 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2087 | Lane 7 CLIP knob | PASS | moves only lane 7 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2088 | Lane 7 SHIMMER knob | PASS | moves only lane 7 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2089 | Lane 7 REVERB knob | PASS | moves only lane 7 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2090 | Lane 7 BLEED knob | **FAIL** | moves only lane 7 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2090 | Lane 7 BLEED knob | PASS | moves only lane 7 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2091 | Lane 7 FIZZ knob | PASS | moves only lane 7 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2092 | Lane 7 MUD knob | PASS | moves only lane 7 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2093 | Lane button 8 | **FAIL** | lane 8 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 7. Click the same lane a second time and they follow (lane 8) |
-| 2094 | ANALYSIS LIST line 8 | **FAIL** | click picks lane 8, but the knobs still belong to lane 7 (same fault as the lane buttons) |
+| 2093 | Lane button 8 | PASS | one click: lane 8 lights up and the 7 knobs and BYPASS belong to lane 8 |
+| 2094 | ANALYSIS LIST line 8 | PASS | one click picks lane 8 and the knobs belong to lane 8 |
 | 2095 | Lane 8 BYPASS (this lane) | PASS | lane 8 untouched, same timing (-140 dB) |
 | 2096 | Lane 8 CLICKS knob | PASS | moves only lane 8 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2097 | Lane 8 CLIP knob | PASS | moves only lane 8 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2097 | Lane 8 CLIP knob | PASS | moves only lane 8 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2098 | Lane 8 SHIMMER knob | PASS | moves only lane 8 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2099 | Lane 8 REVERB knob | PASS | moves only lane 8 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2100 | Lane 8 BLEED knob | **FAIL** | moves only lane 8 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2100 | Lane 8 BLEED knob | PASS | moves only lane 8 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2101 | Lane 8 FIZZ knob | PASS | moves only lane 8 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2102 | Lane 8 MUD knob | PASS | moves only lane 8 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2103 | Lane button 9 | **FAIL** | lane 9 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 8. Click the same lane a second time and they follow (lane 9) |
-| 2104 | ANALYSIS LIST line 9 | **FAIL** | click picks lane 9, but the knobs still belong to lane 8 (same fault as the lane buttons) |
+| 2103 | Lane button 9 | PASS | one click: lane 9 lights up and the 7 knobs and BYPASS belong to lane 9 |
+| 2104 | ANALYSIS LIST line 9 | PASS | one click picks lane 9 and the knobs belong to lane 9 |
 | 2105 | Lane 9 BYPASS (this lane) | PASS | lane 9 untouched, same timing (-140 dB) |
 | 2106 | Lane 9 CLICKS knob | PASS | moves only lane 9 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2107 | Lane 9 CLIP knob | PASS | moves only lane 9 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2107 | Lane 9 CLIP knob | PASS | moves only lane 9 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2108 | Lane 9 SHIMMER knob | PASS | moves only lane 9 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2109 | Lane 9 REVERB knob | PASS | moves only lane 9 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2110 | Lane 9 BLEED knob | **FAIL** | moves only lane 9 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2110 | Lane 9 BLEED knob | PASS | moves only lane 9 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2111 | Lane 9 FIZZ knob | PASS | moves only lane 9 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2112 | Lane 9 MUD knob | PASS | moves only lane 9 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2113 | Lane button 10 | **FAIL** | lane 10 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 9. Click the same lane a second time and they follow (lane 10) |
-| 2114 | ANALYSIS LIST line 10 | **FAIL** | click picks lane 10, but the knobs still belong to lane 9 (same fault as the lane buttons) |
+| 2113 | Lane button 10 | PASS | one click: lane 10 lights up and the 7 knobs and BYPASS belong to lane 10 |
+| 2114 | ANALYSIS LIST line 10 | PASS | one click picks lane 10 and the knobs belong to lane 10 |
 | 2115 | Lane 10 BYPASS (this lane) | PASS | lane 10 untouched, same timing (-140 dB) |
 | 2116 | Lane 10 CLICKS knob | PASS | moves only lane 10 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2117 | Lane 10 CLIP knob | PASS | moves only lane 10 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2117 | Lane 10 CLIP knob | PASS | moves only lane 10 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2118 | Lane 10 SHIMMER knob | PASS | moves only lane 10 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2119 | Lane 10 REVERB knob | PASS | moves only lane 10 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2120 | Lane 10 BLEED knob | **FAIL** | moves only lane 10 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2120 | Lane 10 BLEED knob | PASS | moves only lane 10 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2121 | Lane 10 FIZZ knob | PASS | moves only lane 10 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2122 | Lane 10 MUD knob | PASS | moves only lane 10 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2123 | Lane button 11 | **FAIL** | lane 11 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 10. Click the same lane a second time and they follow (lane 11) |
-| 2124 | ANALYSIS LIST line 11 | **FAIL** | click picks lane 11, but the knobs still belong to lane 10 (same fault as the lane buttons) |
+| 2123 | Lane button 11 | PASS | one click: lane 11 lights up and the 7 knobs and BYPASS belong to lane 11 |
+| 2124 | ANALYSIS LIST line 11 | PASS | one click picks lane 11 and the knobs belong to lane 11 |
 | 2125 | Lane 11 BYPASS (this lane) | PASS | lane 11 untouched, same timing (-140 dB) |
 | 2126 | Lane 11 CLICKS knob | PASS | moves only lane 11 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2127 | Lane 11 CLIP knob | PASS | moves only lane 11 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2127 | Lane 11 CLIP knob | PASS | moves only lane 11 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2128 | Lane 11 SHIMMER knob | PASS | moves only lane 11 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2129 | Lane 11 REVERB knob | PASS | moves only lane 11 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2130 | Lane 11 BLEED knob | **FAIL** | moves only lane 11 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2130 | Lane 11 BLEED knob | PASS | moves only lane 11 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2131 | Lane 11 FIZZ knob | PASS | moves only lane 11 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2132 | Lane 11 MUD knob | PASS | moves only lane 11 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2133 | Lane button 12 | **FAIL** | lane 12 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 11. Click the same lane a second time and they follow (lane 12) |
-| 2134 | ANALYSIS LIST line 12 | **FAIL** | click picks lane 12, but the knobs still belong to lane 11 (same fault as the lane buttons) |
+| 2133 | Lane button 12 | PASS | one click: lane 12 lights up and the 7 knobs and BYPASS belong to lane 12 |
+| 2134 | ANALYSIS LIST line 12 | PASS | one click picks lane 12 and the knobs belong to lane 12 |
 | 2135 | Lane 12 BYPASS (this lane) | PASS | lane 12 untouched, same timing (-140 dB) |
 | 2136 | Lane 12 CLICKS knob | PASS | moves only lane 12 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2137 | Lane 12 CLIP knob | PASS | moves only lane 12 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2137 | Lane 12 CLIP knob | PASS | moves only lane 12 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2138 | Lane 12 SHIMMER knob | PASS | moves only lane 12 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2139 | Lane 12 REVERB knob | PASS | moves only lane 12 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2140 | Lane 12 BLEED knob | **FAIL** | moves only lane 12 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2140 | Lane 12 BLEED knob | PASS | moves only lane 12 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2141 | Lane 12 FIZZ knob | PASS | moves only lane 12 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2142 | Lane 12 MUD knob | PASS | moves only lane 12 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
-| 2143 | Lane button 13 | **FAIL** | lane 13 lights up and its name and readouts show, but the 7 knobs and BYPASS still belong to lane 12. Click the same lane a second time and they follow (lane 13) |
-| 2144 | ANALYSIS LIST line 13 | **FAIL** | click picks lane 13, but the knobs still belong to lane 12 (same fault as the lane buttons) |
+| 2143 | Lane button 13 | PASS | one click: lane 13 lights up and the 7 knobs and BYPASS belong to lane 13 |
+| 2144 | ANALYSIS LIST line 13 | PASS | one click picks lane 13 and the knobs belong to lane 13 |
 | 2145 | Lane 13 BYPASS (this lane) | PASS | lane 13 untouched, same timing (-140 dB) |
 | 2146 | Lane 13 CLICKS knob | PASS | moves only lane 13 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with 16+ pops added: 0.6/30/60/100 % -> difference from the clean stem [-33.3, -34.3, -35.7, -34.3] dB (untreated -27.1); pops themselves [-5.7, -6.5, -7.5, -6.1] dB; changes the clean stem itself by -140 dB at 60 % |
-| 2147 | Lane 13 CLIP knob | PASS | moves only lane 13 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. Only finds peaks within 1 dB of full volume: the same clipped bass at -5 dB was left as it is (0.0 dB change) |
+| 2147 | Lane 13 CLIP knob | PASS | moves only lane 13 (own change -18 dB, knob of the next lane leaves it alone -142 dB). his bass turned up and cut flat at full volume: 0.6/30/60/100 % -> difference from the clean stem [-18.2, -18.0, -17.4, -16.2] dB (untreated -14.2); changes the clean stem itself by -46 dB at 60 %. The same clipped bass turned down by 5 dB: error -14.2 -> -15.6 dB (before the fix it was left as it is) |
 | 2148 | Lane 13 SHIMMER knob | PASS | moves only lane 13 (own change -25 dB, knob of the next lane leaves it alone -140 dB). his vocal with flickering highs added: 0.6/30/60/100 % -> difference from the clean stem [-8.3, -8.8, -9.3, -10.1] dB (untreated -8.2); added flicker [-0.0, -0.5, -1.1, -1.7] dB; changes the clean stem itself by -30 dB at 60 % |
 | 2149 | Lane 13 REVERB knob | PASS | moves only lane 13 (own change -10 dB, knob of the next lane leaves it alone -122 dB). his percussion with a washy tail added: 0.6/30/60/100 % -> difference from the clean stem [-3.2, -4.5, -4.9, -4.9] dB (untreated -3.1); level in the gaps [-0.1, -4.2, -8.0, -12.6] dB; changes the clean stem itself by -21 dB at 60 % |
-| 2150 | Lane 13 BLEED knob | **FAIL** | moves only lane 13 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.2, -24.8] dB (untreated -19.6); changes the clean stem itself by -33 dB at 60 %. BUT where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % change it by [-0.0, -0.02, -0.05] dB = nothing: the code takes the drums for a full mix that contains the lane and skips it |
+| 2150 | Lane 13 BLEED knob | PASS | moves only lane 13 (own change -27 dB, knob of the next lane leaves it alone -140 dB). his vocal with his drums leaking in at -26 dB: 0.6/30/60/100 % -> difference from the clean stem [-19.6, -19.7, -23.6, -24.8] dB (untreated -19.6); changes the clean stem itself by -32 dB at 60 %. Where the lane holds only the leak (a gap in the singing, 1 s) 30/60/100 % turn it down by [-0.0, -5.3, -16.8] dB (before the fix 0.0) |
 | 2151 | Lane 13 FIZZ knob | PASS | moves only lane 13 (own change -18 dB, knob of the next lane leaves it alone -140 dB). his vocal with steady hiss added: 0.6/30/60/100 % -> difference from the clean stem [-16.6, -19.1, -19.3, -18.1] dB (untreated -16.6); hiss in the quietest gap [-0.1, -3.6, -7.3, -11.1] dB; changes the clean stem itself by -24 dB at 60 % |
 | 2152 | Lane 13 MUD knob | PASS | moves only lane 13 (own change -14 dB, knob of the next lane leaves it alone -140 dB). his vocal with a 180-400 Hz build-up added: 0.6/30/60/100 % -> difference from the clean stem [3.1, 2.2, 1.6, 0.9] dB (untreated 3.1); 180-400 Hz [-0.0, -0.8, -1.4, -2.1] dB; changes the clean stem itself by -45 dB at 60 % |
 | 2153 | CLICKS value text | PASS | see pictures |
@@ -2464,22 +2464,22 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 2162 | LANE LOCK | PASS | one knob sets that repair on all 13 lanes ({26.7}) |
 | 2163 | RESET | PASS | this lane goes back to the ANALYSIS values, bypass off, other lanes untouched; "SUNO FIX lane 2: reset to the analysis values, noise profile cleared" |
 | 2164 | BYPASS (all lanes) | PASS | every lane back to the untouched song with the same delay (-140 dB); working: -23 dB |
-| 2165 | ANALYSIS | PASS | "SUNO FIX: analysed 13 lane(s), 2 knob(s) set. Listen, adjust, or press RESET to go back to these values." |
+| 2165 | ANALYSIS | PASS | "SUNO FIX: analysed 13 lane(s), 3 knob(s) set. Listen, adjust, or press RESET to go back to these values." |
 | 2166 | EXPORT ALL | PASS | opens the Export All window ['Hybrid Studio 2.0 - song13', 'HEM  /  SUNO FIX', 'Suno Fix - Export All'] |
 | 2167 | ON/OFF + delay + lane readout | PASS | OFF (knobs at 0) -> ON 50.7 ms, and the lane number |
 | 2168 | PEAK / CUT readout | PASS | -inf / 0.0 -> -8.1 dB / 5.5 dB when the knobs go up on his drums |
 | 2169 | CLK / CLIP / NOISE PROFILE readout | PASS | his drums clipped: CLIP 875; his vocal with pops added: CLK 53; NO NOISE PROFILE -> NOISE PROFILE OK after CAPTURE |
-| 2170 | INPUT L meter | PASS | dark when stopped; 74 % of the bar lit while his vocal plays |
-| 2171 | INPUT R meter | PASS | dark when stopped; 74 % of the bar lit while his vocal plays |
-| 2172 | OUTPUT L meter | PASS | dark when stopped; 74 % of the bar lit while his vocal plays |
-| 2173 | OUTPUT R meter | PASS | dark when stopped; 74 % of the bar lit while his vocal plays |
+| 2170 | INPUT L meter | PASS | dark when stopped; 80 % of the bar lit while his vocal plays |
+| 2171 | INPUT R meter | PASS | dark when stopped; 80 % of the bar lit while his vocal plays |
+| 2172 | OUTPUT L meter | PASS | dark when stopped; 80 % of the bar lit while his vocal plays |
+| 2173 | OUTPUT R meter | PASS | dark when stopped; 80 % of the bar lit while his vocal plays |
 | 2174 | Border lights | PASS | border lights glow with the music, dark when stopped |
 
 ## BEAT FORGE (144)
 
 | No. | Control | Result | What was measured |
 |---|---|---|---|
-| 2175 | GENERATE | PASS | writes a beat (['kick', 'snare', 'hats', 'perc', 'bass', 'keys', 'lead']); "BEAT FORGE: Am7 / Dm7(9) / G7(9) / Cmaj7(9)  (tempo kept: stems are loaded)  -  press PLAY" |
+| 2175 | GENERATE | PASS | writes a beat (['kick', 'snare', 'hats', 'bass', 'keys', 'lead']); "BEAT FORGE: Am7 / Dm7 / G7 / Cmaj7(9)  (tempo kept: stems are loaded)  -  press PLAY" |
 | 2176 | UNDO | PASS | brings the beat before the last GENERATE back exactly (notes only: tempo, swing, sound types and the chords text stay as the undone beat left them) |
 | 2177 | Genre list | PASS | 8 beats of each genre: average note counts per track and tempos all differ. Tempo ranges Trap 136-150, Pop Trap 125-140, Drill 140-146, Boom Bap 88-96, Outlaw Country 98-118, Folk 89-108, Gospel 77-92, Cinematic 76-96 |
 | 2178 | Key list | PASS | 12 keys, minor: notes that belong to the key: lowest 100.0 % |
@@ -2488,7 +2488,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 2181 | DENSITY | PASS | 0/50/100 % -> average notes per beat [88.0, 127.0, 167.0] |
 | 2182 | VARIATION | PASS | 0/50/100 % -> drum hits that change from bar to bar [0.9, 4.3, 6.4] |
 | 2183 | HUMANIZE | PASS | 0/50/100 % -> notes sit [0.0, 1.6, 2.5] ms off the grid at 120 BPM; hat loudness spread [15.2, 17.0, 19.6] |
-| 2184 | GENRE TEMPO | PASS | on: GENERATE sets the genre tempo [149.0, 141.0, 89.0]; off: tempo stays [200.0, 200.0, 200.0]. Never touches the tempo while stems are loaded (120 stayed 120) |
+| 2184 | GENRE TEMPO | PASS | on: GENERATE sets the genre tempo [140.0, 140.0, 100.0]; off: tempo stays [200.0, 200.0, 200.0]. Never touches the tempo while stems are loaded (120 stayed 120) |
 | 2185 | BEAT FORGE ON | PASS | off: silence (-180 dB) |
 | 2186 | LEVEL | PASS | -20/-6/+6 -> [-20.0, -6.0, 6.0] dB |
 | 2187 | Prompt box | PASS | typing goes in; space and numbers type, they do not start playback or change page. What Claude does with it was not tested |
@@ -2498,15 +2498,15 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 2191 | AI info text | PASS | "no key yet" then "Opus 5.5  $0.00 this month"; the money counter needs live requests, not tested |
 | 2192 | Note grid: click adds / removes | PASS | click adds a note (19.0000,1.0000,73,100;), click it again removes it |
 | 2193 | Note grid: drag makes longer | PASS | dragging right makes it longer (19.0000,1.0000,73,100; -> 19.0000,10.0000,73,100;) |
-| 2194 | Note grid playhead | PASS | a light bar moves across while playing (at [68, 121, 173] px) |
-| 2195 | Track sound title | PASS | names the picked track ("PAD  SOUND") |
+| 2194 | Note grid playhead | PASS | a light bar moves across while playing (at [72, 124, 176] px) |
+| 2195 | Track sound title | PASS | names the picked track ("LEAD  SOUND") |
 | 2196 | CLEAR TRACK | PASS | removes only the picked track's notes; UNDO brings them back: yes |
 | 2197 | PRINT TO LANES | PASS | opens "Print Beat Forge to lanes" |
 | 2198 | REV SIZE | PASS | 0/50/100 -> tail falls 30 dB in [231.0, 937.0, 2354.0] ms |
 | 2199 | REV TONE | PASS | 0/50/100 -> tail brightness [351.0, 1109.0, 3414.0] Hz |
 | 2200 | Delay time | PASS | 1/16, 1/8, 1/8D, 1/4, 1/4D, 1/2 -> first echo after [1.0, 2.0, 3.0, 4.0, 6.0, 8.0] sixteenths |
 | 2201 | DLY FDBK | PASS | 0/35/90 % -> second echo vs first [-63.7, -12.3, -4.1] dB |
-| 2202 | Chords text | PASS | CHORDS  Am7 / Dm7(9) / G7(9) / Cmaj7(9) |
+| 2202 | Chords text | PASS | CHORDS  Am7 / Dm7 / G7 / Cmaj7(9) |
 | 2203 | KICK name button | PASS | shows the kick notes and its own 8 sound knobs |
 | 2204 | KICK DICE | PASS | new kick part, the other 7 stay the same; "BEAT FORGE: new KICK part (UNDO brings the old one back)" |
 | 2205 | KICK LEVEL | PASS | -30/-10/+6 -> [-30.0, -10.0, 6.0] dB |
@@ -2629,7 +2629,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | No. | Control | Result | What was measured |
 |---|---|---|---|
 | 2319 | Engine light + line | PASS | red / "ACE-STEP ENGINE NOT RUNNING  - press START ENGINE (or SET UP the first time)" with nothing there, green / "ACE-STEP ENGINE READY  (http://127.0.0.1:8123)" once the stand-in answers |
-| 2320 | START ENGINE | PASS | STAND-IN: starts the start_api_server file in the folder; with no folder it opens SET UP. (SONG FORGE: starting ACE-Step in its own window - the light turns green when it is ready) |
+| 2320 | START ENGINE | PASS | STAND-IN: starts the start_api_server file in the folder; with no folder it opens SET UP. (SONG FORGE: the engine is already running) |
 | 2321 | SET UP | PASS | opens the set-up window |
 | 2322 | STYLE box | PASS | typing goes in and is kept in the project (space and number keys type, they do not start playback) |
 | 2323 | LYRICS box | PASS | typing goes in, several lines, kept in the project |
@@ -2646,7 +2646,7 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 2334 | Progress line | PASS | STAND-IN: "Making the song... 0:01   step 1" ... "2 take(s) ready in 0:05. Pick one and press LOAD TO LANE (or double-click it)." |
 | 2335 | TAKES list | PASS | STAND-IN: click a take to pick it; take 2 was the one loaded |
 | 2336 | LOAD TO LANE | PASS | STAND-IN: Lane 1 loaded: SF Take 2.wav  (0:30, set to STEM - press PLAY) (STEM mode) |
-| 2337 | OPEN FOLDER | PASS | opens /Documents/Hybrid Elite Mafia/Song Forge/2026-12-28 05-23-10 |
+| 2337 | OPEN FOLDER | PASS | opens /Documents/Hybrid Elite Mafia/Song Forge/2026-12-28 12-26-52 |
 
 ## Export WAV window (7)
 
@@ -2667,15 +2667,15 @@ How it was tested: real music (a private song and its stems, not in this repo) t
 | 2345 | Format | PASS | ['16-bit PCM (TPDF dither)', '24-bit PCM', '32-bit float']: 16-bit and 32-bit float files checked |
 | 2346 | Sample rate | PASS | ['44100', '48000', '88200', '96000']: 44100 and 96000 checked |
 | 2347 | Name | PASS | names the mix file "NAME - Mix (Suno Fix).wav"; lane files are named after the lane (L01 - ...) |
-| 2348 | Export | PASS | asks for a folder ("Choose a folder for the mix + stems"); 14 files: the mix + 13 lanes; "Exported the mix + 13 stems to gw_dlg1/two" |
+| 2348 | Export | PASS | asks for a folder ("Choose a folder for the mix + stems"); 14 files: the mix + 13 lanes; "Exported the mix + 13 stems to gw_dlg1/one" |
 | 2349 | Cancel | PASS | closes, no files |
 
 ## Print to lanes window (3)
 
 | No. | Control | Result | What was measured |
 |---|---|---|---|
-| 2350 | Length | PASS | choices ['8 bars', '16 bars', '32 bars', '64 bars', '128 bars']; lengths in samples {'8 bars': (7, '773618'), '16 bars': (7, '1427235')} |
-| 2351 | Print | PASS | each track becomes a WAV in its own lane, STEM mode {1.0}; "Lane 7 loaded: BF Pad.wav  (0:29, set to STEM - press PLAY)"; BEAT FORGE ON is then 0.0 |
+| 2350 | Length | PASS | choices ['8 bars', '16 bars', '32 bars', '64 bars', '128 bars']; lengths in samples {'8 bars': (8, '764476'), '16 bars': (8, '1408952')} |
+| 2351 | Print | PASS | each track becomes a WAV in its own lane, STEM mode {1.0}; "Lane 8 loaded: BF Pad.wav  (0:29, set to STEM - press PLAY)"; BEAT FORGE ON is then 0.0 |
 | 2352 | Cancel | PASS | closes, nothing printed |
 
 ## AI KEY window (6)
