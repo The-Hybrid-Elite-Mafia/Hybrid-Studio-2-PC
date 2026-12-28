@@ -1,0 +1,59 @@
+name: Audit - Windows build and unit tests (check only)
+
+# Check-only build for the control audit. It publishes nothing: no Release, read-only token.
+# Runs on the audit side branch only.
+on:
+  push:
+    branches: [ "claude/friendly-goodall-hv1q7j" ]
+    paths: [ ".github/workflows/audit-build.yml", "docs/audit/windows-test/build/**" ]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build the app exactly as it is in the repo, and the unit tests
+        run: cmake --build build --config Release --parallel
+      - name: Run the unit tests
+        shell: cmd
+        run: |
+          build\HEMTests_artefacts\Release\HEMTests.exe > tests.txt 2>&1
+          set RC=%ERRORLEVEL%
+          findstr /C:"[FAIL]" /C:"!!!" /C:"HEM TEST SUMMARY" tests.txt
+          exit /b %RC%
+      - name: Installer
+        if: always()
+        shell: cmd
+        run: |
+          choco install innosetup -y --no-progress
+          set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+          if not exist "%ISCC%" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
+          "%ISCC%" "/DBuildDir=%GITHUB_WORKSPACE%\build\HybridStudio_artefacts\Release" Installer\HEMStudioSuite.iss
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: unit-test-log, path: tests.txt, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: installer-check, path: Installer/Output/*.exe, retention-days: 7 }
+
+  testcopy:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: Add the listening post (this machine only)
+        run: git apply docs/audit/windows-test/build/listen.patch
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DHEM_BUILD_TESTS=OFF "-DCMAKE_CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /DHEM_SCREENSHOT_HOOKS=1"
+      - name: Build
+        run: cmake --build build --config Release --parallel --target HybridStudio
+      - uses: actions/upload-artifact@v4
+        with: { name: testcopy, path: "build/HybridStudio_artefacts/Release/**", retention-days: 7 }
