@@ -1,4 +1,5 @@
 #include "PartsArt.h"
+#include "HEMLookAndFeel.h"
 #include "HEMPartsData.h"
 #include <map>
 
@@ -278,6 +279,30 @@ void drawButton (juce::Graphics& g, juce::Rectangle<float> r, bool on, bool over
     if (down)      { g.setColour (juce::Colours::black.withAlpha (0.35f)); g.fillRoundedRectangle (face, 2.0f); }
     else if (over) { g.setColour (juce::Colours::white.withAlpha (on ? 0.14f : 0.10f)); g.fillRoundedRectangle (face, 2.0f); }
     if (! on)      { g.setColour (accent.withAlpha (over ? 0.95f : 0.45f)); g.drawRoundedRectangle (face, 2.0f, 1.0f); }   // unlit rim keeps its colour code
+}
+
+void drawStep (juce::Graphics& g, juce::Rectangle<float> r, bool on, bool plays, bool beatShade, juce::Colour accent)
+{
+    drawButton (g, r, on, false, false, ! on ? juce::Colour (0xff3a4a58) : plays ? accent : colours::dimText);
+    if (beatShade && ! on)   // every other beat a shade lighter, to count by
+    {
+        g.setColour (juce::Colours::white.withAlpha (0.12f));
+        g.fillRect (faceOf (r));
+    }
+    if (! plays)
+    {
+        g.setColour (juce::Colours::black.withAlpha (on ? 0.70f : 0.55f));
+        g.fillRoundedRectangle (r, 2.0f);
+    }
+}
+
+juce::Colour drawLaneName (juce::Graphics& g, juce::Rectangle<float> r, bool plays)
+{
+    drawButton (g, r, false, false, false, colours::cyan);
+    if (plays) return textColour (false, colours::cyan);
+    g.setColour (juce::Colours::black.withAlpha (0.55f));
+    g.fillRoundedRectangle (r, 2.0f);
+    return colours::dimText;
 }
 
 void drawPower (juce::Graphics& g, juce::Rectangle<float> area, bool on, bool over, bool down)

@@ -21,6 +21,11 @@ void drawKnob (juce::Graphics&, juce::Point<float> centre, float diameter, float
 /** Square button stretched to `area`. Lit only when `on`. */
 void drawButton (juce::Graphics&, juce::Rectangle<float> area, bool on, bool over, bool down, juce::Colour accent);
 
+/** A step button on the Sequencer. `plays` false = the lane is in STEM mode: same 3D button, clearly dim, no colour. */
+void drawStep (juce::Graphics&, juce::Rectangle<float> area, bool on, bool plays, bool beatShade, juce::Colour accent);
+/** A lane name on the Sequencer, dim when the lane does not play steps. Returns the colour for its words. */
+juce::Colour drawLaneName (juce::Graphics&, juce::Rectangle<float> area, bool plays);
+
 /** Round power button, as large as fits in `area`. */
 void drawPower (juce::Graphics&, juce::Rectangle<float> area, bool on, bool over, bool down);
 

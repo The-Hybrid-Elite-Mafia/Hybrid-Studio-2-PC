@@ -1,0 +1,92 @@
+name: Setup.exe - build once, test on clean Windows, leave as a download
+
+# No Release, no tag, read-only token. Runs on the side branch only.
+on:
+  push:
+    branches: [ "claude/friendly-goodall-hv1q7j" ]
+    paths: [ ".github/workflows/setup-test.yml", "docs/audit/windows-test/setup/**" ]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SETUP: HybridStudio2-Setup-2.2.0.exe
+  OLD_SHA: f07a86521634fb8a1b398afb08790dbdceeb89ce30669642d992ce1e6ea91aa3
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    outputs:
+      sha: ${{ steps.pack.outputs.sha }}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build the app and the unit tests
+        run: cmake --build build --config Release --parallel
+      - name: Run the unit tests
+        shell: cmd
+        run: |
+          build\HEMTests_artefacts\Release\HEMTests.exe > tests.txt 2>&1
+          set RC=%ERRORLEVEL%
+          findstr /C:"[FAIL]" /C:"!!!" /C:"HEM TEST SUMMARY" tests.txt
+          exit /b %RC%
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Make the one Setup.exe
+        id: pack
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "$env:ProgramFiles\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DBuildDir=$env:GITHUB_WORKSPACE\build\HybridStudio_artefacts\Release" Installer\HEMStudioSuite.iss
+          if ($LASTEXITCODE) { exit 1 }
+          $h = (Get-FileHash "Installer\Output\$env:SETUP" -Algorithm SHA256).Hash.ToLower()
+          "sha=$h" >> $env:GITHUB_OUTPUT
+          "$h  $((Get-Item "Installer\Output\$env:SETUP").Length) bytes"
+      - uses: actions/upload-artifact@v4
+        with: { name: not-tested-yet, path: "Installer/Output/*.exe", retention-days: 1, compression-level: 0 }
+
+  test:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { part: [ fresh, update ] }
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: not-tested-yet, path: new }
+      - name: Check it is the same file; get the public 2.1.0 to update from
+        shell: pwsh
+        run: |
+          if ((Get-FileHash "new\$env:SETUP").Hash.ToLower() -ne '${{ needs.build.outputs.sha }}') { throw 'different file' }
+          mkdir old | Out-Null
+          Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/pc-2.1.0-run-39113105146/HybridStudio2-Setup-2.1.0.exe" -OutFile old\old.exe
+          if ((Get-FileHash old\old.exe).Hash.ToLower() -ne $env:OLD_SHA) { throw 'old installer is not the one he has' }
+      - run: pip install pillow pywinauto
+      - name: Test (${{ matrix.part }})
+        run: python docs/audit/windows-test/setup/setuptest.py ${{ matrix.part }} "new\$env:SETUP" old\old.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "test-pictures-${{ matrix.part }}", path: out, retention-days: 7 }
+
+  deliver:
+    needs: [ build, test ]
+    runs-on: windows-2022
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: not-tested-yet, path: new }
+      - name: Same file that was tested
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash "new\$env:SETUP").Hash.ToLower(); $n = (Get-Item "new\$env:SETUP").Length
+          if ($h -ne '${{ needs.build.outputs.sha }}') { throw 'different file' }
+          "**$env:SETUP**`n`n$n bytes`n`nSHA-256 ``$h``" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v7
+        with: { path: "new/${{ env.SETUP }}", archive: false, retention-days: 7 }

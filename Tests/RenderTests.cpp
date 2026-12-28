@@ -193,6 +193,37 @@ public:
                     }
         logMessage ("lowest contrast anywhere on a button face: " + juce::String (worst, 1) + " : 1");
 
+        beginTest ("Sequencer steps: bright when the lane plays them, clearly dim on a STEM lane");
+        for (float zoom : { 1.0f, 1.5f, 2.0f })
+        {
+            const auto r = juce::Rectangle<float> (24.0f, 30.0f);
+            auto shine = [&] (std::function<void (juce::Graphics&)> draw)
+            {
+                juce::Image img (juce::Image::ARGB, juce::roundToInt (24.0f * zoom), juce::roundToInt (30.0f * zoom), true);
+                { juce::Graphics g (img); g.addTransform (juce::AffineTransform::scale (zoom)); draw (g); }
+                double sum = 0.0; int n = 0;
+                const auto face = (parts::faceOf (r) * zoom).toNearestInt();
+                for (int y = face.getY(); y < face.getBottom(); ++y)
+                    for (int x = face.getX(); x < face.getRight(); ++x) { sum += lum (img.getPixelAt (x, y)); ++n; }
+                return sum / juce::jmax (1, n);
+            };
+            for (auto accent : { colours::cyan, colours::amber })
+            {
+                auto step = [&] (bool on, bool plays) { return shine ([&] (juce::Graphics& g) { parts::drawStep (g, r, on, plays, false, accent); }); };
+                const double litSeq = step (true, true), litStem = step (true, false), offStem = step (false, false), offSeq = step (false, true);
+                logMessage ("step light: SEQ on " + juce::String (litSeq, 3) + ", STEM on " + juce::String (litStem, 3) + ", SEQ off " + juce::String (offSeq, 3) + ", STEM off " + juce::String (offStem, 3));
+                expectLessThan (litStem, litSeq * 0.2);          // clearly dim
+                expectGreaterThan (litStem, offStem * 1.8);      // but you can still see which steps are set
+                expectLessThan (offStem, offSeq);
+            }
+            juce::Colour seqText, stemText;
+            const double nameSeq = shine ([&] (juce::Graphics& g) { seqText = parts::drawLaneName (g, r, true); });
+            const double nameStem = shine ([&] (juce::Graphics& g) { stemText = parts::drawLaneName (g, r, false); });
+            expectLessThan (nameStem, nameSeq);
+            expectLessThan (lum (stemText), lum (seqText) * 0.4);
+            expectGreaterThan ((lum (stemText) + 0.05) / (nameStem + 0.05), 4.0);   // dim, still readable
+        }
+
         beginTest ("The light ring ends at the value and the pointer points at it");
         for (float zoom : { 1.0f, 1.5f, 2.0f })
             for (float d : { 38.0f, 72.0f, 150.0f })

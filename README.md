@@ -24,7 +24,7 @@ cmake --build build --config Release --parallel
 build\HEMTests_artefacts\Release\HEMTests.exe
 build\HybridStudio_artefacts\Release\"Hybrid Studio 2.0.exe"
 ```
-Installer: `iscc /DBuildDir=%CD%\build\HybridStudio_artefacts\Release Installer\HEMStudioSuite.iss`, which writes `Installer\Output\HybridStudio2-Setup-2.1.0.exe`.
+Installer: `iscc /DBuildDir=%CD%\build\HybridStudio_artefacts\Release Installer\HEMStudioSuite.iss`, which writes `Installer\Output\HybridStudio2-Setup-2.2.0.exe`.
 
 ## Use
 - **Mixer page:** click a lane name to load, clear, or audition. Drop audio files onto a strip. Each lane has SEQ/STEM mode, choke group, tune, pan, fader, mute, and solo.

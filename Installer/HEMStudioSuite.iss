@@ -1,6 +1,6 @@
 ; Hybrid Studio 2.0 - Inno Setup 6 script
 ;
-; Build:  iscc /DBuildDir="<path to HybridStudio_artefacts\Release>" /DAppVersion=2.1.0 Installer\HEMStudioSuite.iss
+; Build:  iscc /DBuildDir="<path to HybridStudio_artefacts\Release>" /DAppVersion=2.2.0 Installer\HEMStudioSuite.iss
 ;
 ; Faceplates and the manual are taken from the source Assets folder (not the build folder), so
 ; editing them always reaches the installer even when the exe did not need relinking.
@@ -15,7 +15,7 @@
 ;     redistributable is required.
 
 #ifndef AppVersion
-  #define AppVersion "2.1.0"
+  #define AppVersion "2.2.0"
 #endif
 #ifndef BuildDir
   #define BuildDir "..\build\HybridStudio_artefacts\Release"
@@ -47,6 +47,9 @@ SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=admin
 ChangesAssociations=yes
+; Never close a running copy for the user: versions before 2.2.0 quit without asking about unsaved work.
+; Setup and Uninstall see the running app (JUCE single-instance lock) and ask the user to close it first.
+AppMutex=Global\juceAppLock_{#AppName},juceAppLock_{#AppName}
 CloseApplications=yes
 RestartApplications=no
 SetupIconFile=HEM-Studio.ico

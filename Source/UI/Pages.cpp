@@ -377,8 +377,7 @@ void SequencerGrid::paint (juce::Graphics& g)
         const bool stem = apvts.getRawParameterValue (pid::laneMode (lane))->load() > 0.5f;
 
         auto label = juce::Rectangle<float> (0.0f, rowCell.getY(), (float) kLabelWidth - 6.0f, rowCell.getHeight()).reduced (2.0f, 1.5f);
-        parts::drawButton (g, label, false, false, false, colours::cyan);
-        g.setColour (parts::textColour (false, colours::cyan));
+        g.setColour (parts::drawLaneName (g, label, ! stem));   // STEM lanes do not play steps: name and steps are dim
         g.setFont (juce::Font (juce::FontOptions (11.0f, juce::Font::bold)));
         g.drawFittedText (juce::String (lane + 1).paddedLeft ('0', 2) + "  " + ui.laneName (lane) + (stem ? "  [STEM]" : ""),
                           label.reduced (8.0f, 0.0f).toNearestInt(), juce::Justification::centredLeft, 1, 0.7f);
@@ -390,16 +389,10 @@ void SequencerGrid::paint (juce::Graphics& g)
             const bool beat = (step / 4) % 2 == 0;
             const bool head = step == shownStep;
 
-            const auto colour = stem ? colours::dimText : (step % 4 == 0 ? colours::amber : colours::cyan);
-            parts::drawButton (g, c, on, false, false, on ? colour : juce::Colour (0xff3a4a58));
-            if (beat && ! on)   // every other beat a shade lighter, to count by
-            {
-                g.setColour (juce::Colours::white.withAlpha (0.12f));
-                g.fillRect (parts::faceOf (c));
-            }
+            parts::drawStep (g, c, on, ! stem, beat, step % 4 == 0 ? colours::amber : colours::cyan);
             if (head)
             {
-                g.setColour (juce::Colours::white.withAlpha (on ? 0.6f : 0.18f));
+                g.setColour (juce::Colours::white.withAlpha (on && ! stem ? 0.6f : 0.18f));
                 g.drawRoundedRectangle (c, 2.5f, 1.4f);
             }
         }
