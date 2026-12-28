@@ -7,7 +7,7 @@ U=ctypes.windll.user32; U.SetProcessDPIAware(); OUT='out\\'; os.makedirs(OUT,exi
 PART,NEW=sys.argv[1],os.path.abspath(sys.argv[2]); OLD=os.path.abspath(sys.argv[3]) if len(sys.argv)>3 else None
 VER='2.2.0'; APPID='{356D2FD7-D7AA-4AE0-9757-94932AB026DD}_is1'; EXE='Hybrid Studio 2.0.exe'
 PF=r'C:\Program Files\Hybrid Elite Mafia\Hybrid Studio 2.0'; HOME=os.environ['USERPROFILE']; DOCS=HOME+r'\Documents\Hybrid Elite Mafia'; ROAM=os.environ['APPDATA']+r'\Hybrid Elite Mafia'
-RES=[]; K=0
+RES=[]; K=0; sys.stdout.reconfigure(encoding='utf8',errors='replace')
 def ok(name,good,ev=''): RES.append([name,'PASS' if good else 'FAIL',str(ev)[:600]]); print(RES[-1][1],'|',name,'|',ev,flush=True); return good
 def shot(n):
     global K; K+=1
@@ -38,6 +38,7 @@ def wins(pid=None,cls=None):
             if (pid is None or p.value==pid) and (cls is None or c.value==cls): r.append(dict(h=h,t=t.value,c=c.value,pid=p.value,r=(q.left,q.top,q.right,q.bottom)))
         return True
     U.EnumWindows(f,0); return r
+def boxes(): return [w for w in wins(cls='#32770') if not any('paging file' in k[2] for k in kids(w['h']))]    # not Windows' own message about its paging file
 def kids(h):
     r=[]
     @ctypes.WINFUNCTYPE(W.BOOL,W.HWND,W.LPARAM)
@@ -92,7 +93,9 @@ class App:
     def others(s): return [w for w in wins(s.pid) if w['h']!=s.w['h'] and w['r'][2]-w['r'][0]>40]
     def ui(s,h=None):
         r=[]
-        for c in Desktop(backend='uia').window(handle=h or s.w['h']).descendants():
+        try: every=Desktop(backend='uia').window(handle=h or s.w['h']).descendants()
+        except Exception: every=[]    # the window closed while it was being read
+        for c in every:
             try: q=c.rectangle(); r.append((c.element_info.control_type,c.element_info.name or '',(q.left,q.top,q.right,q.bottom),c))
             except Exception: pass
         return r
@@ -105,7 +108,7 @@ class App:
         w=[w for w in s.others() if 'ave your work' in w['t'] or any('ave your work' in c[1] for c in s.ui(w['h']))]; return w[0]['h'] if w else None
     def texts(s): return [c[1] for w in s.others()+[s.w] for c in s.ui(w['h']) if c[1]]
 def filedlg(path,name):
-    d=wait(lambda:wins(cls='#32770'),12); assert d,'no file window for '+name; time.sleep(.6); keyboard.send_keys(path.replace('(','{(}').replace(')','{)}'),with_spaces=True,pause=.01); shot(name); keyboard.send_keys('{ENTER}'); time.sleep(1.5)
+    d=wait(lambda:boxes(),12); assert d,'no file window for '+name; time.sleep(.6); keyboard.send_keys(path.replace('(','{(}').replace(')','{)}'),with_spaces=True,pause=.01); shot(name); keyboard.send_keys('{ENTER}'); time.sleep(1.5)
 def edits(a):
     import win32clipboard as C; r=[]
     for w in a.others():
@@ -116,6 +119,13 @@ def edits(a):
                 except Exception: r.append('')
                 C.CloseClipboard()
     return r
+def export(a,path,streaming=False):
+    a.front(); a.click(1098,20,t=.3); keyboard.send_keys('^e'); wait(a.others,8); time.sleep(.6)
+    if streaming: a.hit('STREAMING',t=.5); shot('streaming-on')
+    a.hit('Export',typ='Button',t=.8); filedlg(path,'export-save')
+    if streaming:
+        t=wait(lambda:[x for x in a.texts() if 'Measured from the finished file' in x],40); shot('streaming-result'); a.hit('OK'); return t[0] if t else ''
+    wait(lambda:os.path.exists(path) and not a.others(),40); time.sleep(.5); return ''
 def boxtext(h): return ' '.join(t for _,c,t,_ in kids(h) if t) or ' '.join(c.element_info.name or '' for c in Desktop(backend='uia').window(handle=h).descendants())
 def pressbox(h,word):
     for c,n,t,e in kids(h):
@@ -174,13 +184,13 @@ def files_match():
 def links(): return glob.glob(r'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Hybrid Elite Mafia\*')+glob.glob(r'C:\Users\*\Desktop\Hybrid Studio*.lnk')+glob.glob(HOME+r'\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Hybrid Elite Mafia\*')
 def uninstall(keep):
     u=uninst()[0][3]; before=snap(*keep); a=App(PF+'\\'+EXE); subprocess.Popen([u])
-    d=wait(lambda:[w for w in wins(cls='#32770')],20); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-while-open'); 
+    d=wait(lambda:[w for w in boxes()],20); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-while-open'); 
     if 'running' in t: ok('Uninstall with the app open: asks you to close it, does not kill it',a.alive(),t); a.x(); q=a.question(); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); pressbox(d[0]['h'],'OK'); time.sleep(1.5)
     else: ok('Uninstall with the app open: asks you to close it, does not kill it',False,t)
-    d=wait(lambda:[w for w in wins(cls='#32770')],15); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-question'); ok('Uninstall asks if you are sure','remove' in t,t); d and pressbox(d[0]['h'],'Yes')
+    d=wait(lambda:[w for w in boxes()],15); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-question'); ok('Uninstall asks if you are sure','remove' in t,t); d and pressbox(d[0]['h'],'Yes')
     e=time.time()+60; t=''
     while time.time()<e:
-        d=wins(cls='#32770')
+        d=boxes()
         if d and 'successfully' in boxtext(d[0]['h']): t=boxtext(d[0]['h']); shot('uninstall-done'); pressbox(d[0]['h'],'OK'); break
         time.sleep(.4)
     time.sleep(2); ok('Uninstall finishes',bool(t),t); ok('the app folder is gone',not os.path.exists(PF),glob.glob(PF+'\\**',recursive=True)[:5]); ok('Start menu and desktop icons are gone',not links(),links()); ok('gone from the Windows app list',not uninst(),uninst())
@@ -218,7 +228,7 @@ def main_update():
         z=[c for c in a.ui(m[0]['h']) if c[0]=='Slider']; q=z[0][2]; x,y=(q[0]+q[2])//2,(q[1]+q[3])//2; mouse.press(coords=(x,y))
         for i in range(1,6): mouse.move(coords=(x,y-i*8)); time.sleep(.03)
         mouse.release(coords=(x,y-40)); time.sleep(.4)
-        pmenu(a,m); shot('old-preset-menu'); a.hit('Save As New Preset...',t=1); keyboard.send_keys(name,with_spaces=True); shot('old-preset-name'); keyboard.send_keys('{ENTER}'); time.sleep(1); U.PostMessageW(m[0]['h'],0x10,0,0); time.sleep(.6)
+        pmenu(a,m); shot('old-preset-menu'); a.hit('Save As New Preset...',t=1); q=[c for w in a.others() for c in a.ui(w['h']) if c[0]=='Edit']; q and mouse.click(coords=((q[-1][2][0]+q[-1][2][2])//2,(q[-1][2][1]+q[-1][2][3])//2)); time.sleep(.3); keyboard.send_keys(name,with_spaces=True); shot('old-preset-name'); keyboard.send_keys('{ENTER}'); time.sleep(1); U.PostMessageW(m[0]['h'],0x10,0,0); time.sleep(.6)
     pre=glob.glob(pf+'\\**\\*.hempreset',recursive=True); ok('old app saved a plugin preset',len(pre)==1,pre)
     a.front(); a.tab('SONG FORGE'); a.click(1686,268,t=1.2); shot('old-songforge-setup')
     dlg=[w for w in a.others()]; ed=[c for w in dlg for c in a.ui(w['h']) if c[0]=='Edit']
@@ -228,14 +238,17 @@ def main_update():
     ok('old settings hold his last project and his ACE-Step folder',any('My Old Song' in t for t in tx.values()) and any('ACE-Step-1.5' in t for t in tx.values()),list(tx)); projtext=open(P,encoding='utf8',errors='replace').read()
     KEEP=[DOCS,ROAM,ACE,HOME+r'\Music']
     # the old app is open with unsaved work when Setup starts
-    a=App(PF+'\\'+EXE); a.tab('SEQUENCER'); a.step(4,3); before=snap(*KEEP); subprocess.Popen([NEW,'/LOG='+os.path.abspath(OUT+'update-setup.log')]); d=wait(lambda:wins(cls='#32770'),40); t=boxtext(d[0]['h']) if d else ''; shot('update-while-old-open')
-    ok('update with the old app open: Setup asks you to close it, and does not touch it','running' in t and a.alive(),t); d and pressbox(d[0]['h'],'OK'); time.sleep(2); d=wins(cls='#32770'); ok('pressing OK too early just asks again',bool(d) and a.alive())
+    a=App(PF+'\\'+EXE); a.tab('SEQUENCER'); a.step(4,3); before=snap(*KEEP); subprocess.Popen([NEW,'/LOG='+os.path.abspath(OUT+'update-setup.log')]); d=wait(lambda:boxes(),40); t=boxtext(d[0]['h']) if d else ''; shot('update-while-old-open')
+    ok('update with the old app open: Setup asks you to close it, and does not touch it','running' in t and a.alive(),t); d and pressbox(d[0]['h'],'OK'); time.sleep(2); d=boxes(); ok('pressing OK too early just asks again',bool(d) and a.alive())
     a.front(); a.click(1098,20,t=.2); keyboard.send_keys('^s'); time.sleep(1.5); ok('his unsaved work can still be saved in the old app',open(P,encoding='utf8',errors='replace').read()!=projtext); projtext=open(P,encoding='utf8',errors='replace').read(); a.x(); ok('old app closed by hand',wait(lambda:not a.alive(),12)); before=snap(*KEEP)
-    d=wins(cls='#32770'); d and pressbox(d[0]['h'],'OK'); pages=wizard('update',stop='Finish'); ok('update runs through to Finish',pages and 'Finish' in pages[-1],pages); after=snap(*KEEP); D=differ(before,after)
+    d=boxes(); d and pressbox(d[0]['h'],'OK'); pages=wizard('update',stop='Finish'); ok('update runs through to Finish',pages and 'Finish' in pages[-1],pages); after=snap(*KEEP); D=differ(before,after)
     na=sum(p.startswith(ACE) or p.startswith(ACE2) for p in before); ok(f'ACE-Step folders untouched: {na} files and folders, same bytes, same dates',na>300 and not [x for x in D if 'ACE-Step' in x[1]],[x for x in D if 'ACE-Step' in x[1]][:4])
     ok(f'settings, projects, presets, songs untouched: {len(before)-na} files and folders, same bytes, same dates',not [x for x in D if 'ACE-Step' not in x[1]],D[:6]); log=open(OUT+'update-setup.log',encoding='utf8',errors='replace').read(); ok("Setup's own log never mentions ACE-Step",'ACE-Step' not in log.replace('ACE-Step.lnk','') and len(log)>2000,len(log))
     u=uninst(); ok('one app in the Windows list, now '+VER,len(u)==1 and u[0][2]==VER,u); ok('the app file says '+VER,exever(PF+'\\'+EXE).startswith(VER)); files_match()
     f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Finish']; g=wait(procs,20); a=App(None,attach=g[0]); shot('new-app-first-open'); names=[c[1] for c in a.ui()]
+    W1,W2,WS=[os.path.abspath(OUT+n) for n in ('export-normal-1.wav','export-normal-2.wav','export-streaming.wav')]; h=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest() if os.path.exists(p) else None
+    export(a,W1); t=export(a,WS,True); export(a,W2)
+    ok('STREAMING on: file written, numbers shown',os.path.exists(WS) and 'LUFS' in t,t.replace('\n',' | ')); ok('normal export is the same, byte for byte, before and after a STREAMING one',h(W1) and h(W1)==h(W2),(h(W1),h(W2)))
     ok('his last project opens by itself, stem lane named',any('Test Stem' in n for n in names),names[:60]); a.tab('SEQUENCER'); shot('new-app-sequencer'); a.tab('RACK'); a.click(1058,341,t=2.5); m=[w for w in a.others() if w['r'][2]-w['r'][0]>600]; ok('his rack plugin is still loaded and opens',m and 'Breath' in m[0]['t'],m)
     if m: pmenu(a,m); a.hit('My Presets',t=.8); tt=a.texts(); shot('new-preset-menu'); ok('his preset is in My Presets',name in tt,[x for x in tt if len(x)<40][:30]); a.hit(name,t=.8); shot('new-preset-loaded'); U.PostMessageW(m[0]['h'],0x10,0,0); time.sleep(.6)
     else: ok('his preset is in My Presets',False,'plugin window did not open')
@@ -244,10 +257,10 @@ def main_update():
     # new app opened after Setup already started, with unsaved work
     a.front(); a.x(); q=wait(a.question,3); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); subprocess.Popen([NEW,'/LOG='+os.path.abspath(OUT+'late-setup.log')]); wizard('late',stop='Install'); inst=snap(PF); a=App(PF+'\\'+EXE); a.tab('SEQUENCER'); a.step(6,3); f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Install']; time.sleep(6); shot('late-1'); f=wins(cls='TWizardForm'); [print('LATE',k[1:]) for k in kids(f[0]['h'])]
     b=[c for c,n,t,e in kids(f[0]['h']) if n=='TNewButton' and t.strip(' ><') in('Next','Install') and e]; b and press(b[0]); q=wait(a.question,45); shot('late-2'); ok('app opened during Setup with unsaved work: it asks, work not lost',a.alive() and q,a.texts()[:6]); q and a.hit('Cancel',q); time.sleep(2); ok('Cancel there keeps the app open',a.alive()); shot('late-3')
-    d=wins(cls='#32770'); d and (print('LATEBOX',boxtext(d[0]['h'])),[pressbox(d[0]['h'],k) for k in ('Cancel installation','Cancel','Abort')]); time.sleep(3)
+    d=boxes(); d and (print('LATEBOX',boxtext(d[0]['h'])),[pressbox(d[0]['h'],k) for k in ('Cancel installation','Cancel','Abort')]); time.sleep(3)
     f=wins(cls='TWizardForm'); 
-    if f: [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Cancel']; time.sleep(1); d=wins(cls='#32770'); d and pressbox(d[0]['h'],'Yes'); time.sleep(3)
-    f=wins(cls='TWizardForm'); f and [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip() in('Finish','Cancel')]; time.sleep(2); shot('late-4'); ok('app still open and still installed after cancelling Setup',a.alive() and not differ(inst,snap(PF)),differ(inst,snap(PF))[:4]); ok('Setup has gone away',not wins(cls='TWizardForm') and not wins(cls='#32770'),[boxtext(w['h']) for w in wins(cls='#32770')]); a.front(); a.x(); q=wait(a.question,5); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10)
+    if f: [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Cancel']; time.sleep(1); d=boxes(); d and pressbox(d[0]['h'],'Yes'); time.sleep(3)
+    f=wins(cls='TWizardForm'); f and [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip() in('Finish','Cancel')]; time.sleep(2); shot('late-4'); ok('app still open and still installed after cancelling Setup',a.alive() and not differ(inst,snap(PF)),differ(inst,snap(PF))[:4]); ok('Setup has gone away',not wins(cls='TWizardForm') and not boxes(),[boxtext(w['h']) for w in boxes()]); a.front(); a.x(); q=wait(a.question,5); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10)
     uninstall(KEEP)
 bigscreen(); subprocess.run('taskkill /im ServerManager.exe /f',shell=True,capture_output=True)
 try: dict(fresh=main_fresh,update=main_update)[PART]()

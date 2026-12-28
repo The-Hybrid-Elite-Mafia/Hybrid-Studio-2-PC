@@ -1,4 +1,5 @@
 #include "WavExporter.h"
+#include "StreamingExport.h"
 #include "IO/PickedFile.h"
 #include <juce_audio_formats/juce_audio_formats.h>
 
@@ -146,18 +147,32 @@ bool OfflineRenderer::render (std::function<void (double)> progress, std::functi
 
 //==============================================================================
 WavExportJob::WavExportJob (HybridEngine& live, ExportOptions o, std::function<void (bool, juce::String)> onFinished)
-    : juce::ThreadWithProgressWindow ("Exporting " + o.file.getFileName(), true, true, 10000, "Cancel"),
-      renderer (live, o), options (o), finished (std::move (onFinished))
+    : WavExportJob (live, o, o.streaming ? streaming::renderOptions (live, o) : o, std::move (onFinished))
 {
+}
+
+WavExportJob::WavExportJob (HybridEngine& live, ExportOptions o, ExportOptions render, std::function<void (bool, juce::String)> onFinished)
+    : juce::ThreadWithProgressWindow ("Exporting " + o.file.getFileName(), true, true, 10000, "Cancel"),
+      renderer (live, render), options (o), finished (std::move (onFinished))
+{
+    if (o.streaming) streamingRender = render.file;
 }
 
 void WavExportJob::run()
 {
     juce::String error;
-    ok = renderer.render ([this] (double p) { setProgress (p); },
+    const double share = options.streaming ? 0.7 : 1.0;
+    ok = renderer.render ([this, share] (double p) { setProgress (p * share); },
                           [this] { return threadShouldExit(); },
                           error);
     const auto rendered = options.file.withFileExtension (".wav");
+    StreamingResult result;
+    if (options.streaming)
+    {
+        ok = ok && streaming::finish (streamingRender, rendered, result, error,
+                                      [this] (double p) { setProgress (0.7 + 0.3 * p); }, [this] { return threadShouldExit(); });
+        streamingRender.deleteFile();
+    }
     if (ok && options.deliverTo.isWellFormed())
     {
         if (io::deliverToChosenUrl (rendered, options.deliverTo))
@@ -169,6 +184,11 @@ void WavExportJob::run()
         }
     }
     message = ok ? "Exported " + (options.deliverTo.isWellFormed() ? options.deliverTo.getFileName() : rendered.getFileName()) : error;
+    if (ok && options.streaming)
+    {
+        message << "  -  " << result.shortReport();
+        details = result.report();
+    }
 }
 
 void WavExportJob::threadComplete (bool userPressedCancel)
@@ -178,6 +198,8 @@ void WavExportJob::threadComplete (bool userPressedCancel)
         ok = false;
         message = "Export cancelled.";
     }
+    if (ok && details.isNotEmpty())
+        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::InfoIcon, "Streaming export finished", details);
     if (finished)
         finished (ok, message);
     delete this;
@@ -195,10 +217,69 @@ bool WavExportJob::hasLoadedStem (HybridEngine& live)
     return false;
 }
 
+namespace
+{
+/** The STREAMING switch at the top of the export window, with one line that says what it does. */
+struct StreamingSwitch final : public juce::Component
+{
+    explicit StreamingSwitch (double songRate) : rate (songRate)
+    {
+        setName ("For Spotify, Apple, Amazon and the rest");
+        button.setClickingTogglesState (true);
+        button.setTooltip ("For Spotify, Apple, Amazon and the rest: sets the finished song to -14 LUFS with true peak at -2 dBTP or lower");
+        addAndMakeVisible (button);
+        note.setJustificationType (juce::Justification::centredLeft);
+        note.setMinimumHorizontalScale (0.8f);
+        addAndMakeVisible (note);
+        button.onClick = [this] { refresh(); };
+        refresh();
+        setSize (280, 34);
+    }
+    void resized() override
+    {
+        auto r = getLocalBounds();
+        button.setBounds (r.removeFromLeft (112).reduced (0, 1));
+        note.setBounds (r.withTrimmedLeft (6));
+    }
+    bool isOn() const { return button.getToggleState(); }
+
+    void refresh()
+    {
+        const bool on = isOn();
+        note.setText (on ? "-14 LUFS, peak -2 dBTP, 24-bit" : "OFF: normal export", juce::dontSendNotification);
+        if (bits == nullptr) return;
+        if (on)
+        {
+            bitsBefore = bits->getSelectedItemIndex(); rateBefore = rateBox->getSelectedItemIndex(); lengthBefore = length->getSelectedItemIndex();
+            bits->setSelectedItemIndex (1, juce::dontSendNotification);
+            rateBox->setText (juce::String (juce::roundToInt (rate > 0.0 ? rate : rateBox->getText().getDoubleValue())), juce::dontSendNotification);
+            if (rate > 0.0) length->setSelectedItemIndex (1, juce::dontSendNotification);
+        }
+        else
+        {
+            bits->setSelectedItemIndex (bitsBefore, juce::dontSendNotification);
+            rateBox->setSelectedItemIndex (rateBefore, juce::dontSendNotification);
+            length->setSelectedItemIndex (lengthBefore, juce::dontSendNotification);
+        }
+        bits->setEnabled (! on);
+        rateBox->setEnabled (! on || rate <= 0.0);     // the song's own rate; a drum pattern has none, so there you choose
+        length->setEnabled (! on || rate <= 0.0);
+    }
+
+    juce::TextButton button { "STREAMING" };
+    juce::Label note;
+    juce::ComboBox* bits = nullptr; juce::ComboBox* rateBox = nullptr; juce::ComboBox* length = nullptr;
+    double rate = 0.0;             // 0 = no stem loaded
+    int bitsBefore = 1, rateBefore = 1, lengthBefore = 0;
+};
+} // namespace
+
 void WavExportJob::showExportDialog (HybridEngine& live, std::function<void (bool, juce::String)> onFinished)
 {
     JUCE_ASSERT_MESSAGE_THREAD
     auto* aw = new juce::AlertWindow ("Export WAV", "Offline render of the master bus.", juce::MessageBoxIconType::NoIcon);
+    auto sw = std::make_shared<StreamingSwitch> (streaming::songSampleRate (live, 0.0));
+    aw->addCustomComponent (sw.get());
     aw->addComboBox ("bits", { "16-bit PCM (TPDF dither)", "24-bit PCM", "32-bit float" }, "Format");
     aw->getComboBoxComponent ("bits")->setSelectedItemIndex (1);
     aw->addComboBox ("rate", { "44100", "48000", "88200", "96000" }, "Sample rate");
@@ -207,16 +288,20 @@ void WavExportJob::showExportDialog (HybridEngine& live, std::function<void (boo
     aw->getComboBoxComponent ("length")->setSelectedItemIndex (hasLoadedStem (live) ? 1 : 0);
     aw->addTextEditor ("bars", "2", "Bars (pattern mode)");
     aw->addComboBox ("tail", { "No tail", "1 s", "2 s", "4 s" }, "Tail");
+    sw->bits = aw->getComboBoxComponent ("bits");
+    sw->rateBox = aw->getComboBoxComponent ("rate");
+    sw->length = aw->getComboBoxComponent ("length");
     aw->addButton ("Export", 1, juce::KeyPress (juce::KeyPress::returnKey));
     aw->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
 
-    aw->enterModalState (true, juce::ModalCallbackFunction::create ([aw, &live, onFinished] (int result)
+    aw->enterModalState (true, juce::ModalCallbackFunction::create ([aw, sw, &live, onFinished] (int result)
     {
         std::unique_ptr<juce::AlertWindow> owner (aw);
         if (result != 1)
             return;
 
         ExportOptions o;
+        o.streaming = sw->isOn();
         const int bitsIdx = aw->getComboBoxComponent ("bits")->getSelectedItemIndex();
         o.bitDepth = bitsIdx == 0 ? 16 : (bitsIdx == 1 ? 24 : 32);
         o.sampleRate = aw->getComboBoxComponent ("rate")->getText().getDoubleValue();

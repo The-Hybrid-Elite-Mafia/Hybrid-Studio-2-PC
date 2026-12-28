@@ -94,6 +94,7 @@ set(HEM_CORE_SOURCES
     Source/IO/SampleLoader.cpp
     Source/IO/ProjectManager.cpp
     Source/IO/WavExporter.cpp
+    Source/IO/StreamingExport.cpp
     Source/IO/PresetManager.cpp
     Source/IO/ChainPresets.cpp
     Source/Engine/SunoFix/SunoFixEngine.cpp
@@ -176,7 +177,7 @@ add_custom_command(TARGET HybridStudio POST_BUILD
 if(HEM_BUILD_TESTS)
     juce_add_console_app(HEMTests PRODUCT_NAME "HEMTests")
     target_sources(HEMTests PRIVATE ${HEM_CORE_SOURCES} Tests/TestMain.cpp Tests/EngineTests.cpp Tests/ModuleTests.cpp
-        Tests/RenderTests.cpp Tests/SunoFixTests.cpp Tests/BeatForgeTests.cpp Tests/SongForgeTests.cpp Source/UI/ModuleEditor.cpp Source/UI/HEMLookAndFeel.cpp Source/UI/PartsArt.cpp Source/UI/Overlays.cpp)
+        Tests/RenderTests.cpp Tests/SunoFixTests.cpp Tests/BeatForgeTests.cpp Tests/SongForgeTests.cpp Tests/StreamingTests.cpp Source/UI/ModuleEditor.cpp Source/UI/HEMLookAndFeel.cpp Source/UI/PartsArt.cpp Source/UI/Overlays.cpp)
     target_include_directories(HEMTests PRIVATE Source)
     target_compile_definitions(HEMTests PRIVATE ${HEM_COMMON_DEFS} JUCE_UNIT_TESTS=1 HEM_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     target_link_libraries(HEMTests

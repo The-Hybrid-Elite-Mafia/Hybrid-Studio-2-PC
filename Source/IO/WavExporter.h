@@ -15,6 +15,7 @@ struct ExportOptions
     int bars = 2;                 // used when lengthFromStems == false
     bool lengthFromStems = false; // longest Stem-mode lane instead of bars
     double tailSeconds = 0.0;     // sequencer stops triggering, voices ring out
+    bool streaming = false;       // STREAMING switch: -14 LUFS / -2 dBTP / 24-bit, see StreamingExport.h
 };
 
 /** Offline renderer: owns a private HybridEngine copy, so the live audio engine
@@ -55,10 +56,13 @@ public:
     static void showExportDialog (HybridEngine& live, std::function<void (bool, juce::String)> onFinished);
 
 private:
+    WavExportJob (HybridEngine& live, ExportOptions chosen, ExportOptions render, std::function<void (bool, juce::String)> onFinished);
+
     OfflineRenderer renderer;
     ExportOptions options;
+    juce::File streamingRender;     // the full-quality render the level is set on (deleted when done)
     std::function<void (bool, juce::String)> finished;
     bool ok = false;
-    juce::String message;
+    juce::String message, details;
 };
 } // namespace hem

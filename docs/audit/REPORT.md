@@ -61,7 +61,25 @@ Sound numbers are from the private song on the Linux test machine.
 - **Reset Mixer** puts lanes back to SEQ and **Reset Master Bus** leaves the micro-clipper. Both match the manual. The manual now says so clearly.
 - **SONG FORGE** was not touched: CANCEL still does not stop ACE-Step.
 - **Re-saving a project while a plugin's sound file is missing** drops the link to that file. It was like that before.
-- **The manual's pictures** still show the old look.
+
+## New in 2.2.0: STREAMING in the export window
+
+Every finished file was also measured with ffmpeg's `ebur128`, which shares no code with the app.
+
+| Song | Before (app) | Finished file (app) | Finished file (ffmpeg) | Turned | Limiter |
+|---|---|---|---|---|---|
+| Private song, 12 stems, 3:41 | -16.2 LUFS, -0.4 dBTP | -15.0 LUFS, -2.0 dBTP | -15.0 LUFS, -2.1 dBTP | up 1.2 dB | 3.0 dB, stopped there and says so |
+| Private song, finished mix | -17.3, -1.5 | -15.0, -2.0 | -15.0, -2.1 | up 2.4 dB | 3.0 dB, stopped there and says so |
+| Too loud | -10.4, 0.4 | -14.0, -3.2 | -14.0, -3.5 | down 3.6 dB | not needed |
+| Too quiet | -48.3, -34.7 | -14.1, -2.0 | -14.1, -2.2 | up 34.4 dB | 2.2 dB |
+| Too quiet, hard drum hits | -52.1, -36.6 | -14.8, -2.0 | -14.8, -2.2 | up 37.5 dB | 3.0 dB, stopped there and says so |
+| Very dynamic | -31.8, -1.1 | -33.0, -2.1 | -33.0, -2.2 | up 2.0 dB | 3.0 dB, stopped there and says so |
+| Silent | | no file, says it is silent | | | |
+| 0.2 seconds long | | no file, says it is too short | | | |
+
+- **STREAMING off:** 13 exports made with the code before and after the change are the same, byte for byte: 16, 24 and 32-bit, 44.1 to 96 kHz, stems and pattern, with and without a tail, on the private song and the test files.
+- The very dynamic file came out lower than it went in: its single hits had to come down to -2 dBTP, and that takes away loudness.
+- The limiter figure is the most it worked at any moment.
 
 ## How-to guides
 
@@ -99,7 +117,8 @@ Sound numbers are from the private song on the Linux test machine.
 - A real MIDI controller, and dragging files from Windows Explorer.
 - How any of it sounds to an ear. Everything here is measured.
 - The private song ran only on the Linux test machine. Windows used made-up sounds.
-- No installer was built.
+- STREAMING in the real app by mouse with the private song: Linux only. Windows exports a made-up tone.
+- What Spotify, Apple, Amazon or DistroKid do with the file after upload.
 
 ## About the re-check itself
 
