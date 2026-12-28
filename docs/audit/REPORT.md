@@ -81,6 +81,16 @@ Every finished file was also measured with ffmpeg's `ebur128`, which shares no c
 - The very dynamic file came out lower than it went in: its single hits had to come down to -2 dBTP, and that takes away loudness.
 - The limiter figure is the most it worked at any moment.
 
+## Setup.exe 2.2.0 on clean Windows (Server 2022, GitHub)
+
+[Run 52322866993](https://github.com/The-Hybrid-Elite-Mafia/Hybrid-Studio-2-PC/actions/runs/52322866993): 61 checks, 61 PASS. File: 97,839,606 bytes, SHA-256 `e4dbf93444c9175f1c885d498b98a27c6eea6059cd4cf0ce2c12ef8e907e080b`.
+
+- Installs, opens, F1 opens the installed manual, asks before closing with unsaved work, uninstalls and leaves songs and settings.
+- Update over 2.1.0: settings, project and preset kept. Two stand-in ACE-Step folders (319 files and folders) keep the same bytes and dates.
+- With the app open, Setup and Uninstall ask you to close it. They do not close it themselves.
+- STREAMING export of a made-up tone: -14.0 LUFS, -12.6 dBTP in the app, the same in ffmpeg.
+- These machines have no graphics card, so the installed app's window is black there. Buttons still answer. The look was checked on the test build, on Windows and Linux.
+
 ## How-to guides
 
 | Guide | Result | What happened |
