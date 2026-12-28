@@ -390,6 +390,50 @@ public:
             expectGreaterThan (keep, -1.0);
         }
 
+        beginTest ("BLEED works in the gaps, where only the leak is left");
+        {
+            Rig rig;
+            rig.set (id::amount (1, bleed), 100.0f);
+            rig.prepare();
+            const int L = rig.engine.getLatencySamples();
+            double in = 0.0, out = 0.0;
+            auto drums = [] (int n) { return 0.6f * std::exp (-(float) (n % 12000) / 2500.0f) * (sine (180.0, n, 1.0f) + sine (1370.0, n, 0.5f)); };
+            auto lane1 = [&] (int n) { return drums (n) * 0.0316f + ((n / 48000) % 2 == 0 ? sine (620.0, n, 0.3f) : 0.0f); };   // leak at -30 dB, sings every other second
+            rig.run (288000, [&] (int lane, int, int n) { return lane == 0 ? drums (n) : lane == 1 ? lane1 (n) : 0.0f; },
+                     [&] (int lane, int ch, int n, float y)
+                     {
+                         const int src = n - L;
+                         if (lane == 1 && ch == 0 && src > 144000 + 9600 && src % 96000 > 48000 + 9600 && src % 96000 < 96000 - 4800)
+                         { out += y * y; in += std::pow (lane1 (src), 2.0f); }
+                     });
+            const double change = 10.0 * std::log10 (out / in);
+            logMessage ("leak alone in the gaps " + juce::String (change, 1) + " dB");
+            expectLessThan (change, -6.0);
+        }
+
+        beginTest ("CLIP also mends a clipped file that was turned down afterwards");
+        {
+            Rig rig;
+            rig.set (id::amount (0, clip), 50.0f);
+            rig.prepare();
+            const int L = rig.engine.getLatencySamples();
+            // chord that runs into the ceiling on its loudest peaks, then turned down 6 dB
+            auto whole = [] (int n) { return sine (196.0, n, 0.55f) + sine (247.3, n, 0.45f) + sine (293.1, n, 0.4f); };
+            auto file  = [&] (int n) { return 0.5f * juce::jlimit (-1.0f, 1.0f, whole (n)); };
+            double before = 0.0, after = 0.0;
+            rig.run (192000, [&] (int, int, int n) { return file (n); },
+                     [&] (int lane, int ch, int n, float y)
+                     {
+                         const int src = n - L;
+                         if (lane != 0 || ch != 0 || src < 96000) return;
+                         before += std::pow (file (src) - 0.5f * whole (src), 2.0f);
+                         after  += std::pow (y - 0.5f * whole (src), 2.0f);
+                     });
+            const double gain = 10.0 * std::log10 (before / after);
+            logMessage ("distance from the unclipped sound: " + juce::String (gain, 1) + " dB smaller");
+            expectGreaterThan (gain, 3.0);
+        }
+
         beginTest ("FIZZ lowers steady hiss and keeps the tone");
         {
             Rig rig;

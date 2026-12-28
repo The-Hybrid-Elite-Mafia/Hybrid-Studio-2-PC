@@ -1,4 +1,6 @@
 #include "Overlays.h"
+#include "PartsArt.h"
+#include "HEMLookAndFeel.h"
 
 namespace hem
 {
@@ -180,6 +182,13 @@ void ReadoutCard::paint (juce::Graphics& g)
 //==============================================================================
 void HitZone::paintButton (juce::Graphics& g, bool over, bool down)
 {
+    if (auto* words = dynamic_cast<parts::PaintedWords*> (getProperties()[props::words].getObject()))
+    {
+        const auto full = getLocalBounds().toFloat();
+        parts::drawButton (g, full, false, over, down, glowColour);
+        parts::drawWords (g, *words, full, parts::textColour (false, glowColour));
+        return;
+    }
     if (! (over || down))
         return;
     const auto r = getLocalBounds().toFloat().reduced (2.0f);

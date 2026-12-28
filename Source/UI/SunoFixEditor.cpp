@@ -1,4 +1,5 @@
 #include "SunoFixEditor.h"
+#include "PartsArt.h"
 #include "UI/PlateImages.h"
 #include "IO/StemExport.h"
 
@@ -296,22 +297,14 @@ public:
             bool used = false;
             for (int s = 0; s < kNumStages; ++s) used = used || controller.amount (i, s) > 0.0f;
 
-            g.setColour (on ? colours::cyan.withAlpha (0.22f) : juce::Colour (0xff05080b).withAlpha (0.75f));
-            g.fillRoundedRectangle (r, 5.0f);
-            g.setColour (on ? colours::cyan : colours::cyan.withAlpha (0.28f));
-            g.drawRoundedRectangle (r, 5.0f, on ? 2.0f : 1.0f);
-            if (on)
-            {
-                g.setColour (colours::cyan.withAlpha (0.25f));
-                g.drawRoundedRectangle (r.expanded (2.0f), 6.0f, 3.0f);
-            }
+            parts::drawButton (g, r, on, false, false, colours::cyan);
 
-            auto text = r.reduced (3.0f, 2.0f);
-            g.setColour (on ? juce::Colours::white : (audio ? colours::text : colours::dimText));
+            auto text = parts::faceOf (r).expanded (0.0f, 1.0f);
+            g.setColour (on ? parts::textColour (true, colours::cyan) : (audio ? colours::text : colours::dimText.brighter (0.5f)));
             g.setFont (juce::Font (juce::FontOptions (17.0f, juce::Font::bold)));
             g.drawText (juce::String (i + 1), text.removeFromTop (text.getHeight() * 0.58f), juce::Justification::centred);
             g.setFont (juce::Font (juce::FontOptions (10.0f)));
-            g.setColour (audio ? colours::gold : colours::dimText.withAlpha (0.6f));
+            g.setColour (on ? parts::textColour (true, colours::cyan) : (audio ? colours::gold : colours::dimText));
             g.drawFittedText (audio ? controller.laneName (i).toUpperCase() : juce::String ("EMPTY"), text.toNearestInt(), juce::Justification::centred, 1, 0.7f);
 
             // activity: amber = this lane is being repaired, brightness follows what is removed
@@ -503,6 +496,7 @@ SunoFixEditor::SunoFixEditor (ControlContext& c, SunoFixController& ctrl, std::f
         setAccent (*b, accent);
         b->setTooltip (tip);
         b->setBounds (area);
+        if (canvas->plate.isValid()) b->getProperties().set (props::words, juce::var (parts::PaintedWords::lift (canvas->plate, area, (float) canvas->plate.getWidth() / (float) kW).get()));
         canvas->addAndMakeVisible (*b);
     };
     overlayToggle (keyListen, id::listen, geo::keyListen, colours::amber, "KEY LISTEN: hear only what SUNO FIX removes, on every lane");
@@ -523,6 +517,7 @@ SunoFixEditor::SunoFixEditor (ControlContext& c, SunoFixController& ctrl, std::f
         b.setTooltip (tip);
         b.onClick = std::move (fn);
         b.setBounds (area);
+        if (canvas->plate.isValid()) b.getProperties().set (props::words, juce::var (parts::PaintedWords::lift (canvas->plate, area, (float) canvas->plate.getWidth() / (float) kW).get()));
         canvas->addAndMakeVisible (b);
     };
     action (resetButton, geo::reset, "RESET: this lane's knobs back to the ANALYSIS values (or 0), noise profile and counters cleared",
@@ -676,6 +671,7 @@ SunoFixWindow::SunoFixWindow (ControlContext& c, SunoFixController& ctrl, std::f
     setResizeLimits (836, 470, 3346, 1880);
     centreWithSize (1254, 705);
     openGL.setComponentPaintingEnabled (true);
+    openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
     openGL.attachTo (*editor);
     setVisible (true);
 }

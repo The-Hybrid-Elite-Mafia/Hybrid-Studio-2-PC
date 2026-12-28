@@ -712,6 +712,7 @@ BeatForgePage::BeatForgePage (UIServices& u, BeatForgeController& c)
     setTempo.setTooltip ("GENERATE also sets the tempo and swing for the genre (never while stems are loaded)");
     power.setButtonText ("BEAT FORGE ON");
     styleToggle (power, colours::green);
+    power.getProperties().set (props::power, true);
     setTempoAtt = std::make_unique<ButtonAttachment> (ap, id::setTempo, setTempo);
     powerAtt = std::make_unique<ButtonAttachment> (ap, id::on, power);
     addAndMakeVisible (setTempo);

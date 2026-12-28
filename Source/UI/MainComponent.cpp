@@ -97,8 +97,9 @@ MainComponent::MainComponent (juce::AudioDeviceManager& dm, HybridEngine& e, Sam
         canvas.addChildComponent (page);
     }
 
-    // a message too long for the corner is shown in full on a bar under the tabs for a few seconds (clicks pass through)
-    statusBar.setBounds (glass.withTrimmedTop (30).withHeight (26).reduced (6, 1));
+    // a message too long for the corner is shown in full for a few seconds, on the frame between the page and the
+    // transport so it never covers a control
+    statusBar.setBounds (glass.getX() + 6, (glass.getBottom() + layout::bottomStrip.getY()) / 2 - 13, glass.getWidth() - 12, 26);
     statusBar.setJustificationType (juce::Justification::centred);
     statusBar.setFont (juce::Font (juce::FontOptions (13.5f)));
     statusBar.setMinimumHorizontalScale (0.7f);
@@ -127,6 +128,7 @@ MainComponent::MainComponent (juce::AudioDeviceManager& dm, HybridEngine& e, Sam
 
    #if ! JUCE_ANDROID
     openGL.setComponentPaintingEnabled (true);
+    openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
     openGL.attachTo (*this);
    #else
     nav.setThumbnail (canvas.faceplate);

@@ -1,4 +1,5 @@
 #include "HEMLookAndFeel.h"
+#include "PartsArt.h"
 
 namespace hem
 {
@@ -54,34 +55,19 @@ void HEMLookAndFeel::drawLearnHalo (juce::Graphics& g, juce::Rectangle<float> ar
 }
 
 //==============================================================================
-void HEMLookAndFeel::drawSilverDisc (juce::Graphics& g, juce::Point<float> c, float bodyR)
+namespace
 {
-    juce::ColourGradient body (juce::Colour (0xffcdd1d5), c.x - bodyR * 0.35f, c.y - bodyR * 0.45f,
-                               juce::Colour (0xff6f757c), c.x + bodyR * 0.9f, c.y + bodyR * 0.95f, true);
-    body.addColour (0.55, juce::Colour (0xffa4a9af));
-    g.setGradientFill (body);
-    g.fillEllipse (c.x - bodyR, c.y - bodyR, bodyR * 2.0f, bodyR * 2.0f);
-    for (int i = 0; i < 180; ++i)   // fine radial brushing: alternating light and dark hairlines
+    /** Where the lit stretch of the ring starts: the low end, or 0 on a knob that goes both ways. */
+    float ringStart (juce::Slider& s, float startAngle, float endAngle)
     {
-        const float a = (float) i / 180.0f * juce::MathConstants<float>::twoPi;
-        const bool light = i % 2 == 0;
-        g.setColour ((light ? juce::Colours::white : juce::Colour (0xff4a5058)).withAlpha (light ? 0.16f : 0.10f));
-        g.drawLine ({ c.getPointOnCircumference (bodyR * 0.06f, a), c.getPointOnCircumference (bodyR * 0.97f, a) }, 0.7f);
+        const bool bipolar = s.getMinimum() < 0.0 && s.getMaximum() > 0.0;
+        return bipolar ? startAngle + (float) s.valueToProportionOfLength (0.0) * (endAngle - startAngle) : startAngle;
     }
-    {   // soft gloss highlight, upper left
-        juce::Graphics::ScopedSaveState save (g);
-        juce::Path clip;
-        clip.addEllipse (c.x - bodyR, c.y - bodyR, bodyR * 2.0f, bodyR * 2.0f);
-        g.reduceClipRegion (clip);
-        juce::ColourGradient gloss (juce::Colours::white.withAlpha (0.28f), c.x - bodyR * 0.45f, c.y - bodyR * 0.55f,
-                                    juce::Colours::white.withAlpha (0.0f), c.x + bodyR * 0.2f, c.y + bodyR * 0.2f, true);
-        g.setGradientFill (gloss);
-        g.fillEllipse (c.x - bodyR, c.y - bodyR, bodyR * 2.0f, bodyR * 2.0f);
+
+    parts::PaintedWords* paintedWords (const juce::Component& c)
+    {
+        return dynamic_cast<parts::PaintedWords*> (c.getProperties()[props::words].getObject());
     }
-    g.setColour (juce::Colour (0xfff2f4f6).withAlpha (0.85f));                // machined rim
-    g.drawEllipse (c.x - bodyR, c.y - bodyR, bodyR * 2.0f, bodyR * 2.0f, 1.6f);
-    g.setColour (juce::Colours::black.withAlpha (0.7f));
-    g.drawEllipse (c.x - bodyR - 1.5f, c.y - bodyR - 1.5f, (bodyR + 1.5f) * 2.0f, (bodyR + 1.5f) * 2.0f, 1.2f);
 }
 
 void HEMLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, int h, float pos,
@@ -92,45 +78,13 @@ void HEMLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, i
         drawPlateKnob (g, juce::Rectangle<float> ((float) x, (float) y, (float) w, (float) h), pos, startAngle, endAngle, s);
         return;
     }
-
-    const auto bounds = juce::Rectangle<float> ((float) x, (float) y, (float) w, (float) h).reduced (2.0f);
+    const auto bounds = juce::Rectangle<float> ((float) x, (float) y, (float) w, (float) h);
     const float size = juce::jmin (bounds.getWidth(), bounds.getHeight());
-    const auto centre = bounds.getCentre();
-    const float ringR = size * 0.5f - 1.0f;
-    const float bodyR = ringR * 0.72f;
-    const float angle = startAngle + pos * (endAngle - startAngle);
     const auto accent = accentOf (s, colours::cyan);
-    const bool hot = s.isMouseOverOrDragging();
-
-    // neon indicator ring: dim track, glowing value arc
-    juce::Path track;
-    track.addCentredArc (centre.x, centre.y, ringR, ringR, 0.0f, startAngle, endAngle, true);
-    g.setColour (juce::Colour (0xff1a232c));
-    g.strokePath (track, juce::PathStrokeType (size * 0.07f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-
-    const bool bipolar = s.getMinimum() < 0.0 && s.getMaximum() > 0.0;
-    const float zeroAngle = bipolar ? startAngle + (float) s.valueToProportionOfLength (0.0) * (endAngle - startAngle) : startAngle;
-    juce::Path arc;
-    arc.addCentredArc (centre.x, centre.y, ringR, ringR, 0.0f, juce::jmin (zeroAngle, angle), juce::jmax (zeroAngle, angle), true);
-    g.setColour (accent.withAlpha (hot ? 0.35f : 0.22f));
-    g.strokePath (arc, juce::PathStrokeType (size * 0.16f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-    g.setColour (accent);
-    g.strokePath (arc, juce::PathStrokeType (size * 0.06f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-
-    // light brushed-aluminium body (same as the faceplate knobs) with a white pointer
-    g.setColour (juce::Colour (0xff030406));
-    g.fillEllipse (centre.x - bodyR - 2.0f, centre.y - bodyR - 2.0f, (bodyR + 2.0f) * 2.0f, (bodyR + 2.0f) * 2.0f);
-    drawSilverDisc (g, centre, bodyR);
-
-    const auto tip = centre.getPointOnCircumference (bodyR * 0.92f, angle);
-    const auto base = centre.getPointOnCircumference (bodyR * 0.40f, angle);
-    juce::Path ptr;
-    ptr.startNewSubPath (base); ptr.lineTo (tip);
-    g.setColour (juce::Colours::black.withAlpha (0.75f));
-    g.strokePath (ptr, juce::PathStrokeType (juce::jmax (3.0f, size * 0.10f), juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-    g.setColour (juce::Colours::white);
-    g.strokePath (ptr, juce::PathStrokeType (juce::jmax (1.8f, size * 0.055f), juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-
+    const bool cool = accent.getBlue() > accent.getRed();
+    parts::drawKnob (g, bounds.getCentre(), size, startAngle, endAngle, ringStart (s, startAngle, endAngle),
+                     startAngle + pos * (endAngle - startAngle), cool ? parts::KnobLight::cyan : parts::KnobLight::amber,
+                     s.isMouseOverOrDragging());
     drawLearnHalo (g, bounds, s);
 }
 
@@ -185,63 +139,14 @@ void HEMLookAndFeel::drawPlateKnob (juce::Graphics& g, juce::Rectangle<float> fu
     }
 
     const float angle = startAngle + pos * (endAngle - startAngle);
-    const float ringR = R * 0.80f, ringW = juce::jmax (2.0f, R * 0.085f);
-    auto sweepColour = [] (float t) { return colours::cyan.interpolatedWith (colours::amber, juce::jlimit (0.0f, 1.0f, t)); };
-
-    // 2) ticks
-    for (int i = 0; i <= 10; ++i)
+    for (int i = 0; i <= 10; ++i)   // scale, cyan to amber like the faceplates
     {
-        const float t = (float) i / 10.0f;
-        const float a = startAngle + t * (endAngle - startAngle);
-        g.setColour (sweepColour (t).withAlpha (0.8f));
-        g.drawLine ({ c.getPointOnCircumference (R * 0.92f, a), c.getPointOnCircumference (R * 0.99f, a) }, juce::jmax (1.0f, R * 0.025f));
+        const float t = (float) i / 10.0f, a = startAngle + t * (endAngle - startAngle);
+        g.setColour (colours::cyan.interpolatedWith (colours::amber, t).withAlpha (0.85f));
+        g.drawLine ({ c.getPointOnCircumference (R * 0.93f, a), c.getPointOnCircumference (R * 0.995f, a) }, juce::jmax (1.0f, R * 0.03f));
     }
-
-    // 3) two-tone dim track (blue left, orange right) like the artwork
-    {
-        const float midA = (startAngle + endAngle) * 0.5f;
-        juce::Path left, right;
-        left.addCentredArc (c.x, c.y, ringR, ringR, 0.0f, startAngle, midA, true);
-        right.addCentredArc (c.x, c.y, ringR, ringR, 0.0f, midA, endAngle, true);
-        const juce::PathStrokeType st (ringW, juce::PathStrokeType::curved, juce::PathStrokeType::butt);
-        g.setColour (colours::cyan.withAlpha (0.45f));  g.strokePath (left, st);
-        g.setColour (colours::amber.withAlpha (0.45f)); g.strokePath (right, st);
-    }
-
-    // 4) live value arc: colour follows the sweep (cyan -> amber), with glow
-    {
-        const bool bipolar = s.getMinimum() < 0.0 && s.getMaximum() > 0.0;
-        const float from = bipolar ? startAngle + (float) s.valueToProportionOfLength (0.0) * (endAngle - startAngle) : startAngle;
-        const float a0 = juce::jmin (from, angle), a1 = juce::jmax (from, angle);
-        const int segs = juce::jmax (1, (int) ((a1 - a0) / 0.05f));
-        for (int pass = 0; pass < 2; ++pass)
-            for (int i = 0; i < segs; ++i)
-            {
-                const float s0 = a0 + (a1 - a0) * (float) i / (float) segs;
-                const float s1 = a0 + (a1 - a0) * (float) (i + 1) / (float) segs + 0.004f;
-                juce::Path seg;
-                seg.addCentredArc (c.x, c.y, ringR, ringR, 0.0f, s0, s1, true);
-                const auto col = sweepColour ((s0 - startAngle) / (endAngle - startAngle));
-                g.setColour (pass == 0 ? col.withAlpha (s.isMouseOverOrDragging() ? 0.40f : 0.25f) : col);
-                g.strokePath (seg, juce::PathStrokeType (pass == 0 ? ringW * 2.4f : ringW, juce::PathStrokeType::curved, juce::PathStrokeType::butt));
-            }
-    }
-
-    // 5) light brushed-aluminium body (the original look: silver-white, radial brushing, soft gloss)
-    const float bodyR = R * 0.74f;
-    g.setColour (juce::Colour (0xff030406));                                   // dark seat ring
-    g.fillEllipse (c.x - bodyR - 3.0f, c.y - bodyR - 3.0f, (bodyR + 3.0f) * 2.0f, (bodyR + 3.0f) * 2.0f);
-    drawSilverDisc (g, c, bodyR);
-
-    // 6) white pointer with a dark edge so it reads on the light body
-    const auto tip = c.getPointOnCircumference (bodyR * 0.92f, angle);
-    const auto base = c.getPointOnCircumference (bodyR * 0.40f, angle);
-    juce::Path ptr;
-    ptr.startNewSubPath (base); ptr.lineTo (tip);
-    g.setColour (juce::Colours::black.withAlpha (0.75f));
-    g.strokePath (ptr, juce::PathStrokeType (juce::jmax (4.0f, R * 0.11f), juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-    g.setColour (juce::Colours::white);
-    g.strokePath (ptr, juce::PathStrokeType (juce::jmax (2.0f, R * 0.06f), juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+    parts::drawKnob (g, c, R * 1.83f, startAngle, endAngle, ringStart (s, startAngle, endAngle), angle,
+                     parts::KnobLight::twoTone, s.isMouseOverOrDragging());
 
     drawLearnHalo (g, full, s);
 }
@@ -339,42 +244,19 @@ void HEMLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b, c
     const bool on = b.getToggleState();
     const auto accent = accentOf (b, b.findColour (juce::TextButton::buttonOnColourId));
 
-    if ((bool) b.getProperties()[props::panel])
+    // faceplate button: Steven's square button in its place, with the faceplate's own words on it
+    if (auto* words = paintedWords (b))
     {
-        drawTitaniumWell (g, r, 7.0f, on, accent);
-        if (over || down)
+        if (! words->round.isEmpty())   // the faceplate shows a round key here: his power button
         {
-            g.setColour (accent.withAlpha (down ? 0.30f : 0.15f));
-            g.fillRoundedRectangle (r.reduced (5.0f), 4.0f);
-        }
-        drawLearnHalo (g, r, b);
-        return;
-    }
-
-    if ((bool) b.getProperties()[props::silver])
-    {
-        juce::ColourGradient grad (juce::Colour (0xffd3d7db), r.getX(), r.getY(), juce::Colour (0xff777d84), r.getX(), r.getBottom(), false);
-        grad.addColour (0.5, juce::Colour (0xffadb2b8));
-        g.setGradientFill (grad);
-        g.fillRoundedRectangle (r, 4.0f);
-        g.setColour (juce::Colours::white.withAlpha (0.35f));
-        g.drawHorizontalLine ((int) r.getY() + 2, r.getX() + 4.0f, r.getRight() - 4.0f);
-        if (over || down)
-        {
-            g.setColour (juce::Colours::white.withAlpha (down ? 0.10f : 0.22f));
-            g.fillRoundedRectangle (r, 4.0f);
-        }
-        if (on)   // lit: coloured glow ring in the control's accent
-        {
-            g.setColour (accent.withAlpha (0.35f));
-            g.drawRoundedRectangle (r.expanded (1.0f), 5.0f, 3.0f);
-            g.setColour (accent);
-            g.drawRoundedRectangle (r, 4.0f, 2.2f);
+            const auto full = b.getLocalBounds().toFloat();
+            parts::drawPower (g, words->round.transformedBy (juce::AffineTransform::scale (full.getWidth(), full.getHeight())), on, over, down);
         }
         else
         {
-            g.setColour (juce::Colours::black.withAlpha (0.75f));
-            g.drawRoundedRectangle (r, 4.0f, 1.2f);
+            const auto full = b.getLocalBounds().toFloat();
+            parts::drawButton (g, full, on, over, down, accent);
+            parts::drawWords (g, *words, full, parts::textColour (on, accent));
         }
         drawLearnHalo (g, r, b);
         return;
@@ -403,24 +285,9 @@ void HEMLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& b, c
         return;
     }
 
-    if (on)
-    {
-        g.setColour (accent.withAlpha (0.30f));
-        g.fillRoundedRectangle (r.expanded (1.0f), 4.0f);
-        juce::ColourGradient grad (accent.brighter (0.3f), r.getX(), r.getY(), accent.darker (0.4f), r.getX(), r.getBottom(), false);
-        g.setGradientFill (grad);
-        g.fillRoundedRectangle (r.reduced (1.0f), 3.0f);
-    }
-    else
-    {
-        juce::ColourGradient grad (juce::Colour (0xff1b232b), r.getX(), r.getY(), juce::Colour (0xff0a0e12), r.getX(), r.getBottom(), false);
-        g.setGradientFill (grad);
-        g.fillRoundedRectangle (r, 3.0f);
-    }
-
-    g.setColour ((over || down) ? accent.withAlpha (0.9f) : accent.withAlpha (on ? 0.9f : 0.35f));
-    g.drawRoundedRectangle (r, 3.0f, down ? 1.6f : 1.0f);
-
+    parts::drawButton (g, b.getLocalBounds().toFloat(), on, over, down, accent);
+    if ((bool) b.getProperties()[props::power])
+        parts::drawPower (g, powerArea (b), on, over, down);
     drawLearnHalo (g, r, b);
 }
 
@@ -429,40 +296,19 @@ void HEMLookAndFeel::drawButtonText (juce::Graphics& g, juce::TextButton& b, boo
     if ((bool) b.getProperties()[props::overlay])
         return;   // label is painted on the faceplate
 
-    if ((bool) b.getProperties()[props::panel])
-    {
-        const bool on = b.getToggleState();
-        const auto accent = accentOf (b, colours::red);
-        auto r = b.getLocalBounds().toFloat().reduced (8.0f, 6.0f);
-        // status LED on the left
-        const auto led = r.removeFromLeft (r.getHeight() * 0.55f).withSizeKeepingCentre (9.0f, 9.0f);
-        g.setColour (on ? accent : accent.withAlpha (0.18f));
-        g.fillEllipse (led);
-        if (on)
-        {
-            g.setColour (accent.withAlpha (0.35f));
-            g.fillEllipse (led.expanded (4.0f));
-        }
-        const juce::Font f (juce::FontOptions (juce::jlimit (12.0f, 19.0f, (float) b.getHeight() * 0.40f), juce::Font::bold));
-        g.setFont (f);
-        if (on)   // neon bloom
-        {
-            g.setColour (accent.withAlpha (0.45f));
-            g.drawFittedText (b.getButtonText(), r.toNearestInt().translated (0, 1), juce::Justification::centred, 1);
-        }
-        g.setColour (on ? accent.brighter (0.6f) : juce::Colour (0xffd5dde4));
-        g.drawFittedText (b.getButtonText(), r.toNearestInt(), juce::Justification::centred, 1);
-        return;
-    }
-    g.setFont (getTextButtonFont (b, b.getHeight()));
-    if ((bool) b.getProperties()[props::silver])
-    {
-        g.setColour (juce::Colour (0xff10151a));
-        g.drawFittedText (b.getButtonText(), b.getLocalBounds().reduced (2, 1), juce::Justification::centred, 1, 0.7f);
-        return;
-    }
-    g.setColour (b.getToggleState() ? juce::Colours::black : colours::text);
-    g.drawFittedText (b.getButtonText(), b.getLocalBounds().reduced (2, 1), juce::Justification::centred, 1, 0.7f);
+    const bool big = (bool) b.getProperties()[props::panel];
+    g.setFont (big ? juce::Font (juce::FontOptions (juce::jlimit (12.0f, 19.0f, (float) b.getHeight() * 0.40f), juce::Font::bold))
+                   : getTextButtonFont (b, b.getHeight()));
+    g.setColour (parts::textColour (b.getToggleState(), accentOf (b, b.findColour (juce::TextButton::buttonOnColourId)))
+                     .withMultipliedAlpha (b.isEnabled() ? 1.0f : 0.45f));
+    auto r = parts::faceOf (b.getLocalBounds().toFloat()).toNearestInt().expanded (-1, 2);
+    if ((bool) b.getProperties()[props::power]) r = r.withLeft (juce::roundToInt (powerArea (b).getRight())).withTrimmedRight (2);
+    g.drawFittedText (b.getButtonText(), r, juce::Justification::centred, 1, 0.7f);
+}
+
+juce::Rectangle<float> HEMLookAndFeel::powerArea (const juce::Button& b)
+{
+    return b.getLocalBounds().toFloat().removeFromLeft ((float) b.getHeight());
 }
 
 juce::Font HEMLookAndFeel::getTextButtonFont (juce::TextButton&, int h)
@@ -473,10 +319,7 @@ juce::Font HEMLookAndFeel::getTextButtonFont (juce::TextButton&, int h)
 void HEMLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, bool, int, int, int, int, juce::ComboBox& box)
 {
     const auto r = juce::Rectangle<float> (0, 0, (float) width, (float) height).reduced (0.5f);
-    g.setColour (colours::glass);
-    g.fillRoundedRectangle (r, 3.0f);
-    g.setColour (accentOf (box, colours::cyan).withAlpha (box.isMouseOver() ? 0.9f : 0.45f));
-    g.drawRoundedRectangle (r, 3.0f, 1.0f);
+    parts::drawButton (g, r, false, box.isMouseOver(), false, accentOf (box, colours::cyan));   // same frame as the buttons
 
     juce::Path arrow;
     const float s = (bool) box.getProperties()[props::overlay] ? juce::jlimit (1.0f, 2.2f, (float) height / 18.0f) : 1.0f;

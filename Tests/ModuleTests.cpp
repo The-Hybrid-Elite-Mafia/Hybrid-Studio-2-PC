@@ -2226,3 +2226,99 @@ public:
     }
 };
 static ChainDump chainDump;
+
+//==============================================================================
+// Plugin faults found by the 2,375-control audit (docs/audit).
+class AuditModuleTests final : public juce::UnitTest
+{
+public:
+    AuditModuleTests() : juce::UnitTest ("Audit fixes: plugins", "HEM") {}
+
+    void runTest() override
+    {
+        beginTest ("10 Hum: a bass line is not hum, hum under music is");
+        {
+            auto confidence = [this] (bool hum)
+            {
+                Rig r;
+                r.prepareModule (10);
+                const float notes[] = { 55.0f, 61.7f, 49.0f, 65.4f };
+                double ph = 0.0;
+                float worst = 0.0f, last = 0.0f;
+                for (int part = 0; part < 12; ++part)
+                {
+                    runModule (r.mod (10), 24000, [&] (size_t i, float& l, float& rr)
+                    {
+                        ph += 2.0 * juce::MathConstants<double>::pi * notes[part % 4] / kFs;
+                        const float env = std::exp (-(float) i / 9000.0f);
+                        l = rr = 0.4f * env * (float) (std::sin (ph) + 0.4 * std::sin (2.0 * ph));
+                        if (hum)
+                        {
+                            const double t = (double) (part * 24000 + (int) i) / kFs, w = 2.0 * juce::MathConstants<double>::pi * 60.0 * t;
+                            l = rr = l + 0.08f * (float) (std::sin (w) + 0.6 * std::sin (2.0 * w) + 0.5 * std::sin (3.0 * w));
+                        }
+                    });
+                    last = r.mod (10).telemetry.state[0].load();
+                    worst = juce::jmax (worst, last);
+                }
+                logMessage (juce::String (hum ? "with hum " : "bass only ") + juce::String (hum ? last : worst, 2));
+                return hum ? last : worst;
+            };
+            expectLessThan (confidence (false), 0.5f);
+            expectGreaterThan (confidence (true), 0.8f);
+        }
+
+        beginTest ("07 Plosive: pops are caught at every RELEASE, and RELEASE sets how slowly the lows come back");
+        {
+            auto run = [] (float releaseMs)
+            {
+                Rig r;
+                r.set (7, "release", releaseMs); r.set (7, "reduction", 18.0f); r.set (7, "sensitivity", 60.0f);
+                r.prepareModule (7);
+                // a bright word, a 60 ms gap, a pop, then quiet lows under a bright word
+                auto pop = [] (size_t i) { return i >= 48000 && i < 50400 ? 0.5f * (float) std::sin (2.0 * juce::MathConstants<double>::pi * 70.0 * (double) (i - 48000) / kFs) : 0.0f; };
+                auto [l, rr] = runModule (r.mod (7), 72000, [&] (size_t i, float& a, float& b)
+                {
+                    const double w = 2.0 * juce::MathConstants<double>::pi * (double) i / kFs;
+                    const float word = i < 45000 ? 0.5f : (i < 51000 ? 0.0f : 0.2f);
+                    a = b = word * (float) std::sin (w * 3000.0) + 0.04f * (float) std::sin (w * 100.0) + pop (i);
+                });
+                double in = 0, out = 0, re = 0, im = 0;
+                for (size_t i = 48960; i < 50400; ++i) { in += pop (i) * pop (i); out += l[i] * l[i]; }
+                for (size_t i = 52800; i < 57600; ++i)       // 50 to 150 ms after the pop: the 100 Hz part
+                { const double w = 2.0 * juce::MathConstants<double>::pi * 100.0 * (double) i / kFs; re += l[i] * std::cos (w); im += l[i] * std::sin (w); }
+                return std::pair<double, double> { 10.0 * std::log10 (out / in), db (2.0 * std::sqrt (re * re + im * im) / 4800.0 / 0.04) };
+            };
+            const auto fast = run (10.0f), slow = run (500.0f);
+            logMessage ("pop " + juce::String (fast.first, 1) + " / " + juce::String (slow.first, 1) + " dB, lows just after "
+                        + juce::String (fast.second, 1) + " / " + juce::String (slow.second, 1) + " dB (RELEASE 10 / 500 ms)");
+            expectLessThan (fast.first, -6.0);
+            expectLessThan (slow.first, -6.0);
+            expectGreaterThan (fast.second, slow.second + 3.0);
+        }
+
+        beginTest ("20 Reverb: PLATE is not the dark one any more");
+        {
+            auto bright = [] (float algorithm)
+            {
+                Rig r;
+                r.set (20, "algorithm", algorithm); r.set (20, "soloWet", 1.0f);
+                r.prepareModule (20);
+                juce::Random rng (4);
+                auto [l, rr] = runModule (r.mod (20), 192000, [&] (size_t, float& a, float& b) { a = b = 0.1f * (rng.nextFloat() - 0.5f); });
+                double hi = 0, lo = 0; float z = 0.0f, h1 = 0.0f, h2 = 0.0f;   // above 7 kHz against below 2 kHz
+                for (size_t i = 48000; i < l.size(); ++i)
+                {
+                    const float x = l[i];
+                    z += 0.23f * (x - z); h1 += 0.60f * (x - h1); h2 += 0.60f * ((x - h1) - h2);
+                    lo += z * z; hi += (x - h1 - h2) * (x - h1 - h2);
+                }
+                return 10.0 * std::log10 (hi / lo);
+            };
+            const double hall = bright (0.0f), room = bright (1.0f), plate = bright (2.0f);
+            logMessage ("highs: hall " + juce::String (hall, 1) + ", room " + juce::String (room, 1) + ", plate " + juce::String (plate, 1) + " dB");
+            expectGreaterThan (plate, juce::jmax (hall, room) - 0.5);   // it was 7 dB darker
+        }
+    }
+};
+static AuditModuleTests auditModuleTests;

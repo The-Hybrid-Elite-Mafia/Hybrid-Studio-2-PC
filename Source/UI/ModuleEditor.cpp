@@ -1,4 +1,5 @@
 #include "ModuleEditor.h"
+#include "PartsArt.h"
 #include "Overlays.h"
 #include "Engine/Modules/ModuleMakers.h"
 #include "IO/PickedFile.h"
@@ -1802,6 +1803,16 @@ void ModuleEditor::build()
         selectors.addIfNotAlreadyThere (spec.selector);
     };
 
+    // a 3D button takes the painted button's place and keeps the faceplate's own words
+    // (the small painted lamp beside some words goes: the whole button lights now)
+    auto dress = [this] (juce::Component& b, juce::Rectangle<int> area, juce::Rectangle<float> roundKey = {}, bool dropLamp = false)
+    {
+        if (! canvas->getImage().isValid()) return;
+        auto words = parts::PaintedWords::lift (canvas->getImage(), area, (float) canvas->getImage().getWidth() / (float) kPlateW, dropLamp);
+        words->round = roundKey;
+        b.getProperties().set (props::words, juce::var (words.get()));
+    };
+
     for (const auto& spec : info.controls)
     {
         const juce::String local = localParam (spec);
@@ -1851,6 +1862,11 @@ void ModuleEditor::build()
                 setAccent (*b, spec.accent);
                 b->setTooltip (param (local) != nullptr ? param (local)->getName (64) : juce::String());
                 b->setBounds (spec.area);
+                if (info.index == 11)                                     dress (*b, spec.area, { 0.0f, 0.0f, 1.0f, 1.0f });   // blank keys
+                else if (info.index == 18 && local == "formantPreserve")  dress (*b, spec.area, { 0.27f, 0.52f, 0.46f, 0.46f });   // round key under its words
+                else if (info.index == 3 || (info.index == 18 && (local == "tempoSync" || local == "bypass")))
+                                                                          dress (*b, spec.area, {}, true);
+                else                                                      dress (*b, spec.area);
                 canvas->addAndMakeVisible (b);
                 auto* vl = addValueLabel (param (local), spec.valueBox, true);   // live ON/OFF over painted "OFF"
                 if (sel) bindSelected (spec, b, vl);
@@ -1879,6 +1895,7 @@ void ModuleEditor::build()
                 b->getProperties().set (props::overlay, true);
                 setAccent (*b, spec.accent);
                 b->setBounds (spec.area);
+                dress (*b, spec.area, {}, info.index == 3);
                 canvas->addAndMakeVisible (b);
                 const int option = spec.option;
                 b->onClick = [group, option] { group->attachment->setValueAsCompleteGesture ((float) option); };
@@ -1970,6 +1987,7 @@ void ModuleEditor::build()
                 parts.add (z);
                 z->setBounds (spec.area);
                 z->setTooltip ("Close");
+                dress (*z, spec.area);
                 canvas->addAndMakeVisible (z);
                 z->onClick = [this] { if (onClose) onClose(); };
                 break;
@@ -1980,6 +1998,7 @@ void ModuleEditor::build()
                 parts.add (z);
                 z->setBounds (spec.area);
                 z->setTooltip ("Presets");
+                dress (*z, spec.area);
                 canvas->addAndMakeVisible (z);
                 z->onClick = [this, z] { showPresetMenu (z); };
                 break;
@@ -1992,6 +2011,7 @@ void ModuleEditor::build()
                 parts.add (z);
                 z->setBounds (spec.area);
                 z->setTooltip (save ? "Save preset" : (spec.option < 0 ? "Previous preset" : "Next preset"));
+                dress (*z, spec.area);
                 canvas->addAndMakeVisible (z);
                 const int dir = spec.option;
                 if (save) z->onClick = [this] { if (presets != nullptr) savePresetAs(); };
@@ -2036,6 +2056,7 @@ void ModuleEditor::build()
                 b->getProperties().set (spec.kind == K::action ? props::overlay : props::panel, true);
                 setAccent (*b, spec.accent);
                 b->setBounds (spec.area);
+                if (spec.kind == K::action) dress (*b, spec.area);
                 canvas->addAndMakeVisible (b);
                 const int actionId = spec.option;
                 if (actionId <= ControlSpec::kOpenFile)
@@ -2229,6 +2250,7 @@ ModuleWindow::ModuleWindow (ControlContext& c, const ModuleInfo& info, ModuleBas
     setResizeLimits (836, 470, 3344, 1882);
     centreWithSize (1254, 706);
     openGL.setComponentPaintingEnabled (true);
+    openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
     openGL.attachTo (*editor);
     setVisible (true);
 }

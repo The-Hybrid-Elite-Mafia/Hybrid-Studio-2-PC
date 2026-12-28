@@ -26,8 +26,9 @@ namespace props
     inline const juce::Identifier cover    { "hemCover" };      // bool: knob paints an opaque backplate over the painted knob
     inline const juce::Identifier exclude  { "hemExclude" };    // "x y w h": local rect the cover must not paint (value box)
     inline const juce::Identifier overlay  { "hemOverlay" };    // bool: button over painted artwork (lit state only, no text)
-    inline const juce::Identifier silver   { "hemSilver" };     // bool: button drawn in the light brushed-aluminium style (matches the knobs)
-    inline const juce::Identifier panel    { "hemPanel" };      // bool: drawn titanium-bezel neon button (placed in empty plate space)
+    inline const juce::Identifier words    { "hemWords" };      // parts::PaintedWords: 3D button over a painted one, showing the faceplate's own words
+    inline const juce::Identifier power    { "hemPower" };      // bool: on/off switch that carries the round power button
+    inline const juce::Identifier panel    { "hemPanel" };      // bool: larger words (button placed in empty plate space)
 }
 
 /** All interactive controls are rendered programmatically on top of the
@@ -63,8 +64,7 @@ public:
     /** Titanium bezel + dark glass well, shared by drawn plate additions (buttons, value boxes, displays). */
     static void drawTitaniumWell (juce::Graphics&, juce::Rectangle<float> area, float corner, bool lit, juce::Colour accent);
 
-    /** Light brushed-aluminium disc shared by every knob (radial brushing, soft gloss, machined rim). */
-    static void drawSilverDisc (juce::Graphics&, juce::Point<float> centre, float radius);
+    static juce::Rectangle<float> powerArea (const juce::Button&);
 
     static juce::Colour accentOf (const juce::Component& c, juce::Colour fallback);
     static void drawLearnHalo (juce::Graphics&, juce::Rectangle<float> area, const juce::Component&);

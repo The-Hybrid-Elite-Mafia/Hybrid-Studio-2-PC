@@ -1,4 +1,5 @@
 #include "Pages.h"
+#include "PartsArt.h"
 #include "IO/FileRouting.h"
 #include "IO/PickedFile.h"
 #include "IO/MidiImport.h"
@@ -376,14 +377,11 @@ void SequencerGrid::paint (juce::Graphics& g)
         const bool stem = apvts.getRawParameterValue (pid::laneMode (lane))->load() > 0.5f;
 
         auto label = juce::Rectangle<float> (0.0f, rowCell.getY(), (float) kLabelWidth - 6.0f, rowCell.getHeight()).reduced (2.0f, 1.5f);
-        g.setColour (juce::Colours::black.withAlpha (0.4f));
-        g.fillRoundedRectangle (label, 3.0f);
-        g.setColour (colours::cyan.withAlpha (0.3f));
-        g.drawRoundedRectangle (label, 3.0f, 1.0f);
-        g.setColour (stem ? colours::dimText : colours::text);
+        parts::drawButton (g, label, false, false, false, colours::cyan);
+        g.setColour (parts::textColour (false, colours::cyan));
         g.setFont (juce::Font (juce::FontOptions (11.0f, juce::Font::bold)));
         g.drawFittedText (juce::String (lane + 1).paddedLeft ('0', 2) + "  " + ui.laneName (lane) + (stem ? "  [STEM]" : ""),
-                          label.reduced (5.0f, 0.0f).toNearestInt(), juce::Justification::centredLeft, 1, 0.7f);
+                          label.reduced (8.0f, 0.0f).toNearestInt(), juce::Justification::centredLeft, 1, 0.7f);
 
         for (int step = 0; step < kNumSteps; ++step)
         {
@@ -392,16 +390,12 @@ void SequencerGrid::paint (juce::Graphics& g)
             const bool beat = (step / 4) % 2 == 0;
             const bool head = step == shownStep;
 
-            g.setColour (beat ? juce::Colour (0xff141b22) : juce::Colour (0xff0d1217));
-            g.fillRoundedRectangle (c, 2.5f);
-
-            if (on)
+            const auto colour = stem ? colours::dimText : (step % 4 == 0 ? colours::amber : colours::cyan);
+            parts::drawButton (g, c, on, false, false, on ? colour : juce::Colour (0xff3a4a58));
+            if (beat && ! on)   // every other beat a shade lighter, to count by
             {
-                const auto colour = stem ? colours::dimText : (step % 4 == 0 ? colours::amber : colours::cyan);
-                g.setColour (colour.withAlpha (0.35f));
-                g.fillRoundedRectangle (c.expanded (1.0f), 3.0f);
-                g.setColour (colour);
-                g.fillRoundedRectangle (c.reduced (1.5f), 2.0f);
+                g.setColour (juce::Colours::white.withAlpha (0.12f));
+                g.fillRect (parts::faceOf (c));
             }
             if (head)
             {
@@ -527,6 +521,7 @@ MasterPage::MasterPage (UIServices& u)
     addAndMakeVisible (limGr);
 
     clipOn.setButtonText ("ON");
+    clipOn.getProperties().set (props::power, true);
     styleToggle (clipOn, colours::green);
     clipOnAtt = std::make_unique<ButtonAttachment> (apvts, pid::clipEnable, clipOn);
     clipMode.addItemList (clipModeChoices(), 1);
@@ -695,9 +690,6 @@ TransportBar::TransportBar (UIServices& u)
     exportButton.onClick = [this] { if (onExport) onExport(); };
     setAccent (exportButton, colours::amber);
     addAndMakeVisible (exportButton);
-
-    for (juce::Button* b : std::initializer_list<juce::Button*> { &play, &loop, &stop, &exportButton })   // one light brushed-aluminium style for all four
-        b->getProperties().set (props::silver, true);
 
     addAndMakeVisible (bpm);
     addAndMakeVisible (swing);

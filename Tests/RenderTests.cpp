@@ -2,6 +2,7 @@
 // with live audio driven through it, and writes PNGs to HEM_RENDER_DIR for visual review.
 #include "UI/ModuleEditor.h"
 #include "UI/HEMLookAndFeel.h"
+#include "UI/PartsArt.h"
 #include "Engine/HybridEngine.h"
 #include "IO/PresetManager.h"
 #include <juce_audio_formats/juce_audio_formats.h>
@@ -146,3 +147,100 @@ private:
     }
 };
 static RenderTests renderTests;
+
+//==============================================================================
+/** Steven's 3D parts: the light tells the truth and the words can be read. */
+class PartsArtTests final : public juce::UnitTest
+{
+public:
+    PartsArtTests() : juce::UnitTest ("3D knobs and buttons", "HEM") {}
+
+    static double lum (juce::Colour c)
+    {
+        auto f = [] (float v) { return v <= 0.03928f ? v / 12.92 : std::pow ((v + 0.055) / 1.055, 2.4); };
+        return 0.2126 * f (c.getFloatRed()) + 0.7152 * f (c.getFloatGreen()) + 0.0722 * f (c.getFloatBlue());
+    }
+
+    void runTest() override
+    {
+        beginTest ("Words read on every button, lit and unlit, at 100 to 200 % zoom (contrast 4.5 or more)");
+        const juce::Colour accents[] = { colours::cyan, colours::amber, colours::green, colours::gold, colours::red, juce::Colour (0xffb388ff), colours::dimText };
+        double worst = 100.0;
+        for (float zoom : { 1.0f, 1.25f, 1.5f, 2.0f })
+            for (auto size : { juce::Point<int> (24, 18), { 60, 22 }, { 96, 64 }, { 230, 54 } })
+                for (auto accent : accents)
+                    for (bool on : { false, true })
+                    {
+                        juce::Image img (juce::Image::ARGB, juce::roundToInt ((float) size.x * zoom), juce::roundToInt ((float) size.y * zoom), true);
+                        juce::Graphics g (img);
+                        g.addTransform (juce::AffineTransform::scale (zoom));
+                        const auto r = juce::Rectangle<int> (size.x, size.y).toFloat();
+                        parts::drawButton (g, r, on, false, false, accent);
+                        const double t = lum (parts::textColour (on, accent));
+                        const auto face = (parts::faceOf (r).reduced (3.0f) * zoom).toNearestInt();
+                        double here = 100.0, sum = 0.0; int n = 0;
+                        for (int y = face.getY(); y < face.getBottom(); ++y)
+                            for (int x = face.getX(); x < face.getRight(); ++x)
+                            {
+                                const double l = lum (img.getPixelAt (x, y)), c = (juce::jmax (l, t) + 0.05) / (juce::jmin (l, t) + 0.05);
+                                here = juce::jmin (here, c); sum += c; ++n;
+                            }
+                        worst = juce::jmin (worst, here);
+                        if (here < 4.5) logMessage (accent.toString() + (on ? " on " : " off ") + juce::String (size.x) + "x" + juce::String (size.y) + " lowest " + juce::String (here, 1) + " mean " + juce::String (sum / juce::jmax (1, n), 1));
+                        expectGreaterOrEqual (here, 4.5);
+                    }
+        logMessage ("lowest contrast anywhere on a button face: " + juce::String (worst, 1) + " : 1");
+
+        beginTest ("The light ring ends at the value and the pointer points at it");
+        for (float zoom : { 1.0f, 1.5f, 2.0f })
+            for (float d : { 38.0f, 72.0f, 150.0f })
+                for (float v : { 0.0f, 0.1f, 0.35f, 0.5f, 0.8f, 1.0f })
+                {
+                    const float a0 = -0.75f * juce::MathConstants<float>::pi, a1 = -a0, a = a0 + v * (a1 - a0);
+                    const int px = juce::roundToInt (d * zoom);
+                    auto draw = [&] (float from, float angle)
+                    {
+                        juce::Image img (juce::Image::ARGB, px, px, true);
+                        juce::Graphics g (img);
+                        g.addTransform (juce::AffineTransform::scale (zoom));
+                        parts::drawKnob (g, { d * 0.5f, d * 0.5f }, d, a0, a1, from, angle, parts::KnobLight::cyan, false);
+                        return img;
+                    };
+                    const auto lit = draw (a0, a), dark = draw (a, a);
+                    // ring: compare with the same knob unlit, all the way round
+                    int wrong = 0, seen = 0;
+                    for (float q = 0.02f; q < 1.0f; q += 0.01f)
+                    {
+                        if (std::abs (q - v) < 0.035f) continue;
+                        const float at = a0 + q * (a1 - a0);
+                        float diff = 0.0f;
+                        for (float rr = 0.37f; rr < 0.44f; rr += 0.01f)
+                        {
+                            const auto p = juce::Point<float> ((float) px * 0.5f, (float) px * 0.5f).getPointOnCircumference (rr * (float) px, at).toInt();
+                            diff = juce::jmax (diff, lit.getPixelAt (p.x, p.y).getBrightness() - dark.getPixelAt (p.x, p.y).getBrightness());
+                        }
+                        ++seen;
+                        const bool shouldBeLit = q < v;
+                        if (! shouldBeLit && diff > 0.03f) ++wrong;       // light past the value would be a lie
+                        if (shouldBeLit && diff > 0.03f) --seen;          // (his ring has dark gaps between segments, so count lit ones apart)
+                    }
+                    expectEquals (wrong, 0, "ring lit past the value");
+                    if (v > 0.05f) expectLessThan (seen, 98 - (int) (v * 45.0f), "ring not lit up to the value");
+                    // pointer: brightest direction half way out
+                    float best = -1.0f, bestAngle = 0.0f;
+                    for (float t = -3.14f; t < 3.14f; t += 0.02f)
+                    {
+                        float s = 0.0f;
+                        for (float rr = 0.20f; rr < 0.27f; rr += 0.01f)
+                        {
+                            const auto p = juce::Point<float> ((float) px * 0.5f, (float) px * 0.5f).getPointOnCircumference (rr * (float) px, t).toInt();
+                            const auto c = dark.getPixelAt (p.x, p.y);
+                            s += c.getBrightness() * c.getSaturation();
+                        }
+                        if (s > best) { best = s; bestAngle = t; }
+                    }
+                    expectWithinAbsoluteError (bestAngle, a, d < 50.0f ? 0.20f : 0.12f, "pointer off at " + juce::String (v));
+                }
+    }
+};
+static PartsArtTests partsArtTests;

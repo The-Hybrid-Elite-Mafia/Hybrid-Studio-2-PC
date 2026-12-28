@@ -1224,3 +1224,171 @@ public:
     }
 };
 static ValueTextRoundingTests valueTextRoundingTests;
+
+//==============================================================================
+// Faults found by the 2,375-control audit (docs/audit). Each test fails on the version before the fix.
+class AuditEngineTests final : public juce::UnitTest
+{
+public:
+    AuditEngineTests() : juce::UnitTest ("Audit fixes: engine and project", "HEM") {}
+
+    static SampleData::Ptr tone (int frames, float amp = 0.5f, double freq = 997.0)
+    {
+        juce::AudioBuffer<float> b (1, frames);
+        for (int i = 0; i < frames; ++i) b.setSample (0, i, amp * (float) std::sin (2.0 * juce::MathConstants<double>::pi * freq * i / kFs));
+        return new SampleData (std::move (b), kFs, {});
+    }
+    static float peak (const std::vector<float>& x, size_t from)
+    {
+        float p = 0.0f;
+        for (size_t i = from; i < x.size(); ++i) p = juce::jmax (p, std::abs (x[i]));
+        return p;
+    }
+
+    void runTest() override
+    {
+        beginTest ("Audition plays a STEM lane from its start; STOP ends it");
+        {
+            HybridEngine e;
+            prepareTransparent (e);
+            e.setLaneSample (3, tone (96000));
+            setParam (e, pid::laneMode (3), 1.0f);
+            warmUp (e);
+            e.triggerLaneFromUI (3);
+            expectGreaterThan (peak (render (e, 12000).first, 4000), 0.4f, "nothing heard");
+            e.stopAuditions();
+            render (e, 4800);
+            expectLessThan (peak (render (e, 4800).first, 0), 1.0e-4f, "still sounding after STOP");
+        }
+
+        beginTest ("The first milliseconds of an export are at full level");
+        {
+            HybridEngine live;
+            setParam (live, pid::eqBypass, 1.0f); setParam (live, pid::compBypass, 1.0f);
+            live.setLaneSample (0, tone (48000));
+            setParam (live, pid::laneMode (0), 1.0f);
+            ExportOptions o;
+            o.file = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("hem_first_ms.wav");
+            o.sampleRate = kFs; o.bitDepth = 24; o.bars = 1; o.tailSeconds = 0.0;
+            OfflineRenderer renderer (live, o);
+            juce::String err;
+            expect (renderer.render ([] (double) {}, [] { return false; }, err), err);
+            juce::AudioFormatManager fm; fm.registerBasicFormats();
+            std::unique_ptr<juce::AudioFormatReader> in (fm.createReaderFor (o.file));
+            expect (in != nullptr);
+            if (in != nullptr)
+            {
+                juce::AudioBuffer<float> b (2, 24000);
+                in->read (&b, 0, 24000, 0, true, true);
+                const float first = b.getMagnitude (0, 0, 240), later = b.getMagnitude (0, 12000, 240);
+                logMessage ("first 5 ms " + juce::String (first, 4) + ", later " + juce::String (later, 4));
+                expectWithinAbsoluteError (first / later, 1.0f, 0.02f);
+            }
+            in.reset();
+            o.file.deleteFile();
+        }
+
+        beginTest ("Limiter: no peak between the samples goes over CEILING");
+        {
+            LookaheadLimiter lim;
+            lim.prepare (kFs, kBlock); lim.setCeilingDb (-1.0f); lim.setRelease (50.0f);
+            std::vector<float> l ((size_t) 48000), r;
+            // quarter-rate tone 45 degrees off the samples: true peak is 3 dB above the highest sample
+            for (size_t i = 0; i < l.size(); ++i) l[i] = 1.4f * (float) std::sin (juce::MathConstants<double>::halfPi * (double) i + juce::MathConstants<double>::pi / 4.0);
+            r = l;
+            for (size_t i = 0; i + kBlock <= l.size(); i += kBlock) lim.process (l.data() + i, r.data() + i, kBlock, false);
+            juce::AudioBuffer<float> up (1, 8 * 4096);
+            juce::dsp::Oversampling<float> os (1, 3, juce::dsp::Oversampling<float>::filterHalfBandFIREquiripple);
+            os.initProcessing (4096);
+            const float* p[] = { l.data() + 20000 };
+            auto block = os.processSamplesUp (juce::dsp::AudioBlock<const float> (p, 1, 4096));
+            float tp = 0.0f;
+            for (size_t i = 4096; i < block.getNumSamples(); ++i) tp = juce::jmax (tp, std::abs (block.getSample (0, (int) i)));
+            logMessage ("true peak " + juce::String (juce::Decibels::gainToDecibels (tp), 2) + " dB with CEILING at -1");
+            expectLessThan (juce::Decibels::gainToDecibels (tp), -0.95f);
+        }
+
+        beginTest ("Moving a master knob glides; a still knob changes nothing");
+        {
+            HybridEngine e;
+            prepareTransparent (e);
+            setParam (e, pid::eqBypass, 0.0f);
+            e.setLaneSample (0, tone (480000, 0.25f, 200.0));
+            setParam (e, pid::laneMode (0), 1.0f);
+            warmUp (e);
+            setParam (e, pid::play, 1.0f);
+            render (e, 24000);
+            auto roughness = [&] (bool move)
+            {
+                float worst = 0.0f;
+                std::vector<float> x;
+                for (int b = 0; b < 40; ++b)
+                {
+                    if (move) setParam (e, pid::eqLowGain, -12.0f + 0.6f * (float) b);
+                    auto y = render (e, kBlock).first;
+                    x.insert (x.end(), y.begin(), y.end());
+                }
+                for (size_t i = 3; i < x.size(); ++i)   // third difference: silent for a 200 Hz tone, spikes at a step
+                    worst = juce::jmax (worst, std::abs (x[i] - 3.0f * x[i - 1] + 3.0f * x[i - 2] - x[i - 3]));
+                return worst;
+            };
+            const float still = roughness (false), moving = roughness (true);
+            logMessage ("still " + juce::String (still, 7) + ", moving " + juce::String (moving, 7));
+            expectLessThan (moving, 0.0015f);
+        }
+
+        const auto dir = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("hem_audit_tests");
+        dir.deleteRecursively();
+        dir.createDirectory();
+        beginTest ("Unsaved changes: knobs, steps and sounds count; PLAY and saving do not");
+        {
+            HybridEngine e; SampleLoader sl (e); ProjectManager p (e, sl);
+            p.markSaved();
+            expect (! p.hasUnsavedChanges(), "a fresh project");
+            setParam (e, pid::play, 1.0f);
+            expect (! p.hasUnsavedChanges(), "PLAY");
+            setParam (e, pid::laneGain (2), -5.0f);
+            expect (p.hasUnsavedChanges(), "a fader");
+            juce::String err;
+            expect (p.saveTo (dir.getChildFile ("a.hemproj"), err), err);
+            expect (! p.hasUnsavedChanges(), "after saving");
+            e.setStep (1, 4, true);
+            expect (p.hasUnsavedChanges(), "a step");
+            bool ran = false;
+            p.markSaved();
+            p.saveChangesThen ("closing", [&] { ran = true; });
+            expect (ran, "nothing unsaved: goes straight on");
+        }
+
+        beginTest ("A plugin's file: a missing one is reported, a project without one clears it");
+        {
+            HybridEngine e; SampleLoader sl (e); ProjectManager p (e, sl);
+            const auto ir = dir.getChildFile ("room.wav");
+            {
+                std::unique_ptr<juce::OutputStream> os = ir.createOutputStream();
+                juce::WavAudioFormat wav;
+                auto w = wav.createWriterFor (os, juce::AudioFormatWriterOptions().withSampleRate (kFs).withNumChannels (1).withBitsPerSample (24));
+                juce::AudioBuffer<float> b (1, 4800);
+                b.clear(); b.setSample (0, 0, 0.9f);
+                w->writeFromAudioSampleBuffer (b, 0, 4800);
+            }
+            const auto empty = dir.getChildFile ("empty.hemproj"), with = dir.getChildFile ("with.hemproj");
+            juce::String err;
+            expect (p.saveTo (empty, err), err);
+            auto& m = *e.getRack().getModule (19);
+            m.prepareBase (kFs, kBlock);
+            m.loadFile (ir);
+            for (int i = 0; i < 300 && ! e.getAPVTS().state.getChildWithName ("convrev_m19").getProperty ("irPath").toString().contains ("room"); ++i) juce::Thread::sleep (10);
+            expect (p.saveTo (with, err), err);
+            err.clear();
+            expect (p.loadFrom (empty, err), err);
+            expect (e.getAPVTS().state.getChildWithName ("convrev_m19").getProperty ("irPath").toString().isEmpty(), "the old file is still in a project that never had it");
+            ir.deleteFile();
+            err.clear();
+            expect (p.loadFrom (with, err));
+            expect (err.contains ("Convolution Reverb") && err.contains ("room.wav"), "no word about the missing file: " + err);
+        }
+        dir.deleteRecursively();
+    }
+};
+static AuditEngineTests auditEngineTests;

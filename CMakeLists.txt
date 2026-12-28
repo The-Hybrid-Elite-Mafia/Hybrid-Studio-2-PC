@@ -36,6 +36,22 @@ juce_add_binary_data(HEMAssets
     SOURCES
         Assets/Faceplates/00-Blank-DAW-Template-Original-Faceplate.png)
 
+# Steven's 3D knobs and buttons (Assets/Parts/README.md says where they come from)
+juce_add_binary_data(HEMPartsArt
+    NAMESPACE HEMParts
+    HEADER_NAME HEMPartsData.h
+    SOURCES
+        Assets/Parts/layers/knob-cyan-base.png
+        Assets/Parts/layers/knob-cyan-ring.png
+        Assets/Parts/layers/knob-cyan-pointer.png
+        Assets/Parts/layers/knob-amber-base.png
+        Assets/Parts/layers/knob-amber-ring.png
+        Assets/Parts/layers/knob-amber-pointer.png
+        Assets/Parts/layers/square-off.png
+        Assets/Parts/layers/square-on.png
+        Assets/Parts/layers/power-off.png
+        Assets/Parts/layers/power-on.png)
+
 # ---------------------------------------------------------------------------
 # Shared engine + IO sources. JUCE modules are INTERFACE targets that compile
 # their sources into each consumer, so shared sources are added per target
@@ -122,6 +138,7 @@ target_sources(HybridStudio PRIVATE
     ${HEM_CORE_SOURCES}
     Source/Main.cpp
     Source/UI/HEMLookAndFeel.cpp
+    Source/UI/PartsArt.cpp
     Source/UI/AnalysisHub.cpp
     Source/UI/Visualizers.cpp
     Source/UI/Overlays.cpp
@@ -137,6 +154,7 @@ target_compile_definitions(HybridStudio PRIVATE ${HEM_COMMON_DEFS} HEM_VERSION_S
 target_link_libraries(HybridStudio
     PRIVATE
         HEMAssets
+        HEMPartsArt
         ${HEM_JUCE_MODULES}
     PUBLIC
         juce::juce_recommended_config_flags
@@ -158,11 +176,12 @@ add_custom_command(TARGET HybridStudio POST_BUILD
 if(HEM_BUILD_TESTS)
     juce_add_console_app(HEMTests PRODUCT_NAME "HEMTests")
     target_sources(HEMTests PRIVATE ${HEM_CORE_SOURCES} Tests/TestMain.cpp Tests/EngineTests.cpp Tests/ModuleTests.cpp
-        Tests/RenderTests.cpp Tests/SunoFixTests.cpp Tests/BeatForgeTests.cpp Tests/SongForgeTests.cpp Source/UI/ModuleEditor.cpp Source/UI/HEMLookAndFeel.cpp Source/UI/Overlays.cpp)
+        Tests/RenderTests.cpp Tests/SunoFixTests.cpp Tests/BeatForgeTests.cpp Tests/SongForgeTests.cpp Source/UI/ModuleEditor.cpp Source/UI/HEMLookAndFeel.cpp Source/UI/PartsArt.cpp Source/UI/Overlays.cpp)
     target_include_directories(HEMTests PRIVATE Source)
     target_compile_definitions(HEMTests PRIVATE ${HEM_COMMON_DEFS} JUCE_UNIT_TESTS=1 HEM_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     target_link_libraries(HEMTests
         PRIVATE
+            HEMPartsArt
             ${HEM_JUCE_MODULES}
         PUBLIC
             juce::juce_recommended_config_flags

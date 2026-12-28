@@ -18,7 +18,7 @@
 @@ -114,7 +117,7 @@
  
     #if ! JUCE_ANDROID
-     openGL.setComponentPaintingEnabled (true);
+     openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
 -    openGL.attachTo (*this);
 +    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*this);
     #else
@@ -104,7 +104,7 @@
 @@ -2229,7 +2229,7 @@
      setResizeLimits (836, 470, 3344, 1882);
      centreWithSize (1254, 706);
-     openGL.setComponentPaintingEnabled (true);
+     openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
 -    openGL.attachTo (*editor);
 +    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*editor);
      setVisible (true);
@@ -115,7 +115,7 @@
 @@ -672,7 +672,7 @@
      setResizeLimits (836, 470, 3346, 1880);
      centreWithSize (1254, 705);
-     openGL.setComponentPaintingEnabled (true);
+     openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
 -    openGL.attachTo (*editor);
 +    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*editor);
      setVisible (true);
