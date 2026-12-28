@@ -226,7 +226,7 @@ hz=lambda t:[c for c in a.dump() if c.get('text')==t and 'HitZone' in c['type']]
 def menu(m,*path):
     topclick(a,hz(m)); it=wait_items(a)
     for i,p in enumerate(path):
-        z=[x for x in it if x['title'].startswith(p)]
+        z=[x for x in it if x['title']==p or x['title'].startswith(p+' ')] or [x for x in it if x['title'].startswith(p)]
         if not z: a.key('Escape'); return False
         if i<len(path)-1: a.x('mousemove',z[0]['x']+30,z[0]['y']+8,'sleep',.05,'mousemove',z[0]['x']+40,z[0]['y']+9); time.sleep(.6); it=a.items()
         else: return pickitem(a,z[-1])
@@ -253,7 +253,9 @@ def shell():
     h=U.FindWindowW(None,[t for t in titles() if t.startswith('Hybrid Studio')][0]); topclick(a,hz('min')); time.sleep(.8); m=bool(U.IsIconic(h)); U.ShowWindow(h,9); time.sleep(.8); o('win.min',m and not U.IsIconic(h),'goes to the taskbar and comes back')
     menu('file','Audio / MIDI'); time.sleep(1); a.shot('audio.png'); o('win.audiowindow',len(a.wins())==2,str([c.get('text') for c in a.dump() if c.get('text') and c['depth']<9 and c['x']>300][-22:])); a.key('Escape',wait=.5)
     # closing with unsaved work
-    a.cmd('set lane0_gain -11'); topclick(a,hz('close')); time.sleep(1.5); alive=a.alive(); o('win.close_unsaved','FAIL' if not alive else 'PASS','closing with unsaved changes: '+('app closes at once, no question, the change is lost' if not alive else 'app asks first')); a.kill()
+    a.cmd('page 0'); a.cmd('set lane0_gain -11'); time.sleep(.3); print('before close',titles()[:6],a.wins()); a.shot('close0.png'); topclick(a,hz('close')); t0=time.time()
+    while a.alive() and time.time()-t0<8: time.sleep(.1)
+    print('close took',round(time.time()-t0,1),'exit',a.p.poll(),titles()[:8]); a.shot('close1.png'); alive=a.alive(); o('win.close_unsaved','FAIL' if not alive else 'PASS','closing with unsaved changes: '+('app closes at once, no question, the change is lost' if not alive else 'app asks first')); a.kill()
     a=App(); o('win.reopens_last',f2 in a.cmd('file'),'next start opens the last project by itself: '+a.cmd('file')+' | fader '+str(a.params()['lane0_gain'])); menu('file','Quit'); time.sleep(1.5); o('file.quit',not a.alive(),'closes the app'); a.kill()
 def files():
     global a
@@ -267,6 +269,22 @@ def files():
     time.sleep(12); l=[x for r,_,fs in os.walk(d) for x in fs]; a.shot('expall3.png'); o('dlg.ExportAll.Export',len(l)==14,f'window "{t}"; files {sorted(l)}; {a.status()}')
     # drop: through the app's own window handler (a real Explorer drag cannot be scripted safely)
     a.cmd('module 2'); time.sleep(1); a.shot('p2.png'); a.kill()
+def lanes13():
+    """SUNO FIX plate: do the knobs follow the lane that was clicked?"""
+    global a
+    fs=[]
+    for i in range(1,14): f=T+f'tone {i:02d}.wav'; tone(f,110+20*i,9); fs.append(f)
+    a=App(); a.cmd('drop _ 700 400 '+' '.join('"%s"'%f for f in fs)); time.sleep(2.5); a.cmd('page 5'); time.sleep(.4); button('OPEN SUNO FIX'); time.sleep(1.5)
+    st=[c for c in a.dump() if 'LaneStrip' in c['type']][0]; li=[c for c in a.dump() if 'AnalysisList' in c['type']][0]
+    bound=lambda:int(sorted({re.match(r'sfx(\d+)_',c['param']).group(1) for c in a.dump() if re.match(r'sfx\d+_',c.get('param',''))},key=int)[0])+1; sel=lambda:int(float(a.cmd('get sfx_lane')))
+    for nm,xy in (('btn',lambda i:(st['x']+st['w']*(i+.5)/13,st['y']+st['h']/2)),('list',lambda i:(li['x']+250,li['y']+li['h']*(.115+.87*(i+.5)/13)))):
+        for i in list(range(1,13))+[0]:
+            a.click(*xy(i),wait=.4); s1,b1=sel(),bound(); a.click(*xy(i),wait=.4); b2=bound(); o(f'sfp{i}.{nm}',s1==b1==i+1,f'lane {s1} selected, knobs on lane {b1}; after a second click lane {b2}')
+    a.shot('lanes.png')
+    menu('file','Audio / MIDI'); time.sleep(1); cb=[c for c in a.dump() if 'ComboBox' in c['type'] and not c.get('param') and c['depth']<9]; w=a.wins()[-1]; print(w,[(c.get('name'),c.get('text'),c['x'],c['y']) for c in cb]); cb=[c for c in cb if 'Sound' in str(c.get('text')) or 'Audio' in str(c.get('text'))]
+    if cb:
+        t0=cb[0]['text']; topclick(a,cb[0]); it=wait_items(a); ts=[i['title'] for i in it]; z=[i for i in it if i['title']!=t0]; pickitem(a,z[0]); time.sleep(1.5); t1=[c.get('text') for c in a.dump() if 'ComboBox' in c['type'] and c['x']==cb[0]['x'] and c['y']==cb[0]['y']]; a.shot('audio2.png'); o('dlg.AudioMIDISettings.Device type',t1 and t1[0]!=t0,f'choices {ts}; {t0} -> {t1}')
+    a.kill()
 def song():
     global a
     d=T+'ACE stand-in'; os.makedirs(d,exist_ok=True); open(d+'/start_api_server.bat','w').write('@echo off\r\necho stand-in > started.txt\r\n"%s" "%sfake_ace.py" 8123 "%s" 4\r\n'%(sys.executable,HERE,T+'ace.log')); a=App(); a.cmd('page 7'); time.sleep(.5); button('SET UP'); a.shot('sf.png')
@@ -281,7 +299,7 @@ def installer():
         u=glob.glob(app+'/unins*.exe'); r=subprocess.run([u[0],'/VERYSILENT','/SUPPRESSMSGBOXES'],timeout=120).returncode; time.sleep(4); o('win.uninstall',not os.path.exists(d[0]),f'exit {r}; left behind: {os.listdir(app) if os.path.isdir(app) else "nothing"}')
 bigscreen(); part=sys.argv[1:]; D={k:v['def'] for k,v in PARR.items()}; rc=0; os.environ.pop('TAG',None)
 try:
-    if part[0] in('shell','files','song','installer'): globals()[part[0]]()
+    if part[0] in('shell','files','song','installer','lanes13'): globals()[part[0]]()
     else:
         fs=[]
         for i in range(1,5): f=T+f'tone {i}.wav'; tone(f,110*i,9); fs.append(f)

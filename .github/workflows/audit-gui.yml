@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [ shell, files, song, "page:0", "page:2 page:4 page:7", "page:6 bf:kick bf:hats bf:bass bf:lead", "plate:1 plate:2 plate:4 plate:5 plate:6 plate:7 plate:8", "plate:3 plate:9 plate:10", "plate:11 plate:12 plate:13", "plate:14 plate:15 plate:16 plate:17 plate:18", "plate:19 plate:20 plate:21", "plate:22 plate:23 plate:24 plate:25", "plate:26 plate:27 plate:28 plate:29 plate:30 plate:31", "sfx:1 sfx:2 sfx:7 sfx:13" ]
+        part: [ shell, files, song, lanes13, "page:0", "page:2 page:4 page:7", "page:6 bf:kick bf:hats bf:bass bf:lead", "plate:1 plate:2 plate:4 plate:5 plate:6 plate:7 plate:8", "plate:3 plate:9 plate:10", "plate:11 plate:12 plate:13", "plate:14 plate:15 plate:16 plate:17 plate:18", "plate:19 plate:20 plate:21", "plate:22 plate:23 plate:24 plate:25", "plate:26 plate:27 plate:28 plate:29 plate:30 plate:31", "sfx:1 sfx:2 sfx:7 sfx:13" ]
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
