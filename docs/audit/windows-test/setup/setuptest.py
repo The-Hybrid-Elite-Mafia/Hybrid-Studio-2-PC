@@ -126,12 +126,17 @@ def export(a,path,streaming=False):
     if streaming:
         t=wait(lambda:[x for x in a.texts() if 'Measured from the finished file' in x],40); shot('streaming-result'); a.hit('OK'); return t[0] if t else ''
     wait(lambda:os.path.exists(path) and not a.others(),40); time.sleep(.5); return ''
-def boxtext(h): return ' '.join(t for _,c,t,_ in kids(h) if t) or ' '.join(c.element_info.name or '' for c in Desktop(backend='uia').window(handle=h).descendants())
+def boxtext(h):
+    try: return boxtext_(h)
+    except Exception: return ''    # it closed while it was being read
+def boxtext_(h): return ' '.join(t for _,c,t,_ in kids(h) if t) or ' '.join(c.element_info.name or '' for c in Desktop(backend='uia').window(handle=h).descendants())
 def pressbox(h,word):
     for c,n,t,e in kids(h):
         if t==word: press(c); return True
-    for c in Desktop(backend='uia').window(handle=h).descendants():
-        if c.element_info.name==word: c.click_input(); return True
+    try:
+        for c in Desktop(backend='uia').window(handle=h).descendants():
+            if c.element_info.name==word: c.click_input(); return True
+    except Exception: pass
     return False
 def wizard(tag,stop=None,limit=180):
     """clicks through the real Setup window the way a person does. Returns the pages seen."""
@@ -184,10 +189,9 @@ def files_match():
 def links(): return glob.glob(r'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Hybrid Elite Mafia\*')+glob.glob(r'C:\Users\*\Desktop\Hybrid Studio*.lnk')+glob.glob(HOME+r'\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Hybrid Elite Mafia\*')
 def uninstall(keep):
     u=uninst()[0][3]; before=snap(*keep); a=App(PF+'\\'+EXE); subprocess.Popen([u])
-    d=wait(lambda:[w for w in boxes()],20); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-while-open'); 
-    if 'running' in t: ok('Uninstall with the app open: asks you to close it, does not kill it',a.alive(),t); a.x(); q=a.question(); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); pressbox(d[0]['h'],'OK'); time.sleep(1.5)
-    else: ok('Uninstall with the app open: asks you to close it, does not kill it',False,t)
-    d=wait(lambda:[w for w in boxes()],15); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-question'); ok('Uninstall asks if you are sure','remove' in t,t); d and pressbox(d[0]['h'],'Yes')
+    d=wait(boxes,20); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-question'); ok('Uninstall asks if you are sure','remove' in t,t); d and pressbox(d[0]['h'],'Yes')
+    d=wait(lambda:[w for w in boxes() if 'running' in boxtext(w['h'])],15); t=boxtext(d[0]['h']) if d else ''; shot('uninstall-while-open'); ok('Uninstall with the app open: asks you to close it, does not kill it','running' in t and a.alive(),t)
+    a.x(); q=a.question(); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); d and pressbox(d[0]['h'],'OK'); time.sleep(1.5)
     e=time.time()+60; t=''
     while time.time()<e:
         d=boxes()
@@ -217,7 +221,7 @@ def main_update():
         for i in range(150): open(f'{r}\\python\\Lib\\m{i}.py','w').write(f'x={i}\n')
         open(r+'\\outputs\\take 1.wav','wb').write(os.urandom(300000))
     p=subprocess.run([OLD,'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=desktopicon,fileassoc']); u=uninst(); ok('old version 2.1.0 installed first',len(u)==1 and u[0][2]=='2.1.0',u)
-    os.makedirs(HOME+r'\Music',exist_ok=True); stem=HOME+r'\Music\Test Stem.wav'; tone(stem,220); a=App(PF+'\\'+EXE); shot('old-app'); a.front()
+    os.makedirs(HOME+r'\Music',exist_ok=True); stem=HOME+r'\Music\Test Stem.wav'; tone(stem,220,12); a=App(PF+'\\'+EXE); shot('old-app'); a.front()
     keyboard.send_keys('^o'); filedlg(stem,'old-open-stem'); a.tab('SEQUENCER'); [a.step(2,n) for n in (5,13,21,29)]; shot('old-steps')
     # a preset saved by the old app itself: rack slot 1 = module 06, SAVE AS
     a.tab('RACK'); a.click(778,341,t=.8); print('LIST',[(c[0],c[1]) for w in a.others() for c in a.ui(w['h'])][:12]); shot('old-slot-list')
@@ -248,7 +252,7 @@ def main_update():
     f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Finish']; g=wait(procs,20); a=App(None,attach=g[0]); shot('new-app-first-open'); names=[c[1] for c in a.ui()]
     W1,W2,WS=[os.path.abspath(OUT+n) for n in ('export-normal-1.wav','export-normal-2.wav','export-streaming.wav')]; h=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest() if os.path.exists(p) else None
     export(a,W1); t=export(a,WS,True); export(a,W2)
-    ok('STREAMING on: file written, numbers shown',os.path.exists(WS) and 'LUFS' in t,t.replace('\n',' | ')); ok('normal export is the same, byte for byte, before and after a STREAMING one',h(W1) and h(W1)==h(W2),(h(W1),h(W2)))
+    ok('STREAMING on: file written, numbers shown',os.path.exists(WS) and 'LUFS' in t,t.replace('\n',' | ')); ok('normal export is the same, byte for byte, before and after a STREAMING one',h(W1) and h(W1)==h(W2) and len(set(open(W1,'rb').read()[200000:260000]))>50,(h(W1),h(W2)))
     ok('his last project opens by itself, stem lane named',any('Test Stem' in n for n in names),names[:60]); a.tab('SEQUENCER'); shot('new-app-sequencer'); a.tab('RACK'); a.click(1058,341,t=2.5); m=[w for w in a.others() if w['r'][2]-w['r'][0]>600]; ok('his rack plugin is still loaded and opens',m and 'Breath' in m[0]['t'],m)
     if m: pmenu(a,m); a.hit('My Presets',t=.8); tt=a.texts(); shot('new-preset-menu'); ok('his preset is in My Presets',name in tt,[x for x in tt if len(x)<40][:30]); a.hit(name,t=.8); shot('new-preset-loaded'); U.PostMessageW(m[0]['h'],0x10,0,0); time.sleep(.6)
     else: ok('his preset is in My Presets',False,'plugin window did not open')
@@ -257,7 +261,7 @@ def main_update():
     # new app opened after Setup already started, with unsaved work
     a.front(); a.x(); q=wait(a.question,3); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); subprocess.Popen([NEW,'/LOG='+os.path.abspath(OUT+'late-setup.log')]); wizard('late',stop='Install'); inst=snap(PF); a=App(PF+'\\'+EXE); a.tab('SEQUENCER'); a.step(6,3); f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Install']; time.sleep(6); shot('late-1'); f=wins(cls='TWizardForm'); [print('LATE',k[1:]) for k in kids(f[0]['h'])]
     b=[c for c,n,t,e in kids(f[0]['h']) if n=='TNewButton' and t.strip(' ><') in('Next','Install') and e]; b and press(b[0]); q=wait(a.question,45); shot('late-2'); ok('app opened during Setup with unsaved work: it asks, work not lost',a.alive() and q,a.texts()[:6]); q and a.hit('Cancel',q); time.sleep(2); ok('Cancel there keeps the app open',a.alive()); shot('late-3')
-    d=boxes(); d and (print('LATEBOX',boxtext(d[0]['h'])),[pressbox(d[0]['h'],k) for k in ('Cancel installation','Cancel','Abort')]); time.sleep(3)
+    d=boxes(); d and (print('LATEBOX',boxtext(d[0]['h'])),any(pressbox(d[0]['h'],k) for k in ('Cancel installation','Cancel','Abort'))); time.sleep(3)
     f=wins(cls='TWizardForm'); 
     if f: [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Cancel']; time.sleep(1); d=boxes(); d and pressbox(d[0]['h'],'Yes'); time.sleep(3)
     f=wins(cls='TWizardForm'); f and [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip() in('Finish','Cancel')]; time.sleep(2); shot('late-4'); ok('app still open and still installed after cancelling Setup',a.alive() and not differ(inst,snap(PF)),differ(inst,snap(PF))[:4]); ok('Setup has gone away',not wins(cls='TWizardForm') and not boxes(),[boxtext(w['h']) for w in boxes()]); a.front(); a.x(); q=wait(a.question,5); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10)
