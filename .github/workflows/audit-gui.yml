@@ -1,0 +1,54 @@
+name: Audit - Windows mouse and keyboard check (check only)
+
+# Drives the test copy of the app with a real mouse and keyboard on a Windows machine.
+# Test tones only (no song). Publishes nothing: no Release, read-only token. Side branch only.
+on:
+  push:
+    branches: [ "claude/friendly-goodall-hv1q7j" ]
+    paths: [ ".github/workflows/audit-gui.yml", "docs/audit/windows-test/gui/**" ]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  gui:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [ shell, files, song, "page:0", "page:2 page:4 page:7", "page:6 bf:kick bf:hats bf:bass bf:lead", "plate:1 plate:2 plate:4 plate:5 plate:6 plate:7 plate:8", "plate:3 plate:9 plate:10", "plate:11 plate:12 plate:13", "plate:14 plate:15 plate:16 plate:17 plate:18", "plate:19 plate:20 plate:21", "plate:22 plate:23 plate:24 plate:25", "plate:26 plate:27 plate:28 plate:29 plate:30 plate:31", "sfx:1 sfx:2 sfx:7 sfx:13" ]
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the newest finished test copy
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=testcopy&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$ID" -n testcopy -D app
+          find app -maxdepth 2 | head
+      - run: pip install pillow
+      - name: Run
+        env: { PYTHONUNBUFFERED: "1" }
+        run: python docs/audit/windows-test/gui/winaudit.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "gui-${{ strategy.job-index }}", path: out/**, retention-days: 7 }
+
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the installer from the newest build
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=installer-check&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$ID" -n installer-check -D inst && ls -la inst
+      - run: pip install pillow
+      - run: python docs/audit/windows-test/gui/winaudit.py installer
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "gui-installer", path: out/**, retention-days: 7 }
