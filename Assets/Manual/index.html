@@ -163,7 +163,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <li>Keep your audio files where they are; the project points to them. Open the project later with <strong>Ctrl+O</strong>.</li>
 </ol>
 <h2 id="the-main-window-at-a-glance">The main window at a glance</h2>
-<p>The window has one big screen in the middle (five pages, picked with tabs), level meters on both sides, and the transport bar along the bottom. The yellow numbers below match the table.</p>
+<p>The window has one big screen in the middle (eight pages, picked with tabs), level meters on both sides, and the transport bar along the bottom. The yellow numbers below match the table.</p>
 <figure><a href="img/main-window.jpg" target="_blank"><img src="img/main-window.jpg" alt="Main window with numbered callouts" loading="lazy"></a><figcaption>Main window with numbered callouts</figcaption></figure>
 
 <table>
@@ -198,12 +198,12 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <tr>
 <td>5</td>
 <td>Page tabs</td>
-<td><strong>MIXER, SEQUENCER, MASTER, ANALYZER, RACK</strong>. Keys <strong>1</strong> to <strong>5</strong> do the same.</td>
+<td><strong>MIXER, SEQUENCER, MASTER, ANALYZER, RACK, SUNO FIX, BEAT FORGE, SONG FORGE</strong>. Keys <strong>1</strong> to <strong>8</strong> do the same. The lit tab is the page you are on.</td>
 </tr>
 <tr>
 <td>6</td>
 <td>Status line</td>
-<td>Tells you what just happened ("Lane 3 loaded...") and warns you when something is silent.</td>
+<td>Tells you what just happened ("Lane 3 loaded...") and warns you when something is silent. A message too long for the corner is also shown in full for a few seconds just above the transport bar.</td>
 </tr>
 <tr>
 <td>7</td>
@@ -291,11 +291,11 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <tbody>
 <tr>
 <td>New Project (Ctrl+N)</td>
-<td>Clears all lanes, the pattern and every setting. If you have work loaded, it asks first.</td>
+<td>Clears all lanes, the pattern and every setting. It asks first: <strong>Save</strong>, <strong>Don't Save</strong> or <strong>Cancel</strong> when something is not saved yet. Files loaded inside plugins (reverb spaces, cabinets, drum samples, the reference song) are cleared too.</td>
 </tr>
 <tr>
 <td>Open... (Ctrl+O)</td>
-<td>Opens audio, MIDI or a project. Select several files at once. Audio fills the empty lanes from lane 1; a MIDI file becomes the step pattern; a <code>.hemproj</code> opens that project (other selected files are ignored).</td>
+<td>Opens audio, MIDI or a project. Select several files at once. Audio fills the empty lanes from lane 1; a MIDI file becomes the step pattern; a <code>.hemproj</code> opens that project (other selected files are ignored; if the project on screen has unsaved changes it asks to save them first). If a file the project uses is missing, a window lists it.</td>
 </tr>
 <tr>
 <td>Import Audio to Lane</td>
@@ -323,7 +323,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 </tr>
 <tr>
 <td>Quit</td>
-<td>Closes the app.</td>
+<td>Closes the app. If something is not saved it asks first: <strong>Save</strong>, <strong>Don't Save</strong> or <strong>Cancel</strong>. The X button does the same.</td>
 </tr>
 </tbody>
 </table>
@@ -346,11 +346,11 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 </tr>
 <tr>
 <td>Reset Mixer</td>
-<td>Puts every lane's gain, pan, tune, mute, solo, choke and mode back to default.</td>
+<td>Puts every lane's gain, pan, tune, mute, solo, choke and mode back to default. Mode goes back to <strong>SEQ</strong>, so set lanes holding whole stems to STEM again.</td>
 </tr>
 <tr>
 <td>Reset Master Bus</td>
-<td>Puts the master EQ, compressor, limiter and drive back to default.</td>
+<td>Puts the master EQ, compressor, limiter and drive back to default. The micro-clipper is left as it is.</td>
 </tr>
 <tr>
 <td>Cancel MIDI Learn</td>
@@ -402,6 +402,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 </tr>
 </tbody>
 </table>
+<p>The shortcuts also work while a plugin window or the SUNO FIX window is in front.</p>
 <p><strong>Dragging and dropping:</strong> drop files anywhere on the window and they fill empty lanes. Drop one file onto a specific lane strip (Mixer) or row (Sequencer) to put it in that lane, replacing what was there.</p>
 <h2 id="transport-bar">Transport bar</h2>
 <p>The strip along the bottom (numbers 11 to 18 in the main-window picture) runs playback and shows the output.</p>
@@ -422,7 +423,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <tr>
 <td>STOP</td>
 <td>button</td>
-<td>Stops playback. Sounds still ringing fade out quickly instead of cutting off.</td>
+<td>Stops playback, and any lane you are auditioning. Sounds still ringing fade out quickly instead of cutting off.</td>
 </tr>
 <tr>
 <td>LOOP</td>
@@ -456,7 +457,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 </tr>
 </tbody>
 </table>
-<p><strong>Knob tips that work everywhere in the app:</strong> drag a knob up/down to turn it; type nothing, just drag. <strong>Right-click</strong> any knob, slider, button or menu box for <strong>MIDI Learn</strong>, <strong>Clear MIDI Mapping</strong> and <strong>Reset to Default</strong>. Double-clicking does <strong>not</strong> reset a knob; use the right-click menu.</p>
+<p><strong>Knob tips that work everywhere in the app:</strong> drag a knob up/down to turn it, or turn the mouse wheel over it. To set an exact number, click the number under a knob or fader (where there is one), type, and press Enter. The light ring shows the value: from the start of the scale, or from the middle on knobs that go both ways. A lit button is on. <strong>Right-click</strong> any knob, slider, button or menu box for <strong>MIDI Learn</strong>, <strong>Clear MIDI Mapping</strong> and <strong>Reset to Default</strong>. Double-clicking does <strong>not</strong> reset a knob; use the right-click menu.</p>
 <h2 id="mixer-page">Mixer page</h2>
 <p>The Mixer has 13 identical lane strips, one per lane. Lanes 1 to 8 below hold a Beat Forge beat printed to lanes. This close-up shows lanes 1 to 5; the numbers are on lane 3 (BF Hats).</p>
 <figure><a href="img/mixer-strip.jpg" target="_blank"><img src="img/mixer-strip.jpg" alt="Mixer lane strips with numbered callouts" loading="lazy"></a><figcaption>Mixer lane strips with numbered callouts</figcaption></figure>
@@ -481,7 +482,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <td>2</td>
 <td>Name button</td>
 <td></td>
-<td>Shows the file name (or LANE n when empty). Click for a menu: <strong>Load Sample...</strong>, <strong>Clear Sample</strong>, <strong>Audition</strong> (plays the sound once).</td>
+<td>Shows the file name (or LANE n when empty). Click for a menu: <strong>Load Sample...</strong>, <strong>Clear Sample</strong>, <strong>Audition</strong> (plays the sound once; on a STEM lane choose it again, or press STOP, to end it).</td>
 </tr>
 <tr>
 <td>3</td>
@@ -2578,7 +2579,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <td>10</td>
 <td>HUM DETECTED</td>
 <td>LED</td>
-<td>Lit when it hears hum and is cutting.</td>
+<td>Lit when it hears hum and is cutting. It needs about half a second of steady hum to be sure, so a bass line does not set it off.</td>
 </tr>
 <tr>
 <td>11</td>
@@ -4629,6 +4630,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <h3 id="29-loudness-metering-lab">29 Loudness / Metering Lab</h3>
 <p>Measures loudness the way streaming services do (EBU R128 / ITU-R BS.1770). It only measures: the sound passes through unchanged.</p>
 <figure><a href="img/plugin-29.jpg" target="_blank"><img src="img/plugin-29.jpg" alt="Loudness / Metering Lab with numbered callouts" loading="lazy"></a><figcaption>Loudness / Metering Lab with numbered callouts</figcaption></figure>
+<p>This plugin's faceplate has no BYPASS button; use BYPASS on its Rack slot.</p>
 
 <table>
 <thead>
@@ -4748,6 +4750,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <h3 id="30-spectrum-spectrogram">30 Spectrum / Spectrogram</h3>
 <p>Shows which frequencies are in the sound: a spectrum (right now) and a spectrogram (over time). It only shows: the sound passes through unchanged.</p>
 <figure><a href="img/plugin-30.jpg" target="_blank"><img src="img/plugin-30.jpg" alt="Spectrum / Spectrogram with numbered callouts" loading="lazy"></a><figcaption>Spectrum / Spectrogram with numbered callouts</figcaption></figure>
+<p>This plugin's faceplate has no BYPASS button; use BYPASS on its Rack slot.</p>
 
 <table>
 <thead>
@@ -4861,6 +4864,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <h3 id="31-delta-monitor">31 Delta Monitor</h3>
 <p>Lets you hear exactly what your other plugins are doing. It compares two points of the rack (for example the rack input and this slot's input) and plays the difference, the "delta". Put it in a slot after the plugins you want to check. It is only for listening: an export always passes the song through unchanged.</p>
 <figure><a href="img/plugin-31.jpg" target="_blank"><img src="img/plugin-31.jpg" alt="Delta Monitor with numbered callouts" loading="lazy"></a><figcaption>Delta Monitor with numbered callouts</figcaption></figure>
+<p>This plugin's faceplate has no BYPASS button; use BYPASS on its Rack slot.</p>
 
 <table>
 <thead>
@@ -4966,7 +4970,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <thead><tr><th>Part</th><th>How to use it</th></tr></thead>
 <tbody>
 <tr><td>Lane rows</td><td>One row per lane. The seven bars show how far each repair is turned up on that lane. <strong>REMOVED</strong> shows what that lane loses right now (it holds the loudest moment for 1.5 seconds, so short clicks stay visible). Click a row to open the SUNO FIX plate on that lane.</td></tr>
-<tr><td>ANALYSIS</td><td>Listens to every loaded lane (in the background, the music keeps playing) and sets the knobs it thinks each lane needs. The plate's screen lists what it found. You can change any knob afterwards; <strong>RESET</strong> on the plate goes back to the ANALYSIS values.</td></tr>
+<tr><td>ANALYSIS</td><td>Listens to every loaded lane (in the background, the music keeps playing) and sets the knobs it thinks each lane needs. The plate's screen lists what it found. It reads the first 8 minutes of each lane, and puts knobs back to 0 where it finds nothing to fix. You can change any knob afterwards; <strong>RESET</strong> on the plate goes back to the ANALYSIS values.</td></tr>
 <tr><td>EXPORT ALL</td><td>Writes the full mix plus every loaded lane as its own cleaned WAV (after SUNO FIX, before the fader, pan and mute), all lined up to the same start.</td></tr>
 <tr><td>OPEN SUNO FIX</td><td>Opens the plate for the selected lane.</td></tr>
 </tbody></table>
@@ -5014,7 +5018,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 <tr><td>LEVEL</td><td>Beat Forge's overall level into the master bus.</td></tr>
 <tr><td>Text box + ASK CLAUDE</td><td>Type what you want ("dark outlaw country, slow, harmonica answers") and press ASK CLAUDE or Enter. Claude writes the notes; Beat Forge plays them. Needs your own key (see AI KEY). Takes about 20 - 60 seconds.</td></tr>
 <tr><td>edit this beat</td><td>On: Claude changes the current beat ("make the hats busier", "add a bass slide in bar 4"). Off: Claude starts from scratch.</td></tr>
-<tr><td>AI KEY</td><td>Paste your own Claude API key, pick Sonnet (about 4 cents a beat) or Opus (about 7 cents), see this month's spend. "Get a key" opens platform.claude.com.</td></tr>
+<tr><td>AI KEY</td><td>Paste your own Claude API key, pick Sonnet (about 4 cents a beat) or Opus (about 7 cents), see this month's spend. "Get a key" opens platform.claude.com. <strong>Forget key</strong> removes the saved key from this computer.</td></tr>
 </tbody></table>
 <h3 id="beat-forge-tracks">Tracks and the note editor</h3>
 <table>
@@ -5157,7 +5161,7 @@ figure a{display:block}figure a:hover img{border-color:#ffb547}.tip{background:#
 </tr>
 </tbody>
 </table>
-<p>Click <strong>Export</strong>, choose a name and folder (it starts in <strong>Documents\Hybrid Elite Mafia\Exports</strong>, named "HEM Export.wav"), and save. The status line reports when it is finished. LOOP is ignored during export, so the file holds the song once.</p>
+<p>Click <strong>Export</strong>, choose a name and folder (it starts in <strong>Documents\Hybrid Elite Mafia\Exports</strong>, named "HEM Export.wav"), and save. If a file with that name is already there, it asks before writing over it. The status line reports when it is finished. LOOP is ignored during export, so the file holds the song once.</p>
 <h2 id="midi-keyboards-midi-learn-and-midi-files">MIDI: keyboards, MIDI Learn and MIDI files</h2>
 <p><strong>Playing lanes from a keyboard or pad controller.</strong> Plug it in before opening the app (all MIDI inputs are switched on the first time; change them in <strong>File &gt; Audio / MIDI Settings</strong>). Notes 36 to 48 (C1 to C2) trigger lanes 1 to 13, on any MIDI channel. Only lanes in <strong>SEQ</strong> mode respond; STEM lanes ignore notes. Hits play at full level: how hard you strike doesn't change the volume yet.</p>
 <p><strong>MIDI Learn: control any knob or button from hardware.</strong></p>

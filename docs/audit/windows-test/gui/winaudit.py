@@ -255,7 +255,9 @@ def shell():
     # closing with unsaved work
     a.cmd('page 0'); a.cmd('set lane0_gain -11'); time.sleep(.3); print('before close',titles()[:6],a.wins()); a.shot('close0.png'); topclick(a,hz('close')); t0=time.time()
     while a.alive() and time.time()-t0<8: time.sleep(.1)
-    print('close took',round(time.time()-t0,1),'exit',a.p.poll(),titles()[:8]); a.shot('close1.png'); alive=a.alive(); o('win.close_unsaved','FAIL' if not alive else 'PASS','closing with unsaved changes: '+('app closes at once, no question, the change is lost' if not alive else 'app asks first')); a.kill()
+    print('close took',round(time.time()-t0,1),'exit',a.p.poll(),titles()[:8]); a.shot('close1.png'); alive=a.alive(); o('win.close_unsaved','FAIL' if not alive else 'PASS','closing with unsaved changes: '+('app closes at once, no question, the change is lost' if not alive else 'app asks first'))
+    if alive: z=[c for c in a.dump() if c.get('text')=="Don't Save"]; topclick(a,z[-1]) if z else None; time.sleep(2); o('win.close_dontsave',bool(z) and not a.alive(),"Don't Save then closes the app")
+    a.kill()
     a=App(); o('win.reopens_last',f2 in a.cmd('file'),'next start opens the last project by itself: '+a.cmd('file')+' | fader '+str(a.params()['lane0_gain'])); menu('file','Quit'); time.sleep(1.5); o('file.quit',not a.alive(),'closes the app'); a.kill()
 def files():
     global a

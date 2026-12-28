@@ -28,20 +28,9 @@ jobs:
           set RC=%ERRORLEVEL%
           findstr /C:"[FAIL]" /C:"!!!" /C:"HEM TEST SUMMARY" tests.txt
           exit /b %RC%
-      - name: Installer
-        if: always()
-        shell: cmd
-        run: |
-          choco install innosetup -y --no-progress
-          set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
-          if not exist "%ISCC%" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
-          "%ISCC%" "/DBuildDir=%GITHUB_WORKSPACE%\build\HybridStudio_artefacts\Release" Installer\HEMStudioSuite.iss
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: unit-test-log, path: tests.txt, retention-days: 7 }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: installer-check, path: Installer/Output/*.exe, retention-days: 7 }
 
   testcopy:
     runs-on: windows-2022

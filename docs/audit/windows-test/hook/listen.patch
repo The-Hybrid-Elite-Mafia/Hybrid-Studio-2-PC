@@ -1,3 +1,21 @@
+--- a/Source/Main.cpp
++++ b/Source/Main.cpp
+@@ -10,6 +10,7 @@
+ 
+ #include <juce_audio_utils/juce_audio_utils.h>
+ 
++juce::CriticalSection auditMidiLock; juce::MidiBuffer auditMidi;   // audit only: hardware MIDI stand-in
+ namespace hem
+ {
+ /** Owns the audio graph. Destruction order matters: the player is detached from
+@@ -88,6 +89,7 @@
+         {
+             buf.clear();
+             midi.clear();
++            { const juce::ScopedLock sl (auditMidiLock); midi.swapWith (auditMidi); auditMidi.clear(); }
+             engine.processBlock (buf, midi);
+             next += 512.0 * 1000.0 / 48000.0;
+             const auto wait = next - juce::Time::getMillisecondCounterHiRes();
 --- a/Source/UI/MainComponent.cpp
 +++ b/Source/UI/MainComponent.cpp
 @@ -1,4 +1,6 @@
@@ -15,16 +33,16 @@
  namespace hem
  {
  namespace
-@@ -114,7 +117,7 @@
- 
+@@ -129,7 +132,7 @@
     #if ! JUCE_ANDROID
+     openGL.setComponentPaintingEnabled (true);
      openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
 -    openGL.attachTo (*this);
 +    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*this);
     #else
      nav.setThumbnail (canvas.faceplate);
      nav.addAction ("Menu", [this] { showMenu (0, nav.getActionButton (0)); });
-@@ -252,6 +255,7 @@
+@@ -272,6 +275,7 @@
  
  void MainComponent::onFrame()
  {
@@ -32,7 +50,7 @@
      ++frameCount;
      {
          const bool playing = engine.getAPVTS().getRawParameterValue (pid::play)->load() > 0.5f;
-@@ -717,15 +721,66 @@
+@@ -740,15 +744,66 @@
          if (auto* l = dynamic_cast<juce::Label*> (&c))      o->setProperty ("text", l->getText());
          if (auto* cb = dynamic_cast<juce::ComboBox*> (&c))  o->setProperty ("text", cb->getText());
          if (auto* lb = dynamic_cast<LearnableBase*> (&c))  o->setProperty ("param", lb->learnParamId());
@@ -101,9 +119,9 @@
          if (auto* p = apvts.getParameter (id))
 --- a/Source/UI/ModuleEditor.cpp
 +++ b/Source/UI/ModuleEditor.cpp
-@@ -2229,7 +2229,7 @@
-     setResizeLimits (836, 470, 3344, 1882);
+@@ -2251,7 +2251,7 @@
      centreWithSize (1254, 706);
+     openGL.setComponentPaintingEnabled (true);
      openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
 -    openGL.attachTo (*editor);
 +    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*editor);
@@ -113,29 +131,11 @@
 --- a/Source/UI/SunoFixEditor.cpp
 +++ b/Source/UI/SunoFixEditor.cpp
 @@ -672,7 +672,7 @@
-     setResizeLimits (836, 470, 3346, 1880);
      centreWithSize (1254, 705);
+     openGL.setComponentPaintingEnabled (true);
      openGL.setImageCacheSize (96 * 1024 * 1024);   // faceplate + 3D parts stay on the graphics card
 -    openGL.attachTo (*editor);
 +    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*editor);
      setVisible (true);
  }
  
---- a/Source/Main.cpp
-+++ b/Source/Main.cpp
-@@ -10,6 +10,7 @@
- 
- #include <juce_audio_utils/juce_audio_utils.h>
- 
-+juce::CriticalSection auditMidiLock; juce::MidiBuffer auditMidi;   // audit only: hardware MIDI stand-in
- namespace hem
- {
- /** Owns the audio graph. Destruction order matters: the player is detached from
-@@ -88,6 +89,7 @@
-         {
-             buf.clear();
-             midi.clear();
-+            { const juce::ScopedLock sl (auditMidiLock); midi.swapWith (auditMidi); auditMidi.clear(); }
-             engine.processBlock (buf, midi);
-             next += 512.0 * 1000.0 / 48000.0;
-             const auto wait = next - juce::Time::getMillisecondCounterHiRes();
