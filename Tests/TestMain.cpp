@@ -68,13 +68,13 @@ int main (int argc, char** argv)
 
     // HEMTests            -> every HEM test
     // HEMTests <category> -> one category
-    // HEMTests name:<a,b> -> only the named tests (e.g. name:Suno Fix,Beat Forge)
+    // HEMTests name:<a,b> -> only the named tests (e.g. name:Suno Fix,Beat Forge; a comma inside a name is typed as ;)
     if (argc > 1 && juce::String (argv[1]).startsWith ("name:"))
     {
         const auto wanted = juce::StringArray::fromTokens (juce::String (argv[1]).fromFirstOccurrenceOf ("name:", false, false), ",", "");
         juce::Array<juce::UnitTest*> picked;
         for (auto* t : juce::UnitTest::getAllTests())
-            if (wanted.contains (t->getName()))
+            if (wanted.contains (t->getName().replaceCharacter (',', ';')))
                 picked.add (t);
         runner.runTests (picked);
     }
