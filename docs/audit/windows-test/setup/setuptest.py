@@ -106,6 +106,16 @@ class App:
     def texts(s): return [c[1] for w in s.others()+[s.w] for c in s.ui(w['h']) if c[1]]
 def filedlg(path,name):
     d=wait(lambda:wins(cls='#32770'),12); assert d,'no file window for '+name; time.sleep(.6); keyboard.send_keys(path.replace('(','{(}').replace(')','{)}'),with_spaces=True,pause=.01); shot(name); keyboard.send_keys('{ENTER}'); time.sleep(1.5)
+def edits(a):
+    import win32clipboard as C; r=[]
+    for w in a.others():
+        for c in a.ui(w['h']):
+            if c[0]=='Edit':
+                q=c[2]; mouse.click(coords=((q[0]+q[2])//2,(q[1]+q[3])//2)); time.sleep(.2); C.OpenClipboard(); C.EmptyClipboard(); C.CloseClipboard(); keyboard.send_keys('^a^c'); time.sleep(.3); C.OpenClipboard()
+                try: r.append(C.GetClipboardData(C.CF_UNICODETEXT))
+                except Exception: r.append('')
+                C.CloseClipboard()
+    return r
 def boxtext(h): return ' '.join(t for _,c,t,_ in kids(h) if t) or ' '.join(c.element_info.name or '' for c in Desktop(backend='uia').window(handle=h).descendants())
 def pressbox(h,word):
     for c,n,t,e in kids(h):
@@ -136,9 +146,16 @@ def finish():
 def browsers(): return ps("Get-CimInstance Win32_Process | Where-Object {$_.CommandLine -match 'Manual.index.html'} | ForEach-Object {$_.Name+' '+$_.CommandLine}")
 def manual(a):
     a.front(); a.click(1098,1000,t=.3); before={w['h'] for w in wins()}; keyboard.send_keys('{F1}')
-    t=wait(lambda:[w for w in wins() if 'User Manual' in w['t'] and w['h'] not in before],45); time.sleep(4); shot('manual-F1'); cl=browsers()
+    new=lambda:[w for w in wins() if w['h'] not in before]; page=lambda:[w for w in new() if 'User Manual' in w['t']]; t=wait(page,15); shot('manual-F1')
+    for i in range(12):    # a brand new Windows: Edge shows its welcome pages first; click through them like a person
+        if t: break
+        z=[(c[1],c[2]) for w in new() for c in a.ui(w['h']) if c[0] in('Button','Hyperlink') and c[1]]; print('EDGE',[w['t'] for w in new()],[n for n,_ in z][:30])
+        n=next((q for k in('without signing','without your data','Not now','Skip','No thanks','Confirm','Finish','Start browsing','Continue','Next','Accept','Got it') for q in z if k in q[0]),None)
+        if n: q=n[1]; mouse.click(coords=((q[0]+q[2])//2,(q[1]+q[3])//2))
+        t=wait(page,3)
+    time.sleep(2); shot('manual-page'); cl=browsers()
     ok('F1 opens the manual in the web browser',bool(t),(t[0]['t'] if t else [w['t'] for w in wins()])); ok('the manual that opened is the installed one','Hybrid Elite Mafia' in cl and 'index.html' in cl,cl[:300])
-    if t: U.PostMessageW(t[0]['h'],0x10,0,0); time.sleep(1)
+    [U.PostMessageW(w['h'],0x10,0,0) for w in new() if w['c'].startswith('Chrome_WidgetWin')]; time.sleep(2); a.front(); time.sleep(.5)
 def unsaved(a,exe):
     a.tab('SEQUENCER'); a.step(3,1); a.step(3,5); shot('two-steps-lit'); a.x(); q=wait(a.question,6); shot('asks-before-closing'); ok('X with unsaved work: it asks first',q and a.alive(),a.texts()[:8])
     a.hit('Cancel',q); time.sleep(1); ok('Cancel: the app stays open',a.alive() and not a.question())
@@ -196,9 +213,11 @@ def main_update():
     a.tab('RACK'); a.click(778,341,t=.8); print('LIST',[(c[0],c[1]) for w in a.others() for c in a.ui(w['h'])][:12]); shot('old-slot-list')
     if not a.hit('06',t=1): keyboard.send_keys('{DOWN 7}{ENTER}'); time.sleep(1)
     a.click(1058,341,t=2.5); m=[w for w in a.others() if w['r'][2]-w['r'][0]>600]; shot('old-plugin'); name='My Breath Preset'; pf=ROAM+r'\Presets'
-    def pmenu(a,m): q=m[0]['r']; s=(q[2]-q[0])/1254; mouse.click(coords=(int(q[0]+128*s),int(q[1]+61*s))); time.sleep(1)
+    def pmenu(a,m): print('presets button',a.hit('presets',m[0]['h'],t=1.2))
     if m:
-        q=m[0]['r']; s=(q[2]-q[0])/1254; mouse.press(coords=(int(q[0]+299*s),int(q[1]+432*s))); [mouse.move(coords=(int(q[0]+299*s),int(q[1]+(432-i*8)*s))) or time.sleep(.03) for i in range(1,6)]; mouse.release(coords=(int(q[0]+299*s),int(q[1]+392*s))); time.sleep(.4)
+        z=[c for c in a.ui(m[0]['h']) if c[0]=='Slider']; q=z[0][2]; x,y=(q[0]+q[2])//2,(q[1]+q[3])//2; mouse.press(coords=(x,y))
+        for i in range(1,6): mouse.move(coords=(x,y-i*8)); time.sleep(.03)
+        mouse.release(coords=(x,y-40)); time.sleep(.4)
         pmenu(a,m); shot('old-preset-menu'); a.hit('Save As New Preset...',t=1); keyboard.send_keys(name,with_spaces=True); shot('old-preset-name'); keyboard.send_keys('{ENTER}'); time.sleep(1); U.PostMessageW(m[0]['h'],0x10,0,0); time.sleep(.6)
     pre=glob.glob(pf+'\\**\\*.hempreset',recursive=True); ok('old app saved a plugin preset',len(pre)==1,pre)
     a.front(); a.tab('SONG FORGE'); a.click(1686,268,t=1.2); shot('old-songforge-setup')
@@ -217,25 +236,18 @@ def main_update():
     ok(f'settings, projects, presets, songs untouched: {len(before)-na} files and folders, same bytes, same dates',not [x for x in D if 'ACE-Step' not in x[1]],D[:6]); log=open(OUT+'update-setup.log',encoding='utf8',errors='replace').read(); ok("Setup's own log never mentions ACE-Step",'ACE-Step' not in log.replace('ACE-Step.lnk','') and len(log)>2000,len(log))
     u=uninst(); ok('one app in the Windows list, now '+VER,len(u)==1 and u[0][2]==VER,u); ok('the app file says '+VER,exever(PF+'\\'+EXE).startswith(VER)); files_match()
     f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Finish']; g=wait(procs,20); a=App(None,attach=g[0]); shot('new-app-first-open'); names=[c[1] for c in a.ui()]
-    ok('his last project opens by itself, stem lane named',any('Test Stem' in n for n in names),names[:60]); a.tab('SEQUENCER'); shot('new-app-sequencer'); a.tab('RACK'); ok('his rack plugin is still loaded',any('Breath' in c[1] for c in a.ui()),[c[1] for c in a.ui()][:60]); a.click(1058,341,t=2.5); m=[w for w in a.others() if w['r'][2]-w['r'][0]>600]
+    ok('his last project opens by itself, stem lane named',any('Test Stem' in n for n in names),names[:60]); a.tab('SEQUENCER'); shot('new-app-sequencer'); a.tab('RACK'); a.click(1058,341,t=2.5); m=[w for w in a.others() if w['r'][2]-w['r'][0]>600]; ok('his rack plugin is still loaded and opens',m and 'Breath' in m[0]['t'],m)
     if m: pmenu(a,m); a.hit('My Presets',t=.8); tt=a.texts(); shot('new-preset-menu'); ok('his preset is in My Presets',name in tt,[x for x in tt if len(x)<40][:30]); a.hit(name,t=.8); shot('new-preset-loaded'); U.PostMessageW(m[0]['h'],0x10,0,0); time.sleep(.6)
     else: ok('his preset is in My Presets',False,'plugin window did not open')
-    a.front(); a.tab('SONG FORGE'); a.click(1686,268,t=1.2); shot('new-songforge-setup'); vals=[]
-    for w in a.others():
-        for c in a.ui(w['h']):
-            if c[0]=='Edit':
-                try: vals.append(c[3].iface_value.CurrentValue)
-                except Exception as e:
-                    try: vals.append(c[3].window_text())
-                    except Exception: vals.append(repr(e))
+    a.front(); a.tab('SONG FORGE'); a.click(1686,268,t=1.2); shot('new-songforge-setup'); vals=edits(a)
     ok('Song Forge still has his ACE-Step folder',any(ACE in v for v in vals),vals); a.hit('CANCEL',t=.8); ok('opening the new app did not touch ACE-Step',not [x for x in differ({k:v for k,v in before.items() if 'ACE-Step' in k},{k:v for k,v in snap(ACE,DOCS).items() if 'ACE-Step' in k})])
     # new app opened after Setup already started, with unsaved work
-    a.front(); a.x(); q=wait(a.question,3); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); subprocess.Popen([NEW,'/LOG='+os.path.abspath(OUT+'late-setup.log')]); wizard('late',stop='Install'); a=App(PF+'\\'+EXE); a.tab('SEQUENCER'); a.step(6,3); f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Install']; time.sleep(6); shot('late-1'); f=wins(cls='TWizardForm'); [print('LATE',k[1:]) for k in kids(f[0]['h'])]
+    a.front(); a.x(); q=wait(a.question,3); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10); subprocess.Popen([NEW,'/LOG='+os.path.abspath(OUT+'late-setup.log')]); wizard('late',stop='Install'); inst=snap(PF); a=App(PF+'\\'+EXE); a.tab('SEQUENCER'); a.step(6,3); f=wins(cls='TWizardForm'); [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Install']; time.sleep(6); shot('late-1'); f=wins(cls='TWizardForm'); [print('LATE',k[1:]) for k in kids(f[0]['h'])]
     b=[c for c,n,t,e in kids(f[0]['h']) if n=='TNewButton' and t.strip(' ><') in('Next','Install') and e]; b and press(b[0]); q=wait(a.question,45); shot('late-2'); ok('app opened during Setup with unsaved work: it asks, work not lost',a.alive() and q,a.texts()[:6]); q and a.hit('Cancel',q); time.sleep(2); ok('Cancel there keeps the app open',a.alive()); shot('late-3')
-    d=wins(cls='#32770'); d and (print('LATEBOX',boxtext(d[0]['h'])),[pressbox(d[0]['h'],k) for k in ('Cancel','Abort','No')])
+    d=wins(cls='#32770'); d and (print('LATEBOX',boxtext(d[0]['h'])),[pressbox(d[0]['h'],k) for k in ('Cancel installation','Cancel','Abort')]); time.sleep(3)
     f=wins(cls='TWizardForm'); 
     if f: [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip()=='Cancel']; time.sleep(1); d=wins(cls='#32770'); d and pressbox(d[0]['h'],'Yes'); time.sleep(3)
-    f=wins(cls='TWizardForm'); f and [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip() in('Finish','Cancel')]; time.sleep(2); shot('late-4'); ok('app still open and still installed after cancelling Setup',a.alive() and os.path.exists(PF+'\\'+EXE)); a.front(); a.x(); q=wait(a.question,5); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10)
+    f=wins(cls='TWizardForm'); f and [press(c) for c,n,t,e in kids(f[0]['h']) if t.strip() in('Finish','Cancel')]; time.sleep(2); shot('late-4'); ok('app still open and still installed after cancelling Setup',a.alive() and not differ(inst,snap(PF)),differ(inst,snap(PF))[:4]); ok('Setup has gone away',not wins(cls='TWizardForm') and not wins(cls='#32770'),[boxtext(w['h']) for w in wins(cls='#32770')]); a.front(); a.x(); q=wait(a.question,5); q and a.hit("Don't Save",q); wait(lambda:not a.alive(),10)
     uninstall(KEEP)
 bigscreen(); subprocess.run('taskkill /im ServerManager.exe /f',shell=True,capture_output=True)
 try: dict(fresh=main_fresh,update=main_update)[PART]()
