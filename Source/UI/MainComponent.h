@@ -83,7 +83,7 @@ private:
     ProjectManager& project;
 
     juce::OpenGLContext openGL;   // desktop only: the Android build paints in software
-    ControlContext controls { engine, {} };
+    ControlContext controls { engine, {}, {} };
     AnalysisHub hub { engine };
     UIServices services { engine, loader, project, controls, hub, {} };
 
@@ -100,7 +100,8 @@ private:
     PinchZoom pinch { *this, view, [this] { applyView(); } };
 
     juce::OwnedArray<juce::TextButton> tabs;
-    juce::Label statusLabel;
+    juce::Label statusLabel, statusBar;
+    juce::uint32 statusBarUntil = 0;
     std::unique_ptr<juce::FileChooser> chooser;
     juce::File lastOpenFolder;
 

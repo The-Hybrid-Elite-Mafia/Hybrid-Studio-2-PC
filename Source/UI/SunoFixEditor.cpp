@@ -560,7 +560,11 @@ SunoFixEditor::SunoFixEditor (ControlContext& c, SunoFixController& ctrl, std::f
     }
 
     laneAtt = std::make_unique<juce::ParameterAttachment> (*apvts.getParameter (id::selected),
-                                                          [this] (float) { bindLane (controller.getSelectedLane()); laneStrip->repaint(); list->repaint(); },
+                                                          [this] (float lane)   // the new value: the parameter's stored value is only updated after this call
+                                                          {
+                                                              bindLane (juce::jlimit (0, kNumLanes - 1, juce::roundToInt (lane) - 1));
+                                                              laneStrip->repaint(); list->repaint();
+                                                          },
                                                           nullptr);
     laneAtt->sendInitialUpdate();
     controller.addChangeListener (this);
@@ -661,7 +665,7 @@ SunoFixWindow::SunoFixWindow (ControlContext& c, SunoFixController& ctrl, std::f
 #else
 SunoFixWindow::SunoFixWindow (ControlContext& c, SunoFixController& ctrl, std::function<void()> onClose)
     : juce::DocumentWindow ("HEM  |  SUNO FIX", juce::Colours::black, juce::DocumentWindow::closeButton, true),
-      onCloseRequested (std::move (onClose))
+      shortcuts (c.shortcuts), onCloseRequested (std::move (onClose))
 {
     setUsingNativeTitleBar (true);
     editor = new SunoFixEditor (c, ctrl, [this] { if (onCloseRequested) onCloseRequested(); });

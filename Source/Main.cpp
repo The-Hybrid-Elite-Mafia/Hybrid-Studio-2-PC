@@ -148,7 +148,10 @@ public:
             if (last.existsAsFile())
             {
                 juce::String warn;
-                core->project.loadFrom (last, warn);
+                const bool ok = core->project.loadFrom (last, warn);
+                if (warn.isNotEmpty())   // say it: a lane would otherwise just stay silent
+                    juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
+                                                            ok ? "Project loaded with warnings" : "Open failed", warn);
             }
         }
     }
@@ -180,7 +183,12 @@ public:
         juce::LookAndFeel::setDefaultLookAndFeel (nullptr);
     }
 
-    void systemRequestedQuit() override { quit(); }
+    /** Window X, File > Quit, Alt+F4 and Windows shutting down all come through here. */
+    void systemRequestedQuit() override
+    {
+        if (core == nullptr) { quit(); return; }
+        core->project.saveChangesThen ("closing", [] { juce::JUCEApplication::getInstance()->quit(); });
+    }
 
     void anotherInstanceStarted (const juce::String& commandLine) override { openFromCommandLine (commandLine); }
 
@@ -193,9 +201,12 @@ private:
         const juce::File f (path);
         if (f.existsAsFile() && f.hasFileExtension (ProjectManager::kExtension))
         {
-            juce::String warn;
-            if (! core->project.loadFrom (f, warn) || warn.isNotEmpty())
-                juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Open project", warn);
+            core->project.saveChangesThen ("opening " + f.getFileNameWithoutExtension(), [this, f]
+            {
+                juce::String warn;
+                if (! core->project.loadFrom (f, warn) || warn.isNotEmpty())
+                    juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Open project", warn);
+            });
         }
     }
 

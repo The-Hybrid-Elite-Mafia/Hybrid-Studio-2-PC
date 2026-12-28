@@ -123,10 +123,10 @@ protected:
     }
 
 private:
-    std::atomic<float>* pMode = nullptr; std::atomic<float>* pShape = nullptr; std::atomic<float>* pSync = nullptr;
-    std::atomic<float>* pTempo = nullptr; std::atomic<float>* pDepth = nullptr; std::atomic<float>* pRate = nullptr;
-    std::atomic<float>* pFeedback = nullptr; std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr;
-    std::atomic<float>* pDelay = nullptr; std::atomic<float>* pCenter = nullptr; std::atomic<float>* pStages = nullptr;
+    SmoothParam* pMode = nullptr; SmoothParam* pShape = nullptr; SmoothParam* pSync = nullptr;
+    SmoothParam* pTempo = nullptr; SmoothParam* pDepth = nullptr; SmoothParam* pRate = nullptr;
+    SmoothParam* pFeedback = nullptr; SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr;
+    SmoothParam* pDelay = nullptr; SmoothParam* pCenter = nullptr; SmoothParam* pStages = nullptr;
 
     std::array<dsp::DelayLine, 2> line;
     std::array<std::array<dsp::Allpass1, 12>, 2> stages;

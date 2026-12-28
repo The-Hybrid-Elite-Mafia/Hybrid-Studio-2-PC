@@ -52,6 +52,7 @@ MainComponent::MainComponent (juce::AudioDeviceManager& dm, HybridEngine& e, Sam
     setOpaque (true);
     setWantsKeyboardFocus (true);
     services.status = [this] (const juce::String& s) { setStatus (s); };
+    controls.shortcuts = [this] (const juce::KeyPress& k) { return keyPressed (k); };   // plugin windows pass their keys on
 
     addAndMakeVisible (canvas);
     canvas.setBounds (0, 0, layout::kRefWidth, layout::kRefHeight);
@@ -86,6 +87,7 @@ MainComponent::MainComponent (juce::AudioDeviceManager& dm, HybridEngine& e, Sam
     statusLabel.setJustificationType (juce::Justification::centredRight);
     statusLabel.setColour (juce::Label::textColourId, colours::dimText);
     statusLabel.setFont (juce::Font (juce::FontOptions (12.0f)));
+    statusLabel.setMinimumHorizontalScale (0.9f);
     canvas.addAndMakeVisible (statusLabel);
 
     const auto pageArea = glass.withTrimmedTop (30).reduced (2);
@@ -94,6 +96,17 @@ MainComponent::MainComponent (juce::AudioDeviceManager& dm, HybridEngine& e, Sam
         page->setBounds (pageArea);
         canvas.addChildComponent (page);
     }
+
+    // a message too long for the corner is shown in full on a bar under the tabs for a few seconds (clicks pass through)
+    statusBar.setBounds (glass.withTrimmedTop (30).withHeight (26).reduced (6, 1));
+    statusBar.setJustificationType (juce::Justification::centred);
+    statusBar.setFont (juce::Font (juce::FontOptions (13.5f)));
+    statusBar.setMinimumHorizontalScale (0.7f);
+    statusBar.setColour (juce::Label::textColourId, colours::text);
+    statusBar.setColour (juce::Label::backgroundColourId, juce::Colour (0xf0101820));
+    statusBar.setColour (juce::Label::outlineColourId, colours::cyan.withAlpha (0.7f));
+    statusBar.setInterceptsMouseClicks (false, false);
+    canvas.addChildComponent (statusBar);
 
     // --- secondary viewports ---
     transport.setBounds (layout::bottomStrip);
@@ -210,6 +223,11 @@ void MainComponent::showPage (int index)
 void MainComponent::setStatus (const juce::String& s)
 {
     statusLabel.setText (s, juce::dontSendNotification);
+    statusLabel.setTooltip (s);
+    const bool fits = juce::GlyphArrangement::getStringWidth (statusLabel.getFont(), s) <= (float) statusLabel.getWidth() - 12.0f;
+    statusBar.setText (s, juce::dontSendNotification);
+    statusBar.setVisible (! fits);
+    statusBarUntil = juce::Time::getMillisecondCounter() + 9000;
 }
 
 void MainComponent::projectChanged()
@@ -258,6 +276,8 @@ void MainComponent::onFrame()
         if (playing && ! lastPlaying) explainSilenceIfNeeded();
         lastPlaying = playing;
     }
+    if (statusBar.isVisible() && juce::Time::getMillisecondCounter() > statusBarUntil)
+        statusBar.setVisible (false);
     auto& t = engine.getTelemetry();
 
     UiFrame f;
@@ -575,11 +595,12 @@ void MainComponent::confirmNewProject()
         project.newProject();
         setStatus ("New project - all lanes, pattern and settings cleared");
     };
+    if (project.hasUnsavedChanges()) { project.saveChangesThen ("starting a new project", doNew); return; }
     if (! hasWork) { doNew(); return; }
 
     juce::Component::SafePointer<MainComponent> safe (this);
     juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::QuestionIcon, "New Project",
-        "Start a new project? Samples, the pattern and all settings are cleared.\nSave first (Ctrl+S) if you want to keep this one.",
+        "Start a new project? Samples, the pattern and all settings are cleared.\nThis one is saved.",
         "New Project", "Cancel", nullptr,
         juce::ModalCallbackFunction::create ([safe, doNew] (int ok) { if (ok == 1 && safe != nullptr) doNew(); }));
 }

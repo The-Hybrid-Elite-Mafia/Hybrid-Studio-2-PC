@@ -184,9 +184,9 @@ protected:
     }
 
 private:
-    std::atomic<float>* pBDet = nullptr; std::atomic<float>* pBRed = nullptr; std::atomic<float>* pBLen = nullptr; std::atomic<float>* pBListen = nullptr;
-    std::atomic<float>* pMDet = nullptr; std::atomic<float>* pMRed = nullptr; std::atomic<float>* pMLen = nullptr; std::atomic<float>* pMListen = nullptr;
-    std::atomic<float>* pLow = nullptr;  std::atomic<float>* pHigh = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pBDet = nullptr; SmoothParam* pBRed = nullptr; SmoothParam* pBLen = nullptr; SmoothParam* pBListen = nullptr;
+    SmoothParam* pMDet = nullptr; SmoothParam* pMRed = nullptr; SmoothParam* pMLen = nullptr; SmoothParam* pMListen = nullptr;
+    SmoothParam* pLow = nullptr;  SmoothParam* pHigh = nullptr; SmoothParam* pOut = nullptr;
     int look = 441, ringMask = 0;
     std::array<dsp::DelayLine, 2> delay;
     std::vector<float> gainRing;

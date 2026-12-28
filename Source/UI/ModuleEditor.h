@@ -170,8 +170,10 @@ public:
     ModuleWindow (ControlContext&, const ModuleInfo&, ModuleBase&, std::function<void()> onCloseRequested);
     ~ModuleWindow() override;
     void closeButtonPressed() override { if (onCloseRequested) onCloseRequested(); }
+    bool keyPressed (const juce::KeyPress& k) override { return shortcuts != nullptr && shortcuts (k); }
     ModuleEditor& getEditor() noexcept { return *editor; }
 private:
+    std::function<bool (const juce::KeyPress&)> shortcuts;
     std::function<void()> onCloseRequested;
     ModuleEditor* editor = nullptr;
     // GPU compositing, same as the main window: each frame (plate + every overlay) is presented

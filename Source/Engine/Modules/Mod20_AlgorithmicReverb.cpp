@@ -23,6 +23,7 @@ class AlgorithmicReverb final : public ModuleBase
 public:
     static constexpr int kLines = 8;
     static constexpr double kMaxLineSeconds = 0.20, kMaxPredelay = 0.25;
+    static constexpr double kPlateDampScale = 4.0;
 
     /** Display: curve 0 = theoretical level (dB) at fraction t of the view window;
         curve 1 = the window length in seconds. */
@@ -50,6 +51,9 @@ protected:
         for (auto& ch : diffusers) for (auto& d : ch) d.prepare ((int) std::ceil (0.03 * fs) + 8);
         for (auto& p : pre) p.prepare ((int) std::ceil ((kMaxPredelay + 0.12) * fs) + 8);
         for (auto& s : lenSmooth) s.setup (fs, 200.0f);
+        preGlide.setup (fs, 15.0f);
+        for (auto& g : erGlide) g.setup (fs, 15.0f);
+        for (auto& ch : diffGlide) for (auto& g : ch) g.setup (fs, 15.0f);
     }
 
     void reset() noexcept override
@@ -59,6 +63,7 @@ protected:
         for (auto& p : pre) p.reset();
         damp.fill (0.0f);
         modPhase = 0.0;
+        snapGlides = true;
         const auto& base = baseLengths();
         for (int i = 0; i < kLines; ++i) lenSmooth[(size_t) i].snap ((float) (base[(size_t) i] * sizeScale() * 0.001 * sampleRate));
     }
@@ -72,9 +77,11 @@ protected:
         const float diffG = (algo == 2 ? 0.85f : 0.75f) * pDiff->load() * 0.01f;
         const float modDepth = pModDepth->load() * 0.01f * 0.001f * (float) sampleRate;    // up to 1 ms
         const double modInc = pModRate->load() / sampleRate;
-        const double dampHz = 20000.0 * std::pow (1500.0 / 20000.0, (double) pDamp->load() * 0.01);
+        // The loss is taken once per trip round a delay line. PLATE lines are about a third as long as HALL's, so
+        // the same filter would make it the darkest; its corner sits higher so the plate stays bright.
+        const double dampHz = (algo == 2 ? kPlateDampScale : 1.0) * 20000.0 * std::pow (1500.0 / 20000.0, (double) pDamp->load() * 0.01);
         const float dampA = (float) (1.0 - std::exp (-juce::MathConstants<double>::twoPi * juce::jmin (dampHz, sampleRate * 0.45) / sampleRate));
-        const int preSamples = (int) std::lround (juce::jlimit (0.0, kMaxPredelay, pPredelay->load() * 0.001) * sampleRate);
+        const int preSamples = (int) std::lround (juce::jlimit (0.0, kMaxPredelay, pPredelay->target() * 0.001) * sampleRate);
         const bool solo = pSolo->load() > 0.5f;
         const float mix = solo ? 1.0f : pMix->load() * 0.01f, outGain = dsp::dbToGain (pOut->load());
 
@@ -94,27 +101,38 @@ protected:
             gains[(size_t) k] = (float) std::pow (10.0, -3.0 * lenSec / rt60);
         }
 
+        // delay times: whole samples when still, sliding while SIZE / PREDELAY move (a new algorithm just switches)
+        const bool snapNow = snapGlides || algo != lastAlgo;
+        snapGlides = false; lastAlgo = algo;
+        auto aim = [snapNow] (dsp::GlideDelay& g, int samples) { if (snapNow) g.snap (samples); else g.setTarget (samples); };
+        aim (preGlide, preSamples);
+        for (int e = 0; e < erCount; ++e)
+            aim (erGlide[(size_t) e], juce::jmin (preSamples + (int) (er[e].ms * (float) scale * 0.001f * (float) sampleRate), pre[0].size - 4));
+        for (int c = 0; c < 2; ++c)
+            for (int d = 0; d < 4; ++d)
+            {
+                const int len = juce::jmax (1, (int) (diffMs[d] * (float) scale * (c == 0 ? 1.0f : 1.07f) * 0.001f * (float) sampleRate));
+                aim (diffGlide[(size_t) c][(size_t) d], juce::jmin (len - 1, diffusers[(size_t) c][(size_t) d].size - 4));
+            }
+
         for (int i = 0; i < n; ++i)
         {
             pre[0].push (L[i]);
             pre[1].push (R[i]);
-            float in[2] = { pre[0].tap (preSamples), pre[1].tap (preSamples) };
+            preGlide.advance();
+            float in[2] = { preGlide.readOnly (pre[0]), preGlide.readOnly (pre[1]) };
 
             // early reflections (from the predelayed input)
             float erOut[2] = { 0.0f, 0.0f };
             for (int e = 0; e < erCount; ++e)
-            {
-                const int d = preSamples + (int) (er[e].ms * (float) scale * 0.001f * (float) sampleRate);
-                erOut[er[e].side] += pre[(size_t) er[e].side].tap (juce::jmin (d, pre[0].size - 4)) * er[e].gain;
-            }
+                erOut[er[e].side] += erGlide[(size_t) e].read (pre[(size_t) er[e].side]) * er[e].gain;
 
             // input diffusion
             for (int c = 0; c < 2; ++c)
                 for (int d = 0; d < 4; ++d)
                 {
-                    const int len = juce::jmax (1, (int) (diffMs[d] * (float) scale * (c == 0 ? 1.0f : 1.07f) * 0.001f * (float) sampleRate));
                     auto& line = diffusers[(size_t) c][(size_t) d];
-                    const float delayed = line.tap (juce::jmin (len - 1, line.size - 4));
+                    const float delayed = diffGlide[(size_t) c][(size_t) d].read (line);
                     const float v = in[c] + diffG * delayed;
                     line.push (v);
                     in[c] = delayed - diffG * v;
@@ -149,6 +167,12 @@ protected:
     }
 
 private:
+    dsp::GlideDelay preGlide;
+    std::array<dsp::GlideDelay, 6> erGlide;
+    std::array<std::array<dsp::GlideDelay, 4>, 2> diffGlide;
+    bool snapGlides = true;
+    int lastAlgo = -1;
+
     static void hadamard (std::array<float, kLines>& v) noexcept
     {
         for (int h = 1; h < kLines; h <<= 1)
@@ -173,10 +197,10 @@ private:
     }
     double sizeScale() const noexcept { return 0.5 * std::pow (4.0, (double) pSize->load() * 0.01); }   // 0.5x .. 2x
 
-    std::atomic<float>* pAlgo = nullptr; std::atomic<float>* pSolo = nullptr; std::atomic<float>* pSize = nullptr;
-    std::atomic<float>* pDecay = nullptr; std::atomic<float>* pPredelay = nullptr; std::atomic<float>* pDiff = nullptr;
-    std::atomic<float>* pModDepth = nullptr; std::atomic<float>* pModRate = nullptr; std::atomic<float>* pDamp = nullptr;
-    std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pAlgo = nullptr; SmoothParam* pSolo = nullptr; SmoothParam* pSize = nullptr;
+    SmoothParam* pDecay = nullptr; SmoothParam* pPredelay = nullptr; SmoothParam* pDiff = nullptr;
+    SmoothParam* pModDepth = nullptr; SmoothParam* pModRate = nullptr; SmoothParam* pDamp = nullptr;
+    SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr;
 
     std::array<dsp::DelayLine, kLines> lines;
     std::array<std::array<dsp::DelayLine, 4>, 2> diffusers;

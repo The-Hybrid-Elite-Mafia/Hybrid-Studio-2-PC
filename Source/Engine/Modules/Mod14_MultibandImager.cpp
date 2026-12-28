@@ -116,8 +116,8 @@ private:
     struct Chan { dsp::LR4 split2, split1, split3; dsp::LR4Allpass ap1, ap3; };
     struct Band
     {
-        std::atomic<float>* width = nullptr; std::atomic<float>* output = nullptr;
-        std::atomic<float>* on = nullptr; std::atomic<float>* solo = nullptr;
+        SmoothParam* width = nullptr; SmoothParam* output = nullptr;
+        SmoothParam* on = nullptr; SmoothParam* solo = nullptr;
         juce::SmoothedValue<float> w, g;
     };
 
@@ -144,9 +144,9 @@ private:
         c.split3.split (c.ap1.process (hi), out[2], out[3]);
     }
 
-    std::array<std::atomic<float>*, 3> pX {};
+    std::array<SmoothParam*, 3> pX {};
     std::array<Band, kBands> band;
-    std::atomic<float>* pMaster = nullptr;
+    SmoothParam* pMaster = nullptr;
     juce::SmoothedValue<float> master;
     std::array<Chan, 2> chans;
     std::array<float, 3> cached { -1.0f, -1.0f, -1.0f };

@@ -133,11 +133,11 @@ private:
         return (float) (juce::jlimit (0.001, kMaxSeconds, secs) * sampleRate);
     }
 
-    std::atomic<float>* pTime = nullptr; std::atomic<float>* pFeedback = nullptr; std::atomic<float>* pWow = nullptr;
-    std::atomic<float>* pFlutter = nullptr; std::atomic<float>* pDrive = nullptr; std::atomic<float>* pLowCut = nullptr;
-    std::atomic<float>* pHighCut = nullptr; std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr;
-    std::atomic<float>* pSync = nullptr; std::atomic<float>* pTempo = nullptr; std::atomic<float>* pLowOn = nullptr;
-    std::atomic<float>* pHighOn = nullptr;
+    SmoothParam* pTime = nullptr; SmoothParam* pFeedback = nullptr; SmoothParam* pWow = nullptr;
+    SmoothParam* pFlutter = nullptr; SmoothParam* pDrive = nullptr; SmoothParam* pLowCut = nullptr;
+    SmoothParam* pHighCut = nullptr; SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr;
+    SmoothParam* pSync = nullptr; SmoothParam* pTempo = nullptr; SmoothParam* pLowOn = nullptr;
+    SmoothParam* pHighOn = nullptr;
     juce::RangedAudioParameter* tempoParam = nullptr;
     juce::RangedAudioParameter* syncParam = nullptr;
 

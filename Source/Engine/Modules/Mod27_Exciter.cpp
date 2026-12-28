@@ -113,10 +113,10 @@ protected:
 private:
     struct Dc { float x1 = 0.0f, y1 = 0.0f; };
     struct Chan { dsp::LR4 s1, s2; dsp::LR4Allpass ap2; std::array<Dc, kBands> dc {}; };
-    struct Band { std::atomic<float>* amount = nullptr; std::atomic<float>* mix = nullptr; std::atomic<float>* on = nullptr; std::atomic<float>* solo = nullptr; };
+    struct Band { SmoothParam* amount = nullptr; SmoothParam* mix = nullptr; SmoothParam* on = nullptr; SmoothParam* solo = nullptr; };
     std::array<Chan, 2> chans;
     std::array<Band, kBands> band;
-    std::atomic<float>* pX1 = nullptr; std::atomic<float>* pX2 = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pX1 = nullptr; SmoothParam* pX2 = nullptr; SmoothParam* pOut = nullptr;
     juce::SmoothedValue<float> outGain;
     float dcR = 0.999f;
     std::array<float, 2> built { -1.0f, -1.0f };

@@ -77,13 +77,17 @@ void UIServices::openFiles (const juce::Array<juce::File>& files)
 
     if (p.project != juce::File())
     {
-        juce::String error;
-        const bool ok = project.loadFrom (p.project, error);
-        if (error.isNotEmpty())
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
-                                                    ok ? "Project loaded with warnings" : "Open failed", error);
-        if (ok && ! p.ignored.isEmpty())
-            status ("Opened " + p.project.getFileName() + "  (other selected files were not loaded)");
+        project.saveChangesThen ("opening " + p.project.getFileNameWithoutExtension(),
+                                 [this, file = p.project, others = ! p.ignored.isEmpty()]
+        {
+            juce::String error;
+            const bool ok = project.loadFrom (file, error);
+            if (error.isNotEmpty())
+                juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
+                                                        ok ? "Project loaded with warnings" : "Open failed", error);
+            if (ok && others)
+                status ("Opened " + file.getFileName() + "  (other selected files were not loaded)");
+        });
         return;
     }
 
@@ -683,6 +687,7 @@ TransportBar::TransportBar (UIServices& u)
         p->beginChangeGesture();
         p->setValueNotifyingHost (0.0f);
         p->endChangeGesture();
+        ui.engine.stopAuditions();   // a lane being auditioned stops too
     };
     setAccent (stop, colours::red);
     addAndMakeVisible (stop);

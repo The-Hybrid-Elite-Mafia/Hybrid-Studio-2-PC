@@ -80,7 +80,18 @@ public:
     void onStateRestored() override
     {
         if (state == nullptr) return;
-        const juce::File f (state->state.getChildWithName ("convrev_m19").getProperty ("irPath", "").toString());
+        const auto path = state->state.getChildWithName ("convrev_m19").getProperty ("irPath", "").toString();
+        const juce::File f (path);
+        if (! f.existsAsFile())   // this project uses the built-in hall (or its file is gone)
+        {
+            if (loadedPath.isNotEmpty())
+            {
+                source = builtInHall (sampleRate); sourceRate = sampleRate; sourceName = "Built-in Hall"; loadedPath = {};
+                rebuild();
+            }
+            status = path.isNotEmpty() ? "Missing: " + f.getFileName() : juce::String();
+            return;
+        }
         if (f.existsAsFile() && f.getFullPathName() != loadedPath) loadFile (f);
     }
 
@@ -119,6 +130,7 @@ protected:
         conv.prepare ((int) std::ceil (kMaxSeconds * fs / dsp::Convolver::B) + 1);
         for (auto& d : pre) d.prepare ((int) (0.26 * fs));
         for (auto& d : dryDelay) d.prepare (dsp::Convolver::B + 2);
+        preGlide.setup (fs, 15.0f);
         wetBuf.setSize (2, maxBlockSize, false, true, false);
         if (source.getNumSamples() == 0) { source = builtInHall (fs); sourceRate = fs; sourceName = "Built-in Hall"; }
         rebuild();
@@ -133,6 +145,7 @@ protected:
         for (auto& f : lowF) f.reset();
         for (auto& f : highF) f.reset();
         inPk = outPk = -120.0f;
+        preGlide.snap (preTarget());
     }
 
     void process (float* L, float* R, int n) noexcept override
@@ -144,7 +157,7 @@ protected:
         if (lowHz != lastLow)   { for (auto& f : lowF) f.setup (sampleRate, lowHz, 0.7071, dsp::Svf::Type::highpass); lastLow = lowHz; }
         if (highHz != lastHigh) { for (auto& f : highF) f.setup (sampleRate, highHz, 0.7071, dsp::Svf::Type::lowpass); lastHigh = highHz; }
         const bool lowOn = pLowOn->load() > 0.5f, highOn = pHighOn->load() > 0.5f, solo = pSolo->load() > 0.5f;
-        const int preSamples = juce::jlimit (0, (int) (0.25 * sampleRate), (int) std::lround (pPre->load() * 0.001 * sampleRate));
+        preGlide.setTarget (preTarget());
         const float mix = solo ? 1.0f : pMix->load() * 0.01f, outGain = dsp::dbToGain (pOut->load());
 
         float* wl = wetBuf.getWritePointer (0);
@@ -154,7 +167,8 @@ protected:
         {
             inMax = juce::jmax (inMax, std::abs (L[i]), std::abs (R[i]));
             pre[0].push (L[i]); pre[1].push (R[i]);
-            wl[i] = pre[0].tap (preSamples); wr[i] = pre[1].tap (preSamples);
+            preGlide.advance();
+            wl[i] = preGlide.readOnly (pre[0]); wr[i] = preGlide.readOnly (pre[1]);
         }
         conv.process (wl, wr, wl, wr, n, ir);
 
@@ -180,15 +194,21 @@ protected:
     int latencySamples() const noexcept override { return dsp::Convolver::B; }
 
 private:
+    int preTarget() const noexcept
+    {
+        return juce::jlimit (0, (int) (0.25 * sampleRate), (int) std::lround (pPre->target() * 0.001 * sampleRate));
+    }
+    dsp::GlideDelay preGlide;
+
     void rebuild()
     {
         if (source.getNumSamples() == 0) return;
         irs.publish (dsp::ConvIr::build (source, sourceRate, sampleRate, kMaxSeconds, sourceName));
     }
 
-    std::atomic<float>* pPre = nullptr; std::atomic<float>* pSize = nullptr; std::atomic<float>* pLow = nullptr;
-    std::atomic<float>* pLowOn = nullptr; std::atomic<float>* pHigh = nullptr; std::atomic<float>* pHighOn = nullptr;
-    std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr; std::atomic<float>* pSolo = nullptr;
+    SmoothParam* pPre = nullptr; SmoothParam* pSize = nullptr; SmoothParam* pLow = nullptr;
+    SmoothParam* pLowOn = nullptr; SmoothParam* pHigh = nullptr; SmoothParam* pHighOn = nullptr;
+    SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr; SmoothParam* pSolo = nullptr;
 
     juce::AudioProcessorValueTreeState* state = nullptr;
     juce::AudioFormatManager formats;

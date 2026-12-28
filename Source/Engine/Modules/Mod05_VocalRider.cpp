@@ -70,9 +70,9 @@ protected:
     }
 
 private:
-    std::atomic<float>* pSens = nullptr; std::atomic<float>* pTarget = nullptr; std::atomic<float>* pBoost = nullptr;
-    std::atomic<float>* pCut = nullptr;  std::atomic<float>* pOut = nullptr;    std::atomic<float>* pSpeed = nullptr;
-    std::atomic<float>* pFader = nullptr;
+    SmoothParam* pSens = nullptr; SmoothParam* pTarget = nullptr; SmoothParam* pBoost = nullptr;
+    SmoothParam* pCut = nullptr;  SmoothParam* pOut = nullptr;    SmoothParam* pSpeed = nullptr;
+    SmoothParam* pFader = nullptr;
     double ms = 0.0;
     float rideDb = 0.0f, gainSm = -1.0f;
 };

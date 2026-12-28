@@ -133,9 +133,9 @@ protected:
 private:
     struct Tap
     {
-        std::atomic<float>* time = nullptr; std::atomic<float>* fb = nullptr; std::atomic<float>* pan = nullptr;
-        std::atomic<float>* level = nullptr; std::atomic<float>* on = nullptr; std::atomic<float>* solo = nullptr;
-        std::atomic<float>* mute = nullptr;
+        SmoothParam* time = nullptr; SmoothParam* fb = nullptr; SmoothParam* pan = nullptr;
+        SmoothParam* level = nullptr; SmoothParam* on = nullptr; SmoothParam* solo = nullptr;
+        SmoothParam* mute = nullptr;
         dsp::DelayLine line;
         dsp::Smoother timeSmooth;
         std::array<dsp::Smoother, 2> gainSmooth;
@@ -160,9 +160,9 @@ private:
     }
 
     std::array<Tap, kTaps> taps;
-    std::atomic<float>* pLowCut = nullptr; std::atomic<float>* pLowOn = nullptr; std::atomic<float>* pHighCut = nullptr;
-    std::atomic<float>* pHighOn = nullptr; std::atomic<float>* pSync = nullptr; std::atomic<float>* pTempo = nullptr;
-    std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pLowCut = nullptr; SmoothParam* pLowOn = nullptr; SmoothParam* pHighCut = nullptr;
+    SmoothParam* pHighOn = nullptr; SmoothParam* pSync = nullptr; SmoothParam* pTempo = nullptr;
+    SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr;
     std::array<dsp::Svf, 2> lowCut, highCut;
     float lastLow = -1.0f, lastHigh = -1.0f;
 };

@@ -335,7 +335,7 @@ private:
         telemetry.state[3].store (-1.0f);   telemetry.state[4].store (-200.0f); telemetry.state[5].store (-1.0f);
     }
 
-    std::atomic<float>* pView = nullptr; std::atomic<float>* pHold = nullptr; std::atomic<float>* pPause = nullptr;
+    SmoothParam* pView = nullptr; SmoothParam* pHold = nullptr; SmoothParam* pPause = nullptr;
     std::atomic<bool> resetRequested { false };
 
     std::array<Biquad, 2> shelf, rlb;

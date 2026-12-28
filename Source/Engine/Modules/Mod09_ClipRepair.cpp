@@ -74,7 +74,7 @@ protected:
 
                 if (ch.pending && pos >= ch.pendEnd + 2)
                 {
-                    rebuild (ch, precise, amount);
+                    rebuildFlatTops (ch, precise, amount);
                     ch.pending = false;
                 }
 
@@ -96,7 +96,7 @@ private:
         std::array<float, kSize> x {}, y {};
         bool inRun = false, pending = false;
         juce::int64 runStart = 0, pendStart = 0, pendEnd = 0;
-        int sign = 1, pendSign = 1;
+        int sign = 1, pendSign = 1, pendMaxLen = 64;
     };
 
     void endRun (Channel& ch, juce::int64 end, int maxLen) noexcept
@@ -105,16 +105,33 @@ private:
         if (len < 2) return;                       // a single sample at the threshold is just a peak
         events += 1.0;
         ledSamples = (int) (0.3 * sampleRate);
-        if (len > maxLen || ch.pending) return;
+        if (ch.pending) return;
         ch.pending = true;
-        ch.pendStart = ch.runStart; ch.pendEnd = end; ch.pendSign = ch.sign;
+        ch.pendStart = ch.runStart; ch.pendEnd = end; ch.pendSign = ch.sign; ch.pendMaxLen = maxLen;
+    }
+
+    /** Only the flat top is broken. With THRESHOLD set well under it, the run also holds good samples on the
+        way up and down: those are left alone, and only the parts within 0.35 dB of the run's peak are redrawn. */
+    void rebuildFlatTops (Channel& ch, bool precise, float amount) noexcept
+    {
+        float top = 0.0f;
+        for (auto p = ch.pendStart; p < ch.pendEnd; ++p) top = juce::jmax (top, std::abs (xAt (ch, p)));
+        const float flat = top * 0.96f;
+        for (auto p = ch.pendStart; p < ch.pendEnd;)
+        {
+            if (std::abs (xAt (ch, p)) < flat) { ++p; continue; }
+            auto q = p;
+            while (q < ch.pendEnd && std::abs (xAt (ch, q)) >= flat) ++q;
+            if (q - p >= 2 && q - p <= ch.pendMaxLen) rebuild (ch, p, q, precise, amount);
+            p = q;
+        }
     }
 
     float xAt (const Channel& ch, juce::int64 p) const noexcept { return ch.x[(size_t) (p & kMask)]; }
 
-    void rebuild (Channel& ch, bool precise, float amount) noexcept
+    /** Redraws samples s .. e-1 from their neighbours. */
+    void rebuild (Channel& ch, juce::int64 s, juce::int64 e, bool precise, float amount) noexcept
     {
-        const juce::int64 s = ch.pendStart, e = ch.pendEnd;
         const int len = (int) (e - s);
         double coef[4] {};
         if (precise)
@@ -178,8 +195,8 @@ private:
         ch.y[i] = orig + (target - orig) * amount;
     }
 
-    std::atomic<float>* pThr = nullptr; std::atomic<float>* pLen = nullptr; std::atomic<float>* pAmt = nullptr;
-    std::atomic<float>* pOut = nullptr; std::atomic<float>* pAlgo = nullptr; std::atomic<float>* pListen = nullptr;
+    SmoothParam* pThr = nullptr; SmoothParam* pLen = nullptr; SmoothParam* pAmt = nullptr;
+    SmoothParam* pOut = nullptr; SmoothParam* pAlgo = nullptr; SmoothParam* pListen = nullptr;
     std::array<Channel, 2> chans;
     juce::int64 pos = 0;
     double events = 0.0, repaired = 0.0;

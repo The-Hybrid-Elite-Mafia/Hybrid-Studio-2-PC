@@ -66,8 +66,8 @@ protected:
     }
 
 private:
-    std::atomic<float>* pAttack = nullptr; std::atomic<float>* pSustain = nullptr; std::atomic<float>* pAttTime = nullptr;
-    std::atomic<float>* pRecovery = nullptr; std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pAttack = nullptr; SmoothParam* pSustain = nullptr; SmoothParam* pAttTime = nullptr;
+    SmoothParam* pRecovery = nullptr; SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr;
     float eF = 0.0f, eA = 0.0f, eR = 0.0f, gSmooth = 0.0f;
 };
 }

@@ -2,6 +2,7 @@
 
 #include "ModuleSpec.h"
 #include "DspUtil.h"
+#include "../SmoothParam.h"
 #include "../Telemetry.h"
 #include <array>
 #include <atomic>
@@ -32,6 +33,8 @@ struct ModuleTelemetry
 
     The base owns everything common so each module only writes its DSP:
       - bypass with a 5 ms crossfade against a latency-compensated dry signal
+      - knobs that glide instead of stepping once per block (see SmoothParam.h): process() is
+        called in short slices while a knob moves and once per block, with exact values, otherwise
       - input/output peak metering
       - a 4-channel lock-free FIFO (in L/R, out L/R) for the editor's displays,
         written only while an editor is listening
@@ -50,11 +53,15 @@ public:
     bool bindParams (const ModuleInfo& info, juce::AudioProcessorValueTreeState& apvts)
     {
         bool ok = true;
-        auto get = [&] (const char* local) -> std::atomic<float>*
+        auto get = [&] (const char* local) -> SmoothParam*
         {
+            static std::atomic<float> dummy { 0.0f };
             auto* p = apvts.getRawParameterValue (info.paramId (local));
-            if (p == nullptr) { ok = false; jassertfalse; static std::atomic<float> dummy { 0.0f }; return &dummy; }
-            return p;
+            if (p == nullptr) { ok = false; jassertfalse; return smoothed.add (&dummy, false, 0.0f, 1.0f); }
+            const auto* ranged = apvts.getParameter (info.paramId (local));
+            const auto& range = ranged->getNormalisableRange();
+            const bool isKnob = dynamic_cast<const juce::AudioParameterFloat*> (ranged) != nullptr;
+            return smoothed.add (p, isKnob, range.start, range.end);
         };
         bypassParam = apvts.getRawParameterValue (info.paramId ("bypass"));
         bind (get);
@@ -106,6 +113,7 @@ public:
         auxFifo.reset();
         if (auxChannels > 0)
             auxBuf.setSize (auxChannels, kFifoSize, false, true, false);
+        smoothed.prepare (fs);
         prepare (fs, maxBlock);
         wet = (bypassParam != nullptr && bypassParam->load() > 0.5f) ? 0.0f : 1.0f;
         reset();
@@ -115,6 +123,7 @@ public:
     {
         dryDelayL.reset();
         dryDelayR.reset();
+        smoothed.snap();
         reset();
     }
 
@@ -151,9 +160,12 @@ public:
         else
         {
             if (wet <= 0.0f)
+            {
+                smoothed.snap();
                 reset();   // re-entering from full bypass: start from clean state (allocation-free)
+            }
 
-            process (left, right, n);
+            smoothed.run (n, [&] (int pos, int len) { sliceStart = pos; process (left + pos, right + pos, len); });
 
             if (wet < target || wet > target || wet < 1.0f)
             {
@@ -220,7 +232,7 @@ public:
     void setRackTaps (const RackTaps* t) noexcept { rackTaps = t; }
 
 protected:
-    using Getter = std::function<std::atomic<float>* (const char*)>;
+    using Getter = std::function<SmoothParam* (const char*)>;
     virtual void bindState (juce::AudioProcessorValueTreeState&, const ModuleInfo&) {}
 
     /** Derived constructors call this to request aux display channels. */
@@ -253,9 +265,11 @@ protected:
     int maxBlock = 512;
     bool offlineRender = false;
     const RackTaps* rackTaps = nullptr;
+    int sliceStart = 0;       // offset of the current process() call inside the block (index into rackTaps)
 
 private:
     std::atomic<float>* bypassParam = nullptr;
+    SmoothParamSet smoothed;       // every other parameter, gliding while its knob moves
     juce::AudioBuffer<float> dry;
     dsp::DelayLine dryDelayL, dryDelayR;
     float wet = 1.0f, fadeStep = 0.01f;

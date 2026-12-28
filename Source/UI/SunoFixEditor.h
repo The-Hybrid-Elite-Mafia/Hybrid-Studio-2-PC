@@ -142,8 +142,10 @@ public:
     SunoFixWindow (ControlContext&, SunoFixController&, std::function<void()> onCloseRequested);
     ~SunoFixWindow() override;
     void closeButtonPressed() override { if (onCloseRequested) onCloseRequested(); }
+    bool keyPressed (const juce::KeyPress& k) override { return shortcuts != nullptr && shortcuts (k); }
     SunoFixEditor& getEditor() noexcept { return *editor; }
 private:
+    std::function<bool (const juce::KeyPress&)> shortcuts;
     std::function<void()> onCloseRequested;
     SunoFixEditor* editor = nullptr;
     juce::OpenGLContext openGL;

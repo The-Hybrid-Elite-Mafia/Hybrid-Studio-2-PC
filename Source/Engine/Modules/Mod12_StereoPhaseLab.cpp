@@ -81,9 +81,9 @@ private:
         else      { balL.setTargetValue (gl); balR.setTargetValue (gr); }
     }
 
-    std::atomic<float>* pWidth = nullptr; std::atomic<float>* pMonoFreq = nullptr; std::atomic<float>* pBal = nullptr;
-    std::atomic<float>* pOut = nullptr; std::atomic<float>* pMonoBassOn = nullptr; std::atomic<float>* pMono = nullptr;
-    std::atomic<float>* pInvL = nullptr; std::atomic<float>* pInvR = nullptr; std::atomic<float>* pSwap = nullptr;
+    SmoothParam* pWidth = nullptr; SmoothParam* pMonoFreq = nullptr; SmoothParam* pBal = nullptr;
+    SmoothParam* pOut = nullptr; SmoothParam* pMonoBassOn = nullptr; SmoothParam* pMono = nullptr;
+    SmoothParam* pInvL = nullptr; SmoothParam* pInvR = nullptr; SmoothParam* pSwap = nullptr;
     juce::SmoothedValue<float> width, balL, balR, out;
     dsp::LR4 sideSplit;
     float builtFreq = -1.0f;

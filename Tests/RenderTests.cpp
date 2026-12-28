@@ -22,7 +22,7 @@ public:
 
         HybridEngine engine;
         engine.prepareToPlay (48000.0, 512);
-        ControlContext ctx { engine, {} };
+        ControlContext ctx { engine, {}, {} };
 
         for (const auto& info : moduleRegistry())
         {

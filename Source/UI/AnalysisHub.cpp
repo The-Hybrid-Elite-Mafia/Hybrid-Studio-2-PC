@@ -9,23 +9,31 @@ struct AnalysisHub::FftJob final : public juce::ThreadPoolJob
         window.resize ((size_t) kFftSize);
         juce::dsp::WindowingFunction<float>::fillWindowingTables (window.data(), (size_t) kFftSize,
                                                                   juce::dsp::WindowingFunction<float>::hann, false);
-        input.resize ((size_t) kFftSize);
+        for (auto& in : input) in.resize ((size_t) kFftSize);
         work.resize ((size_t) kFftSize * 2);
+        power.resize ((size_t) kNumBins);
     }
 
     JobStatus runJob() override
     {
-        std::fill (work.begin(), work.end(), 0.0f);
-        for (int i = 0; i < kFftSize; ++i)
-            work[(size_t) i] = input[(size_t) i] * window[(size_t) i];
-
-        fft.performFrequencyOnlyForwardTransform (work.data(), true);
+        // left and right are measured apart and their power averaged: a sum of the two would hide
+        // everything that is out of phase between the speakers
+        std::fill (power.begin(), power.end(), 0.0f);
+        for (const auto& in : input)
+        {
+            std::fill (work.begin(), work.end(), 0.0f);
+            for (int i = 0; i < kFftSize; ++i)
+                work[(size_t) i] = in[(size_t) i] * window[(size_t) i];
+            fft.performFrequencyOnlyForwardTransform (work.data(), true);
+            for (int b = 0; b < kNumBins; ++b)
+                power[(size_t) b] += 0.5f * work[(size_t) b] * work[(size_t) b];
+        }
 
         const float norm = 2.0f / ((float) kFftSize * 0.5f); // Hann coherent gain 0.5
         {
             std::lock_guard<std::mutex> lock (hub.spectrumLock);
             for (int b = 0; b < kNumBins; ++b)
-                hub.spectrumOut[(size_t) b] = juce::Decibels::gainToDecibels (work[(size_t) b] * norm, -120.0f);
+                hub.spectrumOut[(size_t) b] = juce::Decibels::gainToDecibels (std::sqrt (power[(size_t) b]) * norm, -120.0f);
         }
         hub.spectrumReady.store (true);
         return jobHasFinished;
@@ -33,7 +41,8 @@ struct AnalysisHub::FftJob final : public juce::ThreadPoolJob
 
     AnalysisHub& hub;
     juce::dsp::FFT fft { kFftOrder };
-    std::vector<float> window, input, work;
+    std::vector<float> window, work, power;
+    std::array<std::vector<float>, 2> input;
 };
 
 AnalysisHub::AnalysisHub (HybridEngine& e) : engine (e)
@@ -76,9 +85,9 @@ bool AnalysisHub::update()
         histR[(size_t) histWrite] = r;
         histWrite = (histWrite + 1) % kHistory;
 
-        const float m = 0.5f * (l + r);
-        columnMin = juce::jmin (columnMin, m);
-        columnMax = juce::jmax (columnMax, m);
+        // the taller of the two sides, so sound that is out of phase between them still shows
+        columnMin = juce::jmin (columnMin, l, r);
+        columnMax = juce::jmax (columnMax, l, r);
         if (++columnFill >= kSamplesPerColumn)
         {
             waveColumns[(size_t) waveWrite] = { columnMin, columnMax };
@@ -105,7 +114,8 @@ bool AnalysisHub::update()
         for (int i = 0; i < kFftSize; ++i)
         {
             const int idx = (start + i) % kHistory;
-            job->input[(size_t) i] = 0.5f * (histL[(size_t) idx] + histR[(size_t) idx]);
+            job->input[0][(size_t) i] = histL[(size_t) idx];
+            job->input[1][(size_t) i] = histR[(size_t) idx];
         }
         pool.addJob (job.get(), false);
     }

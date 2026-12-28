@@ -109,6 +109,8 @@ public:
         for (auto& o : outBlock) o.assign ((size_t) B, 0.0f);
         acc.assign ((size_t) K, {});
         gains.assign ((size_t) maxParts, 1.0f);
+        prevGains.assign ((size_t) maxParts, 1.0f);
+        fadeOut.assign ((size_t) N * 2, 0.0f);
         reset();
     }
 
@@ -118,6 +120,7 @@ public:
         for (auto& h : history) std::fill (h.begin(), h.end(), 0.0f);
         for (auto& o : outBlock) std::fill (o.begin(), o.end(), 0.0f);
         fill = 0; head = 0;
+        gainsKnown = false;
     }
 
     /** usedFraction 0..1 of the IR length; the last fadeFraction of what is used is faded out. */
@@ -155,6 +158,7 @@ private:
     void block (const ConvIr* ir) noexcept
     {
         head = (head + maxParts - 1) % maxParts;          // newest spectrum goes to slot `head`
+        const bool changed = gainsKnown && (used != prevUsed || ! std::equal (gains.begin(), gains.begin() + used, prevGains.begin()));
         for (int c = 0; c < 2; ++c)
         {
             auto& h = history[(size_t) c];
@@ -166,23 +170,43 @@ private:
             for (int b = 0; b < K; ++b) X[b] = { w[(size_t) (2 * b)], w[(size_t) (2 * b + 1)] };
             std::copy (h.begin() + B, h.end(), h.begin());   // slide: newest block becomes the old half
 
-            std::fill (acc.begin(), acc.end(), std::complex<float> {});
-            if (ir != nullptr && ir->partitions > 0)
+            render (ir, c, gains, used, w);
+            auto& out = outBlock[(size_t) c];
+            for (int i = 0; i < B; ++i) out[(size_t) i] = w[(size_t) (B + i)];   // overlap-save: keep the last B
+            if (changed)
             {
-                const int parts = juce::jmin (used, ir->partitions, maxParts);
-                const auto& H = ir->spectra[(size_t) c];
-                for (int p = 0; p < parts; ++p)
+                // the length moved since the last partition: fade from the old tail into the new one
+                render (ir, c, prevGains, prevUsed, fadeOut);
+                for (int i = 0; i < B; ++i)
                 {
-                    const auto* Xp = fdl[(size_t) c].data() + (size_t) ((head + p) % maxParts) * K;
-                    const auto* Hp = H.data() + (size_t) p * K;
-                    const float g = gains[(size_t) p];
-                    for (int b = 0; b < K; ++b) acc[(size_t) b] += Xp[b] * Hp[b] * g;
+                    const float t = (float) (i + 1) / (float) B;
+                    out[(size_t) i] = fadeOut[(size_t) (B + i)] + (out[(size_t) i] - fadeOut[(size_t) (B + i)]) * t;
                 }
             }
-            for (int b = 0; b < K; ++b) { w[(size_t) (2 * b)] = acc[(size_t) b].real(); w[(size_t) (2 * b + 1)] = acc[(size_t) b].imag(); }
-            fft.performRealOnlyInverseTransform (w.data());
-            for (int i = 0; i < B; ++i) outBlock[(size_t) c][(size_t) i] = w[(size_t) (B + i)];   // overlap-save: keep the last B
         }
+        std::copy (gains.begin(), gains.end(), prevGains.begin());
+        prevUsed = used;
+        gainsKnown = true;
+    }
+
+    /** Sums partitions x history for one channel and transforms back into w. */
+    void render (const ConvIr* ir, int c, const std::vector<float>& partGains, int usedParts, std::vector<float>& w) noexcept
+    {
+        std::fill (acc.begin(), acc.end(), std::complex<float> {});
+        if (ir != nullptr && ir->partitions > 0)
+        {
+            const int parts = juce::jmin (usedParts, ir->partitions, maxParts);
+            const auto& H = ir->spectra[(size_t) c];
+            for (int p = 0; p < parts; ++p)
+            {
+                const auto* Xp = fdl[(size_t) c].data() + (size_t) ((head + p) % maxParts) * K;
+                const auto* Hp = H.data() + (size_t) p * K;
+                const float g = partGains[(size_t) p];
+                for (int b = 0; b < K; ++b) acc[(size_t) b] += Xp[b] * Hp[b] * g;
+            }
+        }
+        for (int b = 0; b < K; ++b) { w[(size_t) (2 * b)] = acc[(size_t) b].real(); w[(size_t) (2 * b + 1)] = acc[(size_t) b].imag(); }
+        fft.performRealOnlyInverseTransform (w.data());
     }
 
     juce::dsp::FFT fft { 10 };
@@ -190,6 +214,8 @@ private:
     std::array<std::vector<std::complex<float>>, 2> fdl;
     std::array<std::vector<float>, 2> work, history, outBlock;
     std::vector<std::complex<float>> acc;
-    std::vector<float> gains;
+    std::vector<float> gains, prevGains, fadeOut;
+    int prevUsed = 1;
+    bool gainsKnown = false;
 };
 } // namespace hem::dsp

@@ -2218,7 +2218,7 @@ ModuleWindow::~ModuleWindow() = default;
 #else
 ModuleWindow::ModuleWindow (ControlContext& c, const ModuleInfo& info, ModuleBase& m, std::function<void()> onClose)
     : juce::DocumentWindow (juce::String ("HEM  |  ") + info.name, juce::Colours::black, juce::DocumentWindow::closeButton, true),
-      onCloseRequested (std::move (onClose))
+      shortcuts (c.shortcuts), onCloseRequested (std::move (onClose))
 {
     setUsingNativeTitleBar (true);
     editor = new ModuleEditor (c, info, m, [this] { if (onCloseRequested) onCloseRequested(); });

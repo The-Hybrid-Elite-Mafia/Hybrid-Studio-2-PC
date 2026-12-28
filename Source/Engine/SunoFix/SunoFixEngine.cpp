@@ -342,14 +342,12 @@ void SunoFixEngine::processFrames (bool capture) noexcept
         if (! L.specOn || ! L.powerValid)
             continue;
 
-        int count = 0;
         for (int j = 0; j < kLanes; ++j)
-            if (j != i && lanes[(size_t) j]->powerValid)
-                others[(size_t) count++] = lanes[(size_t) j]->power.data();
+            others[(size_t) j] = j != i && lanes[(size_t) j]->powerValid ? lanes[(size_t) j]->power.data() : nullptr;
 
         SpectralModel::Amounts a;
         a.shimmer = L.amt[shimmer]; a.reverb = L.amt[reverb]; a.bleed = L.amt[bleed]; a.fizz = L.amt[fizz]; a.mud = L.amt[mud];
-        L.model.computeGains (L.power.data(), a, { others.data(), count }, capture && a.fizz > 0.0f, L.gain.data());
+        L.model.computeGains (L.power.data(), a, { others.data(), kLanes }, capture && a.fizz > 0.0f, L.gain.data());
         telemetry[(size_t) i].profile.store (L.model.hasNoiseProfile(), std::memory_order_relaxed);
 
         double eIn = 0.0, eOut = 0.0;

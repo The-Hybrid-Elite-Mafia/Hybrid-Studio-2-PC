@@ -100,8 +100,8 @@ private:
                 ch[(size_t) s].setup (sampleRate, cut, qs[s], dsp::Svf::Type::highpass);
     }
 
-    std::atomic<float>* pCut = nullptr; std::atomic<float>* pDc = nullptr;
-    std::atomic<float>* pHpf = nullptr; std::atomic<float>* pSlope = nullptr;
+    SmoothParam* pCut = nullptr; SmoothParam* pDc = nullptr;
+    SmoothParam* pHpf = nullptr; SmoothParam* pSlope = nullptr;
     std::array<std::array<dsp::Svf, 4>, 2> sections;
     std::array<float, 2> x1 {}, y1 {}, op1x {}, op1y {};
     float dcR = 0.999f, opA = 0.999f, meanCoeff = 0.999f, meanIn = 0.0f, meanOut = 0.0f, builtCut = -1.0f;

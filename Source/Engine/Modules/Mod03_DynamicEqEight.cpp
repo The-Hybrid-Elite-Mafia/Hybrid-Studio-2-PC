@@ -155,10 +155,10 @@ protected:
 private:
     struct Params
     {
-        std::atomic<float>* freq = nullptr; std::atomic<float>* gain = nullptr; std::atomic<float>* q = nullptr;
-        std::atomic<float>* on = nullptr;   std::atomic<float>* type = nullptr; std::atomic<float>* thr = nullptr;
-        std::atomic<float>* range = nullptr; std::atomic<float>* att = nullptr; std::atomic<float>* rel = nullptr;
-        std::atomic<float>* dyn = nullptr;  std::atomic<float>* mode = nullptr;
+        SmoothParam* freq = nullptr; SmoothParam* gain = nullptr; SmoothParam* q = nullptr;
+        SmoothParam* on = nullptr;   SmoothParam* type = nullptr; SmoothParam* thr = nullptr;
+        SmoothParam* range = nullptr; SmoothParam* att = nullptr; SmoothParam* rel = nullptr;
+        SmoothParam* dyn = nullptr;  SmoothParam* mode = nullptr;
     };
     struct State
     {
@@ -170,7 +170,7 @@ private:
     };
     std::array<Params, kBands> bands;
     std::array<State, kBands> st;
-    std::atomic<float>* pOut = nullptr;
+    SmoothParam* pOut = nullptr;
     float outSm = -1.0f;
 };
 }

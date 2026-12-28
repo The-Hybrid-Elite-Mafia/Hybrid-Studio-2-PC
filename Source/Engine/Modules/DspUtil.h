@@ -241,6 +241,35 @@ struct Smoother
     float c = 0.0f, v = 0.0f;
 };
 
+/** A delay time in whole samples that slides to a new value instead of jumping (a jump is a click).
+    Settled = the plain integer tap, bit for bit. */
+struct GlideDelay
+{
+    void setup (double fs, float stageMs) noexcept { c = msToCoeff (fs, stageMs); }
+    void snap (int samples) noexcept { target = samples; a = b = (float) samples; settled = true; }
+    void setTarget (int samples) noexcept { if (samples != target) { target = samples; settled = false; } }
+    /** Call once per sample, after the push. */
+    float read (const DelayLine& line) noexcept
+    {
+        advance();
+        return settled ? line.tap (target) : line.tapFrac (b);
+    }
+    /** For several lines sharing one time: advance() once per sample, then readOnly per line. */
+    void advance() noexcept
+    {
+        if (settled) return;
+        const float t = (float) target;
+        a = t + c * (a - t);
+        b = a + c * (b - a);
+        if (std::abs (a - t) < 1.0e-3f && std::abs (b - t) < 1.0e-3f) snap (target);
+    }
+    float readOnly (const DelayLine& line) const noexcept { return settled ? line.tap (target) : line.tapFrac (b); }
+
+    float c = 0.0f, a = 0.0f, b = 0.0f;
+    int target = 0;
+    bool settled = true;
+};
+
 /** First-order allpass with a per-sample coefficient (phaser stage). */
 struct Allpass1
 {

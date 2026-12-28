@@ -107,8 +107,20 @@ public:
             const juce::SpinLock::ScopedLockType sl (textLock);
             loaded = loadedPath;
         }
-        if (f.existsAsFile() && f.getFullPathName() != loaded)
-            loadFile (f);
+        if (f.existsAsFile())
+        {
+            if (f.getFullPathName() != loaded) loadFile (f);
+            return;
+        }
+        // this project has no reference (or it is gone): do not keep the last project's one
+        if (loaded.isNotEmpty() || f != juce::File())
+        {
+            const juce::SpinLock::ScopedLockType sl (textLock);
+            pendingLoad = juce::File();
+            unloadText = f != juce::File() ? "Missing: " + f.getFileName() : juce::String ("No reference loaded");
+            unloadRequest.store (true);
+        }
+        notify();
     }
 
     juce::String getText (int which) const override
@@ -365,6 +377,7 @@ private:
                 const juce::SpinLock::ScopedLockType sl (textLock);
                 std::swap (toLoad, pendingLoad);
             }
+            if (unloadRequest.exchange (false)) unloadReference();
             if (toLoad != juce::File())
                 loadReference (toLoad, accumulate);
 
@@ -416,6 +429,20 @@ private:
         }
         publishSpectra();
         setStatus (srcFrames > 4 ? 4 : 2, srcFrames > 4 ? "Ready - press MATCH" : "Reference loaded - capture source");
+    }
+
+    void unloadReference()
+    {
+        refPow = {}; refFrames = 0.0; refRms = 0.0;
+        updateLevelGain();
+        toPublish = new SampleData (juce::AudioBuffer<float> (2, 0), 48000.0, juce::File());
+        tryPublish();
+        {
+            const juce::SpinLock::ScopedLockType sl (textLock);
+            refText = unloadText; loadedPath = {};
+        }
+        publishSpectra();
+        setStatus (srcFrames > 4 ? 2 : 0, srcFrames > 4 ? "Load a reference" : "Idle");
     }
 
     void tryPublish()
@@ -533,9 +560,9 @@ private:
     }
 
     // params
-    std::atomic<float>* pAmount = nullptr; std::atomic<float>* pSmooth = nullptr; std::atomic<float>* pOut = nullptr;
-    std::atomic<float>* pListen = nullptr; std::atomic<float>* pCapture = nullptr;
-    std::array<std::atomic<float>*, kBands> pCurve {};
+    SmoothParam* pAmount = nullptr; SmoothParam* pSmooth = nullptr; SmoothParam* pOut = nullptr;
+    SmoothParam* pListen = nullptr; SmoothParam* pCapture = nullptr;
+    std::array<SmoothParam*, kBands> pCurve {};
     juce::AudioProcessorValueTreeState* state = nullptr;
 
     // audio thread
@@ -555,7 +582,7 @@ private:
     juce::AbstractFifo captureFifo { kCaptureSize };
     std::vector<float> captureBuf = std::vector<float> ((size_t) kCaptureSize, 0.0f);
     std::atomic<SampleData*> refPending { nullptr };
-    std::atomic<bool> isCapturing { false }, matchRequest { false };
+    std::atomic<bool> isCapturing { false }, matchRequest { false }, unloadRequest { false };
     std::atomic<float> refLevelGain { 1.0f };
     std::atomic<double> sampleRateAtomic { 48000.0 };
 
@@ -571,7 +598,7 @@ private:
     // shared text / display (SpinLock: worker <-> message thread only, never the audio thread)
     mutable juce::SpinLock textLock;
     juce::File pendingLoad;
-    juce::String refText { "No reference loaded" }, statusText { "Idle" }, loadedPath;
+    juce::String refText { "No reference loaded" }, statusText { "Idle" }, loadedPath, unloadText;
     std::array<float, kBands> srcDisplay {}, refDisplay {};
     bool srcValid = false, refValid = false;
     std::array<float, kBands> pendingCurve {};

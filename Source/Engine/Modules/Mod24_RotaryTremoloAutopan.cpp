@@ -176,10 +176,10 @@ private:
         }
     }
 
-    std::atomic<float>* pMode = nullptr; std::atomic<float>* pSync = nullptr; std::atomic<float>* pTempo = nullptr;
-    std::atomic<float>* pSpeed = nullptr; std::atomic<float>* pDepth = nullptr; std::atomic<float>* pWidth = nullptr;
-    std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr; std::atomic<float>* pRotor = nullptr;
-    std::atomic<float>* pRamp = nullptr; std::atomic<float>* pShape = nullptr;
+    SmoothParam* pMode = nullptr; SmoothParam* pSync = nullptr; SmoothParam* pTempo = nullptr;
+    SmoothParam* pSpeed = nullptr; SmoothParam* pDepth = nullptr; SmoothParam* pWidth = nullptr;
+    SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr; SmoothParam* pRotor = nullptr;
+    SmoothParam* pRamp = nullptr; SmoothParam* pShape = nullptr;
 
     std::array<dsp::LR4, 1> split;
     std::array<dsp::DelayLine, 1> hornLine, drumLine;

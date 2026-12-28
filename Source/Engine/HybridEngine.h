@@ -76,6 +76,7 @@ public:
     /** Full engine state (parameters + pattern + MIDI map). Message thread. */
     juce::ValueTree createStateTree();
     void restoreStateTree (const juce::ValueTree&);
+    void reloadPluginFiles();                           // message thread: plugins load / drop their files to match the state
 
     //==========================================================================
     juce::AudioProcessorValueTreeState& getAPVTS() noexcept { return apvts; }
@@ -96,6 +97,8 @@ public:
 
     // --- audition (message thread -> audio) ---
     void triggerLaneFromUI (int lane) noexcept;
+    /** Any thread: fades out sounds started by triggerLaneFromUI (the STOP button). */
+    void stopAuditions() noexcept { auditionStopRequest.store (true); }
 
     // --- MIDI learn (message thread) ---
     void startMidiLearn (int parameterIndex) noexcept;
@@ -174,6 +177,7 @@ private:
     void startVoice (const Event& e) noexcept;
     void fadeLaneVoices (int lane) noexcept;
     void fadeAllVoices() noexcept;
+    bool fadeAudition (int lane) noexcept;
     void renderVoices (int from, int to) noexcept;
     /** Audio thread: transport length of the song = end of the longest STEM-mode lane
         (output samples, pre-roll included); 0 when no stem is loaded. */
@@ -182,6 +186,7 @@ private:
     void restartTransport() noexcept;
     void renderStems (int numSamples) noexcept;
     void updateMasterSettings() noexcept;
+    void updateEqAndCompressor() noexcept;
     double laneRatio (int lane, const SampleData& s) const noexcept;
     static float readCatmullRom (const SampleData& s, int channel, double pos) noexcept;
 
@@ -196,13 +201,15 @@ private:
 
     std::atomic<float>* pPlay = nullptr; std::atomic<float>* pBpm = nullptr; std::atomic<float>* pSwing = nullptr;
     std::atomic<float>* pLoop = nullptr;
-    std::atomic<float>* pEqLowF = nullptr; std::atomic<float>* pEqLowG = nullptr;
-    std::atomic<float>* pEqM1F = nullptr;  std::atomic<float>* pEqM1G = nullptr; std::atomic<float>* pEqM1Q = nullptr;
-    std::atomic<float>* pEqM2F = nullptr;  std::atomic<float>* pEqM2G = nullptr; std::atomic<float>* pEqM2Q = nullptr;
-    std::atomic<float>* pEqHiF = nullptr;  std::atomic<float>* pEqHiG = nullptr; std::atomic<float>* pEqBypass = nullptr;
-    std::atomic<float>* pCompThr = nullptr; std::atomic<float>* pCompRatio = nullptr; std::atomic<float>* pCompAtk = nullptr;
-    std::atomic<float>* pCompRel = nullptr; std::atomic<float>* pCompKnee = nullptr; std::atomic<float>* pCompMakeup = nullptr;
-    std::atomic<float>* pCompMix = nullptr; std::atomic<float>* pCompBypass = nullptr;
+    // EQ and compressor knobs glide while they are turned (SmoothParam.h); the rest are read directly
+    SmoothParamSet masterSmooth;
+    SmoothParam* pEqLowF = nullptr; SmoothParam* pEqLowG = nullptr;
+    SmoothParam* pEqM1F = nullptr;  SmoothParam* pEqM1G = nullptr; SmoothParam* pEqM1Q = nullptr;
+    SmoothParam* pEqM2F = nullptr;  SmoothParam* pEqM2G = nullptr; SmoothParam* pEqM2Q = nullptr;
+    SmoothParam* pEqHiF = nullptr;  SmoothParam* pEqHiG = nullptr; std::atomic<float>* pEqBypass = nullptr;
+    SmoothParam* pCompThr = nullptr; SmoothParam* pCompRatio = nullptr; SmoothParam* pCompAtk = nullptr;
+    SmoothParam* pCompRel = nullptr; SmoothParam* pCompKnee = nullptr; SmoothParam* pCompMakeup = nullptr;
+    SmoothParam* pCompMix = nullptr; std::atomic<float>* pCompBypass = nullptr;
     std::atomic<float>* pDrive = nullptr; std::atomic<float>* pLimCeil = nullptr; std::atomic<float>* pLimRel = nullptr;
     std::atomic<float>* pLimBypass = nullptr;
     std::atomic<float>* pClipOn = nullptr; std::atomic<float>* pClipMode = nullptr; std::atomic<float>* pClipDrive = nullptr;
@@ -255,6 +262,8 @@ private:
     std::array<CcEvent, kCcFifoSize> ccEvents {};
     juce::AbstractFifo triggerFifo { kTriggerFifoSize };
     std::array<int, kTriggerFifoSize> triggerLanes {};
+    std::atomic<bool> auditionStopRequest { false };
+    bool laneGainsPrimed = false;   // audio thread
 
     // MIDI learn
     std::atomic<int> midiLearnTarget { -1 };

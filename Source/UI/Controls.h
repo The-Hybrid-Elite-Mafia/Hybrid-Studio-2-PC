@@ -42,6 +42,7 @@ struct ControlContext
 {
     HybridEngine& engine;
     LearnRegistry registry;
+    std::function<bool (const juce::KeyPress&)> shortcuts;   // the main window's keys, so Space etc. also work with a plugin window in front
 };
 
 /** Adds right-click "MIDI Learn / Clear / Reset" to any JUCE control bound to a parameter. */

@@ -119,8 +119,8 @@ private:
         return x;
     }
 
-    std::atomic<float>* pDrive = nullptr; std::atomic<float>* pBlend = nullptr; std::atomic<float>* pOut = nullptr;
-    std::atomic<float>* pType = nullptr; std::atomic<float>* pOs = nullptr; std::atomic<float>* pSolo = nullptr;
+    SmoothParam* pDrive = nullptr; SmoothParam* pBlend = nullptr; SmoothParam* pOut = nullptr;
+    SmoothParam* pType = nullptr; SmoothParam* pOs = nullptr; SmoothParam* pSolo = nullptr;
     dsp::Oversampler oversampler;
     juce::AudioBuffer<float> dryBuf;
     std::array<dsp::DelayLine, 2> dryDelay;

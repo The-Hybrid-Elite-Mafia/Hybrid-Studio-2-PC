@@ -109,14 +109,14 @@ protected:
 private:
     struct BandParams
     {
-        std::atomic<float>* freq = nullptr; std::atomic<float>* gain = nullptr; std::atomic<float>* q = nullptr;
-        std::atomic<float>* on = nullptr; std::atomic<float>* type = nullptr;
+        SmoothParam* freq = nullptr; SmoothParam* gain = nullptr; SmoothParam* q = nullptr;
+        SmoothParam* on = nullptr; SmoothParam* type = nullptr;
     };
     std::array<std::array<BandParams, kBandsPerChannel>, 2> params;
     std::array<std::array<dsp::Svf, kBandsPerChannel>, 2> filters;
     std::array<std::array<std::array<float, 4>, kBandsPerChannel>, 2> cache {};
-    std::atomic<float>* pWidth = nullptr; std::atomic<float>* pMidSolo = nullptr;
-    std::atomic<float>* pSideSolo = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pWidth = nullptr; SmoothParam* pMidSolo = nullptr;
+    SmoothParam* pSideSolo = nullptr; SmoothParam* pOut = nullptr;
     juce::SmoothedValue<float> width, out;
 };
 }

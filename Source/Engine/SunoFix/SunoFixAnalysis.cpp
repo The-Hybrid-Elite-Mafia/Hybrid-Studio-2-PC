@@ -178,11 +178,10 @@ Report Analyzer::analyse (const std::array<SampleData::Ptr, kLanes>& samples,
             for (size_t m = 0; m < M; ++m)
             {
                 if (! valid[m]) continue;
-                int count = 0;
                 for (size_t o = 0; o < M; ++o)
-                    if (o != m && valid[o]) others[(size_t) count++] = power[o].data();
+                    others[o] = o != m && valid[o] ? power[o].data() : nullptr;
                 std::array<float, kNumStages> frac {};
-                models[m].computeGains (power[m].data(), {}, { others.data(), count }, false, gains.data(), &frac);
+                models[m].computeGains (power[m].data(), {}, { others.data(), (int) M }, false, gains.data(), &frac);
                 double e = 0.0;
                 for (int k = 0; k < K; ++k) e += power[m][(size_t) k];
                 for (int s = shimmer; s <= mud; ++s) removedE[m][(size_t) s] += (double) frac[(size_t) s] * e;

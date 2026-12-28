@@ -30,7 +30,7 @@ public:
 protected:
     int latencySamples() const noexcept override
     {
-        return (int) std::lround (juce::jlimit (0.0, kMaxLookaheadMs, (double) pLook->load()) * 0.001 * sampleRate);
+        return (int) std::lround (juce::jlimit (0.0, kMaxLookaheadMs, (double) pLook->target()) * 0.001 * sampleRate);
     }
 
     void bind (const Getter& get) override
@@ -47,6 +47,7 @@ protected:
         delayR.prepare (getMaxLatency());
         keyDelayL.prepare (getMaxLatency());
         keyDelayR.prepare (getMaxLatency());
+        lookGlide.setup (sampleRate, 12.0f);
         builtHpf = builtLpf = -1.0f;
     }
 
@@ -57,6 +58,7 @@ protected:
         for (auto& f : scLp) f.reset();
         env = 0.0f; gainDb = pRange != nullptr ? pRange->load() : -60.0f;
         open = false; holdCount = 0;
+        if (pLook != nullptr) lookGlide.snap (latencySamples());
     }
 
     void process (float* L, float* R, int n) noexcept override
@@ -68,7 +70,7 @@ protected:
         const float attC = dsp::msToCoeff (fs, juce::jmax (0.01f, pAtt->load()));
         const float relC = dsp::msToCoeff (fs, pRel->load());
         const int holdSamples = (int) std::lround (pHold->load() * 0.001 * fs);
-        const int look = latencySamples();
+        lookGlide.setTarget (latencySamples());
         const float outGain = dsp::dbToGain (pOut->load());
         const bool key = pKey->load() > 0.5f;
         const float detA = dsp::msToCoeff (fs, 0.05f), detR = dsp::msToCoeff (fs, 15.0f);
@@ -113,10 +115,11 @@ protected:
 
             delayL.push (L[i]);
             delayR.push (R[i]);
-            const float dl = delayL.tap (look), dr = delayR.tap (look);
+            lookGlide.advance();
+            const float dl = lookGlide.readOnly (delayL), dr = lookGlide.readOnly (delayR);
             const float g = dsp::dbToGain (gainDb);
-            L[i] = (key ? keyDelayL.tap (look) : dl * g) * outGain;
-            R[i] = (key ? keyDelayR.tap (look) : dr * g) * outGain;
+            L[i] = (key ? lookGlide.readOnly (keyDelayL) : dl * g) * outGain;
+            R[i] = (key ? lookGlide.readOnly (keyDelayR) : dr * g) * outGain;
         }
 
         telemetry.peak[0].publishMax (maxRed);
@@ -125,11 +128,12 @@ protected:
     }
 
 private:
-    std::atomic<float>* pMode = nullptr; std::atomic<float>* pThr = nullptr; std::atomic<float>* pRatio = nullptr;
-    std::atomic<float>* pAtt = nullptr; std::atomic<float>* pHold = nullptr; std::atomic<float>* pRel = nullptr;
-    std::atomic<float>* pHyst = nullptr; std::atomic<float>* pLook = nullptr; std::atomic<float>* pRange = nullptr;
-    std::atomic<float>* pOut = nullptr; std::atomic<float>* pKey = nullptr;
-    std::atomic<float>* pScHpf = nullptr; std::atomic<float>* pScLpf = nullptr;
+    dsp::GlideDelay lookGlide;
+    SmoothParam* pMode = nullptr; SmoothParam* pThr = nullptr; SmoothParam* pRatio = nullptr;
+    SmoothParam* pAtt = nullptr; SmoothParam* pHold = nullptr; SmoothParam* pRel = nullptr;
+    SmoothParam* pHyst = nullptr; SmoothParam* pLook = nullptr; SmoothParam* pRange = nullptr;
+    SmoothParam* pOut = nullptr; SmoothParam* pKey = nullptr;
+    SmoothParam* pScHpf = nullptr; SmoothParam* pScLpf = nullptr;
     dsp::DelayLine delayL, delayR, keyDelayL, keyDelayR;
     std::array<dsp::Svf, 2> scHp, scLp;
     float builtHpf = -1.0f, builtLpf = -1.0f;

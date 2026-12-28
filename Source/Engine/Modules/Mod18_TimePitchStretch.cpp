@@ -65,7 +65,12 @@ public:
         const juce::File f (state->state.getChildWithName ("stretch_m18").getProperty ("clipPath", "").toString());
         juce::File current;
         { const juce::ScopedLock sl (lock); current = sourceFile; }
-        if (f.existsAsFile() && f != current) loadFile (f);
+        if (f.existsAsFile()) { if (f != current) loadFile (f); return; }
+        // this project has no clip (or it is gone): do not keep the last project's one
+        const juce::ScopedLock sl (lock);
+        source.setSize (0, 0); sourceFile = juce::File(); sourceEnv.clear();
+        resultEnv.clear(); resultRatio = 0.0; lastRendered.setSize (0, 0);
+        status = f != juce::File() ? "Missing: " + f.getFileName() : juce::String ("LOAD CLIP to start");
     }
 
     void performAction (int id) override
@@ -213,10 +218,20 @@ private:
             wait (200);
             if (threadShouldExit()) break;
             juce::AudioBuffer<float> src; double rate; juce::File file;
+            bool unloaded = false;
             {
                 const juce::ScopedLock sl (lock);
-                if (source.getNumSamples() == 0) continue;
+                unloaded = source.getNumSamples() == 0;
                 file = sourceFile;
+            }
+            if (unloaded)
+            {
+                if (doneFile != juce::File())   // the preview must fall silent too
+                {
+                    clips.publish (RenderedClip::Ptr (new RenderedClip()));
+                    doneFile = juce::File(); done.engineRate = -1.0;
+                }
+                continue;
             }
             const auto want = snapshot();
             if (want == done && file == doneFile) continue;
@@ -242,22 +257,23 @@ private:
                 if (std::abs (r - 1.0) < 1.0e-9) clip->engine.copyFrom (c, 0, in, juce::jmin (outLen, result.getNumSamples()));
                 else { juce::LagrangeInterpolator li; li.process (r, in, clip->engine.getWritePointer (c), outLen, result.getNumSamples(), 0); }
             }
-            clips.publish (clip);
             {
                 const juce::ScopedLock sl (lock);
+                if (sourceFile != file) continue;       // another clip was loaded, or this one unloaded, meanwhile
                 resultEnv = envelopeOf (result);
                 resultRatio = (double) result.getNumSamples() / juce::jmax (1, source.getNumSamples());
                 lastRendered = std::move (result);
                 status = "Ready - PREVIEW to listen, APPLY to save";
             }
+            clips.publish (clip);
             done = want; doneFile = file;
         }
     }
 
-    std::atomic<float>* pStretch = nullptr; std::atomic<float>* pPitch = nullptr; std::atomic<float>* pFine = nullptr;
-    std::atomic<float>* pOut = nullptr; std::atomic<float>* pFormant = nullptr; std::atomic<float>* pSrcTempo = nullptr;
-    std::atomic<float>* pTgtTempo = nullptr; std::atomic<float>* pSync = nullptr; std::atomic<float>* pTimebase = nullptr;
-    std::atomic<float>* pAlgo = nullptr; std::atomic<float>* pPreview = nullptr; std::atomic<float>* pGrid = nullptr;
+    SmoothParam* pStretch = nullptr; SmoothParam* pPitch = nullptr; SmoothParam* pFine = nullptr;
+    SmoothParam* pOut = nullptr; SmoothParam* pFormant = nullptr; SmoothParam* pSrcTempo = nullptr;
+    SmoothParam* pTgtTempo = nullptr; SmoothParam* pSync = nullptr; SmoothParam* pTimebase = nullptr;
+    SmoothParam* pAlgo = nullptr; SmoothParam* pPreview = nullptr; SmoothParam* pGrid = nullptr;
 
     juce::AudioProcessorValueTreeState* state = nullptr;
     juce::AudioFormatManager formats;

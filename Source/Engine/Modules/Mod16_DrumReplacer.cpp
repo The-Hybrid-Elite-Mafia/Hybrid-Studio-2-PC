@@ -104,7 +104,14 @@ public:
         const auto tree = state->state.getChildWithName ("drumrep_m16");
         for (int s = 0; s < kSlots; ++s)
         {
-            const juce::File f (tree.getProperty ("slot" + juce::String (s + 1), "").toString());
+            const auto path = tree.getProperty ("slot" + juce::String (s + 1), "").toString();
+            const juce::File f (path);
+            if (! f.existsAsFile())   // this project uses the built-in sound (or its file is gone)
+            {
+                if (paths[(size_t) s].isNotEmpty()) { useBuiltIn (s); publishSlot (s); }
+                if (path.isNotEmpty()) names[(size_t) s] = "Missing: " + f.getFileName();
+                continue;
+            }
             if (f.existsAsFile() && f.getFullPathName() != paths[(size_t) s]) loadFileFor (s, f);
         }
     }
@@ -133,11 +140,7 @@ protected:
         for (auto& d : delay) d.prepare (look + 2);
         for (int s = 0; s < kSlots; ++s)
         {
-            if (sources[(size_t) s].getNumSamples() == 0)
-            {
-                static const char* builtIn[] = { "Built-in Kick", "Built-in Snare", "Built-in Hat", "Built-in Clap" };
-                sources[(size_t) s] = synthDrum (s, fs); sourceRates[(size_t) s] = fs; names[(size_t) s] = builtIn[s];
-            }
+            if (sources[(size_t) s].getNumSamples() == 0) useBuiltIn (s);
             publishSlot (s);
         }
     }
@@ -230,6 +233,13 @@ private:
         }
     }
 
+    void useBuiltIn (int s)
+    {
+        static const char* builtIn[] = { "Built-in Kick", "Built-in Snare", "Built-in Hat", "Built-in Clap" };
+        sources[(size_t) s] = synthDrum (s, sampleRate); sourceRates[(size_t) s] = sampleRate;
+        names[(size_t) s] = builtIn[s]; paths[(size_t) s] = {};
+    }
+
     void publishSlot (int s)
     {
         const auto& src = sources[(size_t) s];
@@ -248,9 +258,9 @@ private:
         slots[(size_t) s].publish (d);
     }
 
-    std::atomic<float>* pSens = nullptr; std::atomic<float>* pRetrig = nullptr; std::atomic<float>* pVel = nullptr;
-    std::atomic<float>* pBlend = nullptr; std::atomic<float>* pOut = nullptr;
-    std::array<std::atomic<float>*, kSlots> pOn {}, pSolo {}, pLevel {};
+    SmoothParam* pSens = nullptr; SmoothParam* pRetrig = nullptr; SmoothParam* pVel = nullptr;
+    SmoothParam* pBlend = nullptr; SmoothParam* pOut = nullptr;
+    std::array<SmoothParam*, kSlots> pOn {}, pSolo {}, pLevel {};
     juce::AudioProcessorValueTreeState* state = nullptr;
     juce::AudioFormatManager formats;
     std::array<juce::AudioBuffer<float>, kSlots> sources;

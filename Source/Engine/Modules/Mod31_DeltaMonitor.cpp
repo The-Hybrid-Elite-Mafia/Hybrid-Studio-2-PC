@@ -77,8 +77,8 @@ protected:
             const int dk = juce::jlimit (0, slot, (int) std::lround (pDry->load()));
             int pk = (int) std::lround (pProc->load());     // 0 = this slot's input, k = after slot k
             pk = (pk == 0 || pk > slot) ? slot : pk;
-            dryL = rackTaps->left[(size_t) dk];  dryR = rackTaps->right[(size_t) dk];
-            prL  = rackTaps->left[(size_t) pk];  prR  = rackTaps->right[(size_t) pk];
+            dryL = rackTaps->left[(size_t) dk] + sliceStart;  dryR = rackTaps->right[(size_t) dk] + sliceStart;
+            prL  = rackTaps->left[(size_t) pk] + sliceStart;  prR  = rackTaps->right[(size_t) pk] + sliceStart;
             autoDelay = rackTaps->latency[(size_t) pk] - rackTaps->latency[(size_t) dk];
         }
         const bool autoOn = pAuto->load() > 0.5f;
@@ -142,8 +142,8 @@ protected:
     }
 
 private:
-    std::atomic<float>* pSolo = nullptr; std::atomic<float>* pGain = nullptr; std::atomic<float>* pTrim = nullptr;
-    std::atomic<float>* pDry = nullptr;  std::atomic<float>* pProc = nullptr; std::atomic<float>* pAuto = nullptr;
+    SmoothParam* pSolo = nullptr; SmoothParam* pGain = nullptr; SmoothParam* pTrim = nullptr;
+    SmoothParam* pDry = nullptr;  SmoothParam* pProc = nullptr; SmoothParam* pAuto = nullptr;
     std::array<dsp::DelayLine, 2> dryDelay, procDelay;
     juce::AudioBuffer<float> aux;
     float smoothCoeff = 0.0f, delaySm = -1.0e9f, gainSm = -1.0f, fallPerSecondDb = 20.0f;

@@ -104,7 +104,15 @@ public:
     void onStateRestored() override
     {
         if (state == nullptr) return;
-        const juce::File f (state->state.getChildWithName ("ampcab_m25").getProperty ("cabIrPath", "").toString());
+        const auto path = state->state.getChildWithName ("ampcab_m25").getProperty ("cabIrPath", "").toString();
+        const juce::File f (path);
+        if (! f.existsAsFile())   // this project has no cabinet file (or it is gone): do not keep the last project's one
+        {
+            source.setSize (0, 0); loadedPath = {};
+            cabText = path.isNotEmpty() ? "Missing: " + f.getFileName() : juce::String();
+            rebuildIr();
+            return;
+        }
         if (f.existsAsFile() && f.getFullPathName() != loadedPath)
         {
             std::unique_ptr<juce::AudioFormatReader> reader (formats.createReaderFor (f));
@@ -299,7 +307,11 @@ private:
             one.setSample (0, 0, 1.0f);
             flat = dsp::ConvIr::build (one, sampleRate, sampleRate, 1.0, "flat", false);
         }
-        if (source.getNumSamples() == 0) return;
+        if (source.getNumSamples() == 0)
+        {
+            if (irs.getLatest() != nullptr) irs.publish (flat);   // a file was unloaded: back to "no cabinet"
+            return;
+        }
         auto ir = dsp::ConvIr::build (source, sourceRate, sampleRate, 1.0, cabText);
         // display response (log 20 Hz..20 kHz, 256 points) from the whole IR
         const int n = juce::nextPowerOfTwo (juce::jmax (1024, ir->lengthSamples));
@@ -329,11 +341,11 @@ private:
         return customDb[(size_t) juce::jlimit (0, 255, (int) std::lround (t * 255.0))];
     }
 
-    std::atomic<float>* pAmp = nullptr; std::atomic<float>* pAmpOn = nullptr; std::atomic<float>* pGain = nullptr;
-    std::atomic<float>* pBass = nullptr; std::atomic<float>* pMid = nullptr; std::atomic<float>* pTreble = nullptr;
-    std::atomic<float>* pMaster = nullptr; std::atomic<float>* pCab = nullptr; std::atomic<float>* pCabOn = nullptr;
-    std::atomic<float>* pMic = nullptr; std::atomic<float>* pMicOn = nullptr; std::atomic<float>* pPos = nullptr;
-    std::atomic<float>* pDist = nullptr; std::atomic<float>* pAngle = nullptr; std::atomic<float>* pOut = nullptr;
+    SmoothParam* pAmp = nullptr; SmoothParam* pAmpOn = nullptr; SmoothParam* pGain = nullptr;
+    SmoothParam* pBass = nullptr; SmoothParam* pMid = nullptr; SmoothParam* pTreble = nullptr;
+    SmoothParam* pMaster = nullptr; SmoothParam* pCab = nullptr; SmoothParam* pCabOn = nullptr;
+    SmoothParam* pMic = nullptr; SmoothParam* pMicOn = nullptr; SmoothParam* pPos = nullptr;
+    SmoothParam* pDist = nullptr; SmoothParam* pAngle = nullptr; SmoothParam* pOut = nullptr;
 
     juce::AudioProcessorValueTreeState* state = nullptr;
     juce::AudioFormatManager formats;

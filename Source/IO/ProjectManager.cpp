@@ -1,13 +1,76 @@
 #include "ProjectManager.h"
 #include "IO/PickedFile.h"
+#include "Engine/SunoFix/SunoFixParams.h"
 
 namespace hem
 {
-ProjectManager::ProjectManager (HybridEngine& e, SampleLoader& l) : engine (e), loader (l) {}
+ProjectManager::ProjectManager (HybridEngine& e, SampleLoader& l) : engine (e), loader (l) { markSaved(); }
 
 juce::File ProjectManager::getDefaultProjectFolder() const
 {
     return io::workFolder ("Projects");
+}
+
+//==============================================================================
+std::array<juce::String, kNumLanes> ProjectManager::currentLaneFiles()
+{
+    std::array<juce::String, kNumLanes> files;
+    for (int lane = 0; lane < kNumLanes; ++lane)
+    {
+        files[(size_t) lane] = loadingFiles[(size_t) lane];
+        if (files[(size_t) lane].isEmpty())
+            if (auto s = engine.getLaneSample (lane); s != nullptr && ! s->isEmpty())
+                files[(size_t) lane] = s->getFile().getFullPathName();
+    }
+    return files;
+}
+
+juce::String ProjectManager::describeState (const std::array<juce::String, kNumLanes>& laneFiles)
+{
+    juce::String t;
+    t.preallocateBytes (1 << 16);
+    for (auto* p : engine.getParameters())
+        if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (p))
+            if (r->getParameterID() != pid::play && r->getParameterID() != sunofix::id::selected)
+                t << juce::roundToInt (r->getValue() * 1.0e6f) << ' ';
+    for (int lane = 0; lane < kNumLanes; ++lane)
+        t << '\n' << juce::String::toHexString ((juce::int64) engine.getLanePattern (lane)) << ' ' << laneFiles[(size_t) lane];
+
+    // everything that is not a parameter: plugin files, song text, MIDI map, Beat Forge pattern
+    const auto flat = juce::XmlElement::TextFormat().singleLine().withoutHeader();
+    auto add = [&] (const juce::ValueTree& v) { if (auto xml = v.createXml()) t << '\n' << xml->toString (flat); };
+    const auto& state = engine.getAPVTS().state;
+    for (int i = 0; i < state.getNumProperties(); ++i)
+        t << '\n' << state.getPropertyName (i).toString() << '=' << state.getProperty (state.getPropertyName (i)).toString();
+    for (const auto& child : state)
+        if (! child.hasType ("PARAM")) add (child);
+    add (engine.getMidiMapState());
+    add (engine.getBeatForge().getState());
+    return t;
+}
+
+bool ProjectManager::hasUnsavedChanges() { return describeState (currentLaneFiles()) != savedState; }
+void ProjectManager::markSaved()         { savedState = describeState (currentLaneFiles()); }
+
+void ProjectManager::saveChangesThen (const juce::String& doing, std::function<void()> next)
+{
+    if (! hasUnsavedChanges()) { next(); return; }
+    if (asking) return;   // the question is already on screen
+    asking = true;
+    const auto name = currentFile != juce::File() ? currentFile.getFileNameWithoutExtension() : juce::String ("this project");
+    juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::QuestionIcon, "Save your work?",
+        "There are changes in " + name + " that are not saved.\nSave before " + doing + "?",
+        "Save", "Don't Save", "Cancel", nullptr,
+        juce::ModalCallbackFunction::create ([this, next = std::move (next)] (int r)
+        {
+            asking = false;
+            if (r == 2) { next(); return; }
+            if (r != 1) return;
+            if (currentFile == juce::File()) { saveAsWithChooser (next); return; }
+            juce::String error;
+            if (saveTo (currentFile, error)) next();
+            else juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Save failed", error);
+        }));
 }
 
 //==============================================================================
@@ -72,7 +135,10 @@ bool ProjectManager::applyProjectTree (const juce::ValueTree& root, const juce::
     engine.getAPVTS().getParameter (pid::play)->setValueNotifyingHost (0.0f);
 
     for (int lane = 0; lane < kNumLanes; ++lane)
+    {
         loader.clearLane (lane);
+        loadingFiles[(size_t) lane] = {};
+    }
 
     juce::StringArray missing;
     for (const auto& laneTree : root.getChildWithName ("SAMPLES"))
@@ -83,13 +149,30 @@ bool ProjectManager::applyProjectTree (const juce::ValueTree& root, const juce::
 
         const auto file = resolveSamplePath (laneTree["relative"].toString(), laneTree["absolute"].toString(), projectFile);
         if (file.existsAsFile())
+        {
+            loadingFiles[(size_t) lane] = file.getFullPathName();
             loader.loadIntoLane (lane, file, [this] (int l, bool ok, const juce::String& msg)
             {
+                loadingFiles[(size_t) l] = {};
                 if (! ok) status ("Lane " + juce::String (l + 1) + ": " + msg);
                 if (onProjectChanged) onProjectChanged();
             });
+        }
         else
             missing.add ("Lane " + juce::String (lane + 1) + ": " + laneTree["absolute"].toString());
+    }
+
+    // files the plugins use
+    const std::pair<const char*, std::pair<const char*, const char*>> pluginFiles[] = {
+        { "refmatch_m15", { "referencePath", "Reference Match" } }, { "drumrep_m16", { "slot1", "Drum Replacer slot 1" } },
+        { "drumrep_m16", { "slot2", "Drum Replacer slot 2" } },      { "drumrep_m16", { "slot3", "Drum Replacer slot 3" } },
+        { "drumrep_m16", { "slot4", "Drum Replacer slot 4" } },      { "stretch_m18", { "clipPath", "Time / Pitch Stretch" } },
+        { "convrev_m19", { "irPath", "Convolution Reverb" } },       { "ampcab_m25", { "cabIrPath", "Amp & Cabinet Lab" } } };
+    for (const auto& [node, what] : pluginFiles)
+    {
+        const auto path = engine.getAPVTS().state.getChildWithName (node).getProperty (what.first, "").toString();
+        if (path.isNotEmpty() && ! juce::File (path).existsAsFile())
+            missing.add (juce::String (what.second) + ": " + path);
     }
 
     if (! missing.isEmpty())
@@ -118,6 +201,7 @@ bool ProjectManager::saveTo (const juce::File& target, juce::String& error)
     }
 
     currentFile = file;
+    markSaved();
     status ("Saved " + file.getFileName());
     if (onProjectChanged) onProjectChanged();
     return true;
@@ -141,6 +225,7 @@ bool ProjectManager::loadFrom (const juce::File& file, juce::String& error)
     }
 
     currentFile = file;
+    markSaved();
     error = warnings; // non-fatal (missing samples)
     status ("Loaded " + file.getFileName());
     if (onProjectChanged) onProjectChanged();
@@ -156,8 +241,17 @@ void ProjectManager::newProject()
     engine.getBeatForge().clear();
     engine.setMidiMapState (juce::ValueTree ("MIDIMAP"));
     for (int lane = 0; lane < kNumLanes; ++lane)
+    {
         loader.clearLane (lane);
+        loadingFiles[(size_t) lane] = {};
+    }
+    // files loaded into plugins (cabinet, drum sounds, reference, reverb, clip) belong to the old project too
+    auto& state = engine.getAPVTS().state;
+    for (const char* node : { "refmatch_m15", "drumrep_m16", "stretch_m18", "convrev_m19", "ampcab_m25" })
+        state.removeChild (state.getChildWithName (node), nullptr);
+    engine.reloadPluginFiles();
     currentFile = juce::File();
+    markSaved();
     status ("New project");
     if (onProjectChanged) onProjectChanged();
 }
@@ -193,13 +287,13 @@ void ProjectManager::save()
         juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Save failed", error);
 }
 
-void ProjectManager::saveAsWithChooser()
+void ProjectManager::saveAsWithChooser (std::function<void()> onSaved)
 {
     auto start = currentFile != juce::File() ? currentFile : getDefaultProjectFolder().getChildFile ("Untitled" + juce::String (kExtension));
     chooser = std::make_unique<juce::FileChooser> ("Save Hybrid Studio Project", start, "*" + juce::String (kExtension));
     chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles
                               | juce::FileBrowserComponent::warnAboutOverwriting,
-                          [this] (const juce::FileChooser& fc)
+                          [this, onSaved = std::move (onSaved)] (const juce::FileChooser& fc)
     {
        #if JUCE_ANDROID
         // the save dialog returns a document URL: write the project in app storage, then copy it into that document
@@ -214,7 +308,10 @@ void ProjectManager::saveAsWithChooser()
             juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Save failed",
                                                     error.isNotEmpty() ? error : juce::String ("Could not write the chosen location."));
         else
+        {
             status ("Saved " + url.getFileName());
+            if (onSaved) onSaved();
+        }
        #else
         const auto file = fc.getResult();
         if (file == juce::File())
@@ -222,6 +319,8 @@ void ProjectManager::saveAsWithChooser()
         juce::String error;
         if (! saveTo (file, error))
             juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Save failed", error);
+        else if (onSaved)
+            onSaved();
        #endif
     });
 }

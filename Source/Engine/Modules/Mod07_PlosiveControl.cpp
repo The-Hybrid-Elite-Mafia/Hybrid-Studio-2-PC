@@ -9,10 +9,12 @@ namespace
 /**
     Plosive control ("p" / "b" pops).
       The signal is split by a Linkwitz-Riley crossover at FOCUS (flat sum, 0 latency).
-      Low-band and high-band envelopes (ATTACK / RELEASE) are compared: a pop is low-frequency
+      Low-band and high-band envelopes (ATTACK, fixed 80 ms fall) are compared: a pop is low-frequency
       energy that rises far above the rest of the voice. The low band is limited to
       (high-band level + margin), margin = +12 dB at SENSITIVITY 0 .. -12 dB at 100, but never
       reduced by more than REDUCTION, and only when the low band is above -50 dBFS.
+      RELEASE sets how fast the low band comes back after a pop. It must not slow the detector:
+      held high-band energy from the word before would hide the pop.
       LISTEN REMOVED outputs only what was taken away (low band * (1 - gain)).
     State: 0 = reduction dB (history), 1 = detected (LED). Peak 0 = reduction dB (meter).
 */
@@ -45,6 +47,7 @@ protected:
         }
         const float aC = dsp::msToCoeff (sampleRate, pAtt->load());
         const float rC = dsp::msToCoeff (sampleRate, pRel->load());
+        const float eC = dsp::msToCoeff (sampleRate, 80.0f);   // detector fall time
         const float margin = 12.0f - 0.24f * pSens->load();
         const float maxRed = pRed->load();
         const float outGain = dsp::dbToGain (pOut->load());
@@ -58,8 +61,8 @@ protected:
             xover[1].split (R[i], lowR, highR);
             const float lo = juce::jmax (std::abs (lowL), std::abs (lowR));
             const float hi = juce::jmax (std::abs (highL), std::abs (highR));
-            envLow  = lo > envLow  ? aC * envLow  + (1.0f - aC) * lo : rC * envLow  + (1.0f - rC) * lo;
-            envHigh = hi > envHigh ? aC * envHigh + (1.0f - aC) * hi : rC * envHigh + (1.0f - rC) * hi;
+            envLow  = lo > envLow  ? aC * envLow  + (1.0f - aC) * lo : eC * envLow  + (1.0f - eC) * lo;
+            envHigh = hi > envHigh ? aC * envHigh + (1.0f - aC) * hi : eC * envHigh + (1.0f - eC) * hi;
 
             const float lowDb = dsp::gainToDb (envLow), highDb = dsp::gainToDb (envHigh);
             const float target = lowDb > -50.0f ? juce::jlimit (0.0f, maxRed, lowDb - (highDb + margin)) : 0.0f;
@@ -84,9 +87,9 @@ protected:
     }
 
 private:
-    std::atomic<float>* pSens = nullptr; std::atomic<float>* pRed = nullptr; std::atomic<float>* pAtt = nullptr;
-    std::atomic<float>* pRel = nullptr;  std::atomic<float>* pFocus = nullptr; std::atomic<float>* pOut = nullptr;
-    std::atomic<float>* pListen = nullptr;
+    SmoothParam* pSens = nullptr; SmoothParam* pRed = nullptr; SmoothParam* pAtt = nullptr;
+    SmoothParam* pRel = nullptr;  SmoothParam* pFocus = nullptr; SmoothParam* pOut = nullptr;
+    SmoothParam* pListen = nullptr;
     std::array<dsp::LR4, 2> xover;
     float envLow = 0.0f, envHigh = 0.0f, grDb = 0.0f, lastFocus = -1.0f;
 };

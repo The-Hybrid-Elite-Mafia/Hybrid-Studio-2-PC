@@ -64,13 +64,18 @@ void HybridEngine::cacheParameterPointers()
                                    get (pid::laneMode (i)) };
 
     pPlay = get (pid::play); pBpm = get (pid::bpm); pSwing = get (pid::swing); pLoop = get (pid::loop);
-    pEqLowF = get (pid::eqLowFreq); pEqLowG = get (pid::eqLowGain);
-    pEqM1F = get (pid::eqMid1Freq); pEqM1G = get (pid::eqMid1Gain); pEqM1Q = get (pid::eqMid1Q);
-    pEqM2F = get (pid::eqMid2Freq); pEqM2G = get (pid::eqMid2Gain); pEqM2Q = get (pid::eqMid2Q);
-    pEqHiF = get (pid::eqHighFreq); pEqHiG = get (pid::eqHighGain); pEqBypass = get (pid::eqBypass);
-    pCompThr = get (pid::compThresh); pCompRatio = get (pid::compRatio); pCompAtk = get (pid::compAttack);
-    pCompRel = get (pid::compRelease); pCompKnee = get (pid::compKnee); pCompMakeup = get (pid::compMakeup);
-    pCompMix = get (pid::compMix); pCompBypass = get (pid::compBypass);
+    auto glide = [this, &get] (const juce::String& id)
+    {
+        const auto& range = apvts.getParameter (id)->getNormalisableRange();
+        return masterSmooth.add (get (id), true, range.start, range.end);
+    };
+    pEqLowF = glide (pid::eqLowFreq); pEqLowG = glide (pid::eqLowGain);
+    pEqM1F = glide (pid::eqMid1Freq); pEqM1G = glide (pid::eqMid1Gain); pEqM1Q = glide (pid::eqMid1Q);
+    pEqM2F = glide (pid::eqMid2Freq); pEqM2G = glide (pid::eqMid2Gain); pEqM2Q = glide (pid::eqMid2Q);
+    pEqHiF = glide (pid::eqHighFreq); pEqHiG = glide (pid::eqHighGain); pEqBypass = get (pid::eqBypass);
+    pCompThr = glide (pid::compThresh); pCompRatio = glide (pid::compRatio); pCompAtk = glide (pid::compAttack);
+    pCompRel = glide (pid::compRelease); pCompKnee = glide (pid::compKnee); pCompMakeup = glide (pid::compMakeup);
+    pCompMix = glide (pid::compMix); pCompBypass = get (pid::compBypass);
     pDrive = get (pid::masterDrive); pLimCeil = get (pid::limCeiling); pLimRel = get (pid::limRelease);
     pLimBypass = get (pid::limBypass);
     pClipOn = get (pid::clipEnable); pClipMode = get (pid::clipMode); pClipDrive = get (pid::clipDrive);
@@ -95,8 +100,6 @@ void HybridEngine::prepareToPlay (double sampleRate, int maximumExpectedSamplesP
     {
         lane.gainL.reset (currentSampleRate, 0.02);
         lane.gainR.reset (currentSampleRate, 0.02);
-        lane.gainL.setCurrentAndTargetValue (0.0f);
-        lane.gainR.setCurrentAndTargetValue (0.0f);
         lane.stemActive = false;
         lane.stemFade = 1.0f;
         lane.stemFadeStep = 0.0f;
@@ -123,6 +126,9 @@ void HybridEngine::prepareToPlay (double sampleRate, int maximumExpectedSamplesP
 
     driveGain.reset (currentSampleRate, 0.02);
     driveGain.setCurrentAndTargetValue (dbToGain (pDrive->load()));
+
+    laneGainsPrimed = false;   // the first block starts at the faders' real level: no fade-in on an export
+    masterSmooth.prepare (currentSampleRate);
 
     scopeFifo.reset();
     wasPlaying = false;
@@ -391,6 +397,11 @@ void HybridEngine::restoreStateTree (const juce::ValueTree& root)
 
     beatForge.setState (root.getChildWithName ("BEATFORGE"));   // missing (older projects) = empty pattern
 
+    reloadPluginFiles();
+}
+
+void HybridEngine::reloadPluginFiles()
+{
     // non-parameter resources (e.g. Reference Match's reference file) reload from the restored tree
     for (int i = 1; i <= kNumModuleTypes; ++i)
         if (auto* m = rack.getModule (i))
@@ -449,7 +460,7 @@ float HybridEngine::readCatmullRom (const SampleData& s, int channel, double pos
                                             + t * (3.0f * (x0 - x1) + x2 - xm1)));
 }
 
-void HybridEngine::updateMasterSettings() noexcept
+void HybridEngine::updateEqAndCompressor() noexcept
 {
     const std::array<float, 10> now { pEqLowF->load(), pEqLowG->load(), pEqM1F->load(), pEqM1G->load(), pEqM1Q->load(),
                                       pEqM2F->load(),  pEqM2G->load(),  pEqM2Q->load(), pEqHiF->load(), pEqHiG->load() };
@@ -471,7 +482,10 @@ void HybridEngine::updateMasterSettings() noexcept
     cs.makeupDb    = pCompMakeup->load();
     cs.mix         = pCompMix->load() * 0.01f;
     compressor.setSettings (cs);
+}
 
+void HybridEngine::updateMasterSettings() noexcept
+{
     limiter.setCeilingDb (pLimCeil->load());
     limiter.setRelease (pLimRel->load());
     driveGain.setTargetValue (dbToGain (pDrive->load()));
@@ -493,6 +507,16 @@ void HybridEngine::fadeLaneVoices (int lane) noexcept
             v.fading = true;
             v.fadeStep = v.fadeGain / (float) fadeSamples;
         }
+}
+
+/** Stops a sounding STEM-lane audition. Returns false when there was none. */
+bool HybridEngine::fadeAudition (int lane) noexcept
+{
+    bool sounding = false;
+    for (const auto& v : voices)
+        sounding = sounding || (v.active && v.lane == lane && ! v.fading);
+    if (sounding) fadeLaneVoices (lane);
+    return sounding;
 }
 
 void HybridEngine::fadeAllVoices() noexcept
@@ -750,7 +774,12 @@ void HybridEngine::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuf
 
     const bool playing = pPlay->load() > 0.5f;
     if (playing && ! wasPlaying)
+    {
+        for (int lane = 0; lane < kNumLanes; ++lane)
+            if (lanes[(size_t) lane].stemMode)
+                fadeAudition (lane);          // the stem itself starts now
         restartTransport();
+    }
     else if (! playing && wasPlaying)
     {
         fadeAllVoices();
@@ -848,11 +877,24 @@ void HybridEngine::processChunk (float* outL, float* outR, int numSamples, juce:
         const bool audible = lp.mute->load() < 0.5f && (! anySolo || lp.solo->load() > 0.5f);
         const float g = audible ? dbToGain (lp.gain->load()) : 0.0f;
         const float theta = (juce::jlimit (-1.0f, 1.0f, lp.pan->load()) + 1.0f) * juce::MathConstants<float>::pi * 0.25f;
-        st.gainL.setTargetValue (g * juce::MathConstants<float>::sqrt2 * std::cos (theta));
-        st.gainR.setTargetValue (g * juce::MathConstants<float>::sqrt2 * std::sin (theta));
+        const float gl = g * juce::MathConstants<float>::sqrt2 * std::cos (theta);
+        const float gr = g * juce::MathConstants<float>::sqrt2 * std::sin (theta);
+        if (laneGainsPrimed)
+        {
+            st.gainL.setTargetValue (gl);
+            st.gainR.setTargetValue (gr);
+        }
+        else
+        {
+            st.gainL.setCurrentAndTargetValue (gl);
+            st.gainR.setCurrentAndTargetValue (gr);
+        }
     }
+    laneGainsPrimed = true;
 
     // ---- events: UI audition, MIDI, sequencer ----
+    if (auditionStopRequest.exchange (false) && ! playing)
+        fadeAllVoices();
     Event* events = eventScratch.data();
     int count = 0;
 
@@ -863,8 +905,10 @@ void HybridEngine::processChunk (float* outL, float* outR, int numSamples, juce:
             for (int i = start; i < start + size && count < kMaxEventsPerChunk; ++i)
             {
                 const int lane = triggerLanes[(size_t) i];
-                if (! lanes[(size_t) lane].stemMode)
-                    events[count++] = { 0, lane, 0.0 };
+                // On a STEM lane the sound can be the whole song part: a second click stops it.
+                if (lanes[(size_t) lane].stemMode && fadeAudition (lane))
+                    continue;
+                events[count++] = { 0, lane, 0.0 };
             }
         };
         take (r.startIndex1, r.blockSize1);
@@ -942,23 +986,27 @@ void HybridEngine::processChunk (float* outL, float* outR, int numSamples, juce:
     // master insert rack (8 slots), before the master EQ
     rack.process (outL, outR, numSamples);
 
-    if (pEqBypass->load() < 0.5f)
+    const bool eqOn = pEqBypass->load() < 0.5f, compOn = pCompBypass->load() < 0.5f;
+    masterSmooth.run (numSamples, [&] (int start, int length)
     {
-        for (int n = 0; n < numSamples; ++n)
+        updateEqAndCompressor();
+        if (eqOn)
         {
-            float l = outL[n], r = outR[n];
-            for (size_t b = 0; b < eqCoeffs.size(); ++b)
+            for (int n = start; n < start + length; ++n)
             {
-                l = eqState[0][b].process (eqCoeffs[b], l);
-                r = eqState[1][b].process (eqCoeffs[b], r);
+                float l = outL[n], r = outR[n];
+                for (size_t b = 0; b < eqCoeffs.size(); ++b)
+                {
+                    l = eqState[0][b].process (eqCoeffs[b], l);
+                    r = eqState[1][b].process (eqCoeffs[b], r);
+                }
+                outL[n] = l;
+                outR[n] = r;
             }
-            outL[n] = l;
-            outR[n] = r;
         }
-    }
-
-    if (pCompBypass->load() < 0.5f)
-        telemetry.compGrDb.publishMax (compressor.process (outL, outR, numSamples));
+        if (compOn)
+            telemetry.compGrDb.publishMax (compressor.process (outL + start, outR + start, length));
+    });
 
     for (int n = 0; n < numSamples; ++n)
     {

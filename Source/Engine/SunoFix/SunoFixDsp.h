@@ -52,6 +52,7 @@ public:
 
     void prepare (double sampleRate) noexcept
     {
+        peakDecay = (float) std::exp (-1.0 / (20.0 * sampleRate));          // the recent peak fades 0.4 dB a second
         envCoeff = 1.0f - (float) std::exp (-1.0 / (0.02 * sampleRate));   // 20 ms residual envelope
         armSamples = (int) (0.02 * sampleRate);
         const double k = std::clamp (sampleRate / 48000.0, 0.5, 2.0);      // windows scale with the rate (and fit the ring up to 96 kHz)
@@ -84,10 +85,14 @@ public:
         {
             const float thr = dbToGain (-0.02f - 1.0f * clipAmt);
             const float tol = 1.0e-4f + 0.002f * clipAmt;   // how equal the flat-top samples must be
-            for (int c = 0; c < 2; ++c) clipStep (ch[(size_t) c], c == 0 ? l : r, thr, tol);
+            for (int c = 0; c < 2; ++c)
+            {
+                clipStep (ch[(size_t) c], c == 0 ? l : r, thr, tol);
+                plateauStep (ch[(size_t) c], c == 0 ? l : r, thr, clipAmt);
+            }
         }
         else
-            for (auto& c : ch) { c.inRun = false; c.pending = false; }
+            for (auto& c : ch) { c.inRun = false; c.pending = false; c.flatLen = 0; c.flatPending = false; }
 
         if (clickAmt > 0.0f)
             clickStep (0.5f * (l + r), clickAmt, clipAmt > 0.0f);
@@ -110,6 +115,11 @@ private:
         long long runStart = 0, pendStart = 0, pendEnd = 0;
         int sign = 1, streak = 0, flatStreak = 0;
         float runMax = 0.0f, prev = 0.0f;
+        // flat tops below full scale (a clipped file that was turned down afterwards)
+        long long flatStart = 0, flatS = 0, flatE = 0;
+        int flatLen = 0;
+        float flatLevel = 0.0f, recentPeak = 0.0f;
+        bool flatPending = false;
     };
 
     float xAt (const Channel& c, long long p) const noexcept { return c.x[(size_t) (p & kMask)]; }
@@ -153,11 +163,55 @@ private:
         }
     }
 
+    /** Clipping that was turned down afterwards: the flat tops sit below full scale, but all at the same
+        level, the loudest the lane reaches. A plateau counts as a clip when it is at least 3 samples of the
+        same value, sits within 0.1 .. 1 dB (knob) of the lane's recent peak, and the waveform runs into it
+        with a corner (the rebuilt peak would stand clearly above it). The smooth top of a bass note has no
+        corner; the edge of a square wave is far steeper than any clipped peak. */
+    void plateauStep (Channel& c, float in, float thr, float amt) noexcept
+    {
+        const float a = std::abs (in);
+        c.recentPeak = std::max (a, c.recentPeak * peakDecay);
+        if (c.flatPending && pos >= c.flatE + 2)
+        {
+            c.flatPending = false;
+            const float reach = c.flatLevel * dbToGain (0.1f + 0.9f * amt);
+            if (c.recentPeak <= reach && isClippedPlateau (c)) { rebuildSpan (c, c.flatS, c.flatE); ++clipsFixed; }
+        }
+        const bool same = c.flatLen > 0 && std::abs (in - xAt (c, c.flatStart)) <= 2.0e-4f * a + 4.0e-5f;
+        if (same) { ++c.flatLen; return; }
+        if (c.flatLen >= 3 && c.flatLen <= kMaxClipRun && ! c.flatPending)
+        {
+            const float level = std::abs (xAt (c, c.flatStart));
+            if (level < thr && level > 0.05f)
+            {
+                c.flatPending = true; c.flatS = c.flatStart; c.flatE = pos; c.flatLevel = level;
+            }
+        }
+        c.flatStart = pos; c.flatLen = 1;
+    }
+
+    bool isClippedPlateau (const Channel& c) const noexcept
+    {
+        const long long s = c.flatS, e = c.flatE;
+        if (s < 3) return false;
+        const float sign = xAt (c, s) >= 0.0f ? 1.0f : -1.0f;
+        const float in1 = sign * xAt (c, s - 1), in2 = sign * xAt (c, s - 2), out1 = sign * xAt (c, e), out2 = sign * xAt (c, e + 1);
+        if (in1 >= c.flatLevel || out1 >= c.flatLevel || in2 >= in1 || out2 >= out1) return false;   // a peak: up into it, down out of it
+        // middle of the rebuilt curve: (ends) / 2 + (slopes) * length / 8
+        const float mid0 = 0.5f * (in1 + out1) + 0.125f * (float) (e - s + 1) * ((in1 - in2) + (out1 - out2));
+        return mid0 > 1.01f * c.flatLevel && mid0 < 1.4f * c.flatLevel;
+    }
+
     /** Cubic Hermite through the last good sample before / first after the run, slopes from the
         neighbours. The rebuilt peak only ever extends the clipped samples outward. */
     void rebuildClip (Channel& c) noexcept
     {
-        const long long s = c.pendStart, e = c.pendEnd;
+        rebuildSpan (c, c.pendStart, c.pendEnd);
+    }
+
+    void rebuildSpan (Channel& c, long long s, long long e) noexcept
+    {
         const int len = (int) (e - s);
         const double p0 = xAt (c, s - 1), p1 = xAt (c, e);
         const double D = len + 1;
@@ -279,7 +333,7 @@ private:
     std::array<Channel, 2> ch;
     std::array<float, kSize> mid {}, d2 {};   // mid signal and its squared second difference (judgement history)
     long long pos = 0;
-    float m1 = 0.0f, m2 = 0.0f, env = 1.0e-8f, envCoeff = 0.001f;
+    float m1 = 0.0f, m2 = 0.0f, env = 1.0e-8f, envCoeff = 0.001f, peakDecay = 1.0f;
     bool inRegion = false, abandoned = false, candidate = false;
     long long regStart = 0, lastDet = 0, candS = 0, candE = 0;
     int quietRun = 0, armWait = 0, armSamples = 960, holdoff = 0, holdSamples = 2400, before = kBefore, after = kAfter;
@@ -312,7 +366,9 @@ public:
     struct Amounts { float shimmer = 0, reverb = 0, bleed = 0, fizz = 0, mud = 0;
                      bool any() const noexcept { return shimmer > 0 || reverb > 0 || bleed > 0 || fizz > 0 || mud > 0; } };
 
-    /** Other lanes' power spectra for BLEED (current frame). */
+    /** Other lanes' power spectra for BLEED (current frame). A lane keeps the same index for the whole
+        song; nullptr = that lane is silent now. */
+    static constexpr int kMaxOthers = 16;
     struct Others { const float* const* power = nullptr; int count = 0; };
 
     void prepare (double sampleRate, int fftSize, int hop)
@@ -347,6 +403,8 @@ public:
         resetHistory();
         hasProfile = false;
         capturing = false; capCount = 0;
+        relations.fill ({});
+        relationDecay = std::exp (-hopSec / 20.0);
     }
 
     void resetHistory() noexcept
@@ -411,15 +469,15 @@ public:
         hfHist[(size_t) hfPos] = (float) eHf;
         hfPos = (hfPos + 1) % (int) hfHist.size();
 
-        // ---- BLEED: strongest competing lane per bin (lanes that contain this one, e.g. a full mix, are ignored) ----
+        // ---- BLEED: strongest competing lane per bin (a full mix that contains this lane is ignored) ----
         bool bleedActive = false;
         if (a.bleed > 0.0f || removedFraction != nullptr)
         {
             std::fill (pMax.begin(), pMax.end(), 0.0f);
-            for (int j = 0; j < others.count; ++j)
+            for (int j = 0; j < std::min (others.count, kMaxOthers); ++j)
             {
                 const float* o = others.power[j];
-                if (o == nullptr || containsThisLane (power, o)) continue;
+                if (o == nullptr || isMixOfThisLane (relations[(size_t) j], power, o)) continue;
                 for (int k = 0; k < K; ++k) pMax[(size_t) k] = std::max (pMax[(size_t) k], o[k]);
                 bleedActive = true;
             }
@@ -526,18 +584,33 @@ public:
 private:
     int binOf (double hz) const noexcept { return std::clamp ((int) std::lround (hz * (double) N / sr), 0, K - 1); }
 
-    /** True when `other` is >= this lane (within 3 dB) in nearly every active bin: a mix that contains it. */
-    bool containsThisLane (const float* self, const float* other) const noexcept
+    /** What another lane has looked like next to this one so far (energy of this lane, slowly forgotten). */
+    struct Relation { double total = 0.0, covered = 0.0, matched = 0.0; };
+
+    /** True when `other` is a mix that contains this lane. Judged over the song, weighted by how loud this
+        lane is, because one quiet moment cannot tell: in a gap that holds only leak, the lane it leaks from
+        covers every bin too.
+          covered = this lane's energy in bins where the other lane is at least as strong (within 3 dB)
+          matched = ... where the two are about equal (within 3 dB)
+        A mix covers nearly everything and matches this lane wherever this lane is the loudest part of it.
+        A leak is covered but never matched: it sits far below its source everywhere. */
+    bool isMixOfThisLane (Relation& r, const float* self, const float* other) const noexcept
     {
-        int active = 0, covered = 0;
+        double total = 0.0, covered = 0.0, matched = 0.0;
         for (int k = 1; k < K; ++k)
         {
-            if (self[k] < 1.0e-10f) continue;
-            ++active;
-            if (other[k] >= 0.5f * self[k]) ++covered;
+            total += self[k];
+            if (other[k] < 0.5f * self[k]) continue;
+            covered += self[k];
+            if (other[k] <= 2.0f * self[k]) matched += self[k];
         }
-        return active > 0 && covered >= (active * 92) / 100;
+        r.total = r.total * relationDecay + total;
+        r.covered = r.covered * relationDecay + covered;
+        r.matched = r.matched * relationDecay + matched;
+        return r.total > 0.0 && r.covered >= 0.75 * r.total && r.matched >= 0.05 * r.total;
     }
+    std::array<Relation, kMaxOthers> relations {};
+    double relationDecay = 1.0;
 
     void updateNoise (const float* power) noexcept
     {

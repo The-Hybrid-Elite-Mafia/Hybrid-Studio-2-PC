@@ -175,10 +175,10 @@ private:
         }
     }
 
-    std::atomic<float>* pSens = nullptr; std::atomic<float>* pLow = nullptr; std::atomic<float>* pHigh = nullptr;
-    std::atomic<float>* pSel = nullptr;  std::atomic<float>* pMax = nullptr; std::atomic<float>* pAtt = nullptr;
-    std::atomic<float>* pRel = nullptr;  std::atomic<float>* pMix = nullptr; std::atomic<float>* pOut = nullptr;
-    std::atomic<float>* pMode = nullptr; std::atomic<float>* pDelta = nullptr;
+    SmoothParam* pSens = nullptr; SmoothParam* pLow = nullptr; SmoothParam* pHigh = nullptr;
+    SmoothParam* pSel = nullptr;  SmoothParam* pMax = nullptr; SmoothParam* pAtt = nullptr;
+    SmoothParam* pRel = nullptr;  SmoothParam* pMix = nullptr; SmoothParam* pOut = nullptr;
+    SmoothParam* pMode = nullptr; SmoothParam* pDelta = nullptr;
 
     juce::dsp::FFT fft { kOrder };
     std::array<float, kN> window {};

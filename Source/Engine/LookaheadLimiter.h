@@ -2,11 +2,13 @@
 
 #include <juce_audio_basics/juce_audio_basics.h>
 #include <algorithm>
+#include <array>
+#include <vector>
 #include <cmath>
 
 namespace hem
 {
-/** Custom lookahead brickwall limiter (sample-peak).
+/** Custom lookahead brickwall limiter (sample peaks and the peaks between samples).
 
     Gain path, per sample n:
         r[n]  = required gain so that max(|L|,|R|) * r <= ceiling       (<= 1)
@@ -20,23 +22,43 @@ namespace hem
     each term is <= r[n-(L-1)], so their mean is too, and |y[n]| <= ceiling.
     A final clamp at the ceiling absorbs float rounding only.
 
+    Peaks between samples: 4x interpolation of the input (24-tap windowed sinc, known 12 samples
+    late) finds waveform peaks that the samples step over. They get their own gain path of the same
+    shape with a box L-12 long, so it is fully down when the peak leaves the delay line; the lower
+    of the two gains is used. Music with no such peak above the ceiling is untouched by it.
+
     Latency = L-1 samples, constant (also while bypassed).
     All buffers are allocated in prepare(); process() never allocates. */
 class LookaheadLimiter
 {
 public:
     static constexpr double kLookaheadMs = 1.5;
+    static constexpr int kTaps = 24, kHalf = kTaps / 2, kPhases = 3;
 
     void prepare (double sampleRate, int /*maxBlockSize*/)
     {
         fs = sampleRate;
         windowLength = std::max (2, (int) std::lround (kLookaheadMs * 0.001 * fs) + 1);
 
+        box.prepare (windowLength, windowLength);
+        ispBox.prepare (windowLength, std::max (2, windowLength - kHalf));
+        for (int p = 0; p < kPhases; ++p)
+        {
+            double sum = 0.0;
+            for (int k = 0; k < kTaps; ++k)
+            {
+                const double x = (double) (k - (kHalf - 1)) - 0.25 * (p + 1);     // distance from the point between samples
+                const double w = 0.42 + 0.5 * std::cos (juce::MathConstants<double>::pi * x / kHalf)
+                                      + 0.08 * std::cos (2.0 * juce::MathConstants<double>::pi * x / kHalf);
+                const double c = std::abs (x) >= kHalf ? 0.0 : w * std::sin (juce::MathConstants<double>::pi * x) / (juce::MathConstants<double>::pi * x);
+                fir[(size_t) p][(size_t) k] = (float) c;
+                sum += c;
+            }
+            for (auto& c : fir[(size_t) p]) c = (float) (c / sum);
+        }
+
         delayL.assign ((size_t) windowLength, 0.0f);
         delayR.assign ((size_t) windowLength, 0.0f);
-        boxBuffer.assign ((size_t) windowLength, 1.0f);
-        dequeValue.assign ((size_t) windowLength, 1.0f);
-        dequeIndex.assign ((size_t) windowLength, 0);
         reset();
         setRelease (releaseMs);
     }
@@ -45,12 +67,12 @@ public:
     {
         std::fill (delayL.begin(), delayL.end(), 0.0f);
         std::fill (delayR.begin(), delayR.end(), 0.0f);
-        std::fill (boxBuffer.begin(), boxBuffer.end(), 1.0f);
-        boxSum = (double) windowLength;
+        box.reset();
+        ispBox.reset();
+        histL.fill (0.0f);
+        histR.fill (0.0f);
+        histPos = 0;
         writePos = 0;
-        sampleIndex = 0;
-        dqHead = dqTail = dqCount = 0;
-        released = 1.0f;
         lastGrDb = 0.0f;
     }
 
@@ -76,24 +98,13 @@ public:
             const float peak = std::max (std::abs (xl), std::abs (xr));
             const float required = (! bypass && peak > ceiling) ? ceiling / peak : 1.0f;
 
-            // --- sliding minimum (monotonic deque in a fixed ring) ---
-            // expire first so the ring never holds more than L entries
-            if (dqCount > 0 && dequeIndex[(size_t) dqHead] <= sampleIndex - L)
-                popFront();
-            while (dqCount > 0 && dequeValue[(size_t) back()] >= required)
-                popBack();
-            pushBack (required, sampleIndex);
-            const float held = dequeValue[(size_t) dqHead];
+            float gain = box.next (required, releaseCoeff);
+            const float between = bypass ? (pushHistory (xl, xr), 0.0f) : peakBetweenSamples (xl, xr);
+            // quarter-sample steps can miss the very top of a peak by up to 0.1 dB: aim that much under
+            const float ispCeiling = ceiling * 0.988f;
+            gain = std::min (gain, ispBox.next (between > ispCeiling ? ispCeiling / between : 1.0f, releaseCoeff));
 
-            // --- release (upward only) ---
-            released = held < released ? held : released + (held - released) * releaseCoeff;
-
-            // --- box filter ---
             const auto slot = (size_t) writePos;
-            boxSum += (double) released - (double) boxBuffer[slot];
-            boxBuffer[slot] = released;
-            const float gain = (float) (boxSum / (double) L);
-
             // --- delay line: read the sample written L-1 samples ago ---
             const auto readSlot = (size_t) ((writePos + 1) % L);
             delayL[slot] = xl;
@@ -102,7 +113,6 @@ public:
             const float dr = delayR[readSlot];
 
             writePos = (writePos + 1) % L;
-            ++sampleIndex;
 
             if (bypass)
             {
@@ -125,26 +135,83 @@ public:
     float getCeilingLinear() const noexcept { return ceiling; }
 
 private:
-    int back() const noexcept { return (dqTail + windowLength - 1) % windowLength; }
-    void popBack() noexcept { dqTail = back(); --dqCount; }
-    void popFront() noexcept { dqHead = (dqHead + 1) % windowLength; --dqCount; }
-    void pushBack (float v, juce::int64 idx) noexcept
+    /** One gain path: sliding minimum -> release -> box average (see the class comment). */
+    struct GainPath
     {
-        dequeValue[(size_t) dqTail] = v;
-        dequeIndex[(size_t) dqTail] = idx;
-        dqTail = (dqTail + 1) % windowLength;
-        ++dqCount;
+        void prepare (int holdLength, int averageLength)
+        {
+            hold = holdLength; average = averageLength;
+            boxBuffer.assign ((size_t) average, 1.0f);
+            value.assign ((size_t) hold, 1.0f);
+            index.assign ((size_t) hold, 0);
+        }
+        void reset() noexcept
+        {
+            std::fill (boxBuffer.begin(), boxBuffer.end(), 1.0f);
+            boxSum = (double) average;
+            pos = head = tail = count = 0;
+            now = 0;
+            released = 1.0f;
+        }
+        float next (float required, float releaseCoeff) noexcept
+        {
+            // expire first so the ring never holds more than `hold` entries
+            if (count > 0 && index[(size_t) head] <= now - hold) { head = (head + 1) % hold; --count; }
+            while (count > 0 && value[(size_t) back()] >= required) { tail = back(); --count; }
+            value[(size_t) tail] = required;
+            index[(size_t) tail] = now;
+            tail = (tail + 1) % hold;
+            ++count;
+            ++now;
+            const float held = value[(size_t) head];
+
+            released = held < released ? held : released + (held - released) * releaseCoeff;   // release: upward only
+
+            boxSum += (double) released - (double) boxBuffer[(size_t) pos];
+            boxBuffer[(size_t) pos] = released;
+            pos = (pos + 1) % average;
+            return (float) (boxSum / (double) average);
+        }
+        int back() const noexcept { return (tail + hold - 1) % hold; }
+
+        std::vector<float> boxBuffer, value;
+        std::vector<juce::int64> index;
+        double boxSum = 0.0;
+        float released = 1.0f;
+        juce::int64 now = 0;
+        int hold = 2, average = 2, pos = 0, head = 0, tail = 0, count = 0;
+    };
+
+    void pushHistory (float l, float r) noexcept
+    {
+        histPos = (histPos + kTaps - 1) % kTaps;                 // newest first; written twice so reads are contiguous
+        histL[(size_t) histPos] = histL[(size_t) (histPos + kTaps)] = l;
+        histR[(size_t) histPos] = histR[(size_t) (histPos + kTaps)] = r;
+    }
+    /** Largest interpolated value between the two samples kHalf-1 and kHalf back. */
+    float peakBetweenSamples (float l, float r) noexcept
+    {
+        pushHistory (l, r);
+        float peak = 0.0f;
+        const float* a = histL.data() + histPos;
+        const float* b = histR.data() + histPos;
+        for (const auto& c : fir)
+        {
+            float sl = 0.0f, sr = 0.0f;
+            for (int k = 0; k < kTaps; ++k) { sl += c[(size_t) k] * a[k]; sr += c[(size_t) k] * b[k]; }
+            peak = std::max (peak, std::max (std::abs (sl), std::abs (sr)));
+        }
+        return peak;
     }
 
     double fs = 44100.0;
     int windowLength = 2;
-    float ceiling = 1.0f, releaseMs = 80.0f, releaseCoeff = 0.0f, released = 1.0f, lastGrDb = 0.0f;
+    float ceiling = 1.0f, releaseMs = 80.0f, releaseCoeff = 0.0f, lastGrDb = 0.0f;
 
-    std::vector<float> delayL, delayR, boxBuffer, dequeValue;
-    std::vector<juce::int64> dequeIndex;
-    double boxSum = 0.0;
-    int writePos = 0;
-    juce::int64 sampleIndex = 0;
-    int dqHead = 0, dqTail = 0, dqCount = 0;
+    std::vector<float> delayL, delayR;
+    GainPath box, ispBox;
+    std::array<std::array<float, kTaps>, kPhases> fir {};
+    std::array<float, 2 * kTaps> histL {}, histR {};
+    int writePos = 0, histPos = 0;
 };
 } // namespace hem

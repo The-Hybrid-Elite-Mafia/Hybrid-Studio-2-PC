@@ -21,7 +21,14 @@ public:
     void newProject();
     void openWithChooser();
     void save();                 // Save As when no file yet
-    void saveAsWithChooser();
+    void saveAsWithChooser (std::function<void()> onSaved = {});
+
+    /** Anything changed since the last save / load / New Project? (Play and the picked SUNO FIX lane do not count.) */
+    bool hasUnsavedChanges();
+    /** Takes the present state as "saved". */
+    void markSaved();
+    /** Runs `next` straight away when nothing is unsaved; else asks Save / Don't Save / Cancel first. */
+    void saveChangesThen (const juce::String& doing, std::function<void()> next);
 
     // --- direct (used by choosers, command line and tests) ---
     bool saveTo (const juce::File& file, juce::String& error);
@@ -42,8 +49,15 @@ public:
 private:
     void status (const juce::String& s) { if (onStatus) onStatus (s); }
 
+    /** Text form of everything a project stores; two equal ones = nothing to save. */
+    juce::String describeState (const std::array<juce::String, kNumLanes>& laneFiles);
+    std::array<juce::String, kNumLanes> currentLaneFiles();
+
     HybridEngine& engine;
     SampleLoader& loader;
+    juce::String savedState;
+    std::array<juce::String, kNumLanes> loadingFiles;   // files a project is still loading: they count as loaded
+    bool asking = false;
     juce::File currentFile;
     std::unique_ptr<juce::FileChooser> chooser;
 
