@@ -172,10 +172,12 @@ public:
                     for (bool on : { false, true })
                     {
                         juce::Image img (juce::Image::ARGB, juce::roundToInt ((float) size.x * zoom), juce::roundToInt ((float) size.y * zoom), true);
-                        juce::Graphics g (img);
-                        g.addTransform (juce::AffineTransform::scale (zoom));
                         const auto r = juce::Rectangle<int> (size.x, size.y).toFloat();
-                        parts::drawButton (g, r, on, false, false, accent);
+                        {
+                            juce::Graphics g (img);   // finished before the pixels are read (Windows draws when it closes)
+                            g.addTransform (juce::AffineTransform::scale (zoom));
+                            parts::drawButton (g, r, on, false, false, accent);
+                        }
                         const double t = lum (parts::textColour (on, accent));
                         const auto face = (parts::faceOf (r).reduced (3.0f) * zoom).toNearestInt();
                         double here = 100.0, sum = 0.0; int n = 0;

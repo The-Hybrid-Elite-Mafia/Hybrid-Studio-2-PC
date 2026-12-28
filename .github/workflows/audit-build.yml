@@ -5,7 +5,7 @@ name: Audit - Windows build and unit tests (check only)
 on:
   push:
     branches: [ "claude/friendly-goodall-hv1q7j" ]
-    paths: [ ".github/workflows/audit-build.yml", "docs/audit/windows-test/hook/**" ]
+    paths: [ ".github/workflows/audit-build.yml", "docs/audit/windows-test/hook/**", "Tests/**" ]
 
 permissions:
   contents: read
