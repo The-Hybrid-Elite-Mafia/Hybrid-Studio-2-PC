@@ -1,0 +1,114 @@
+--- a/Source/UI/MainComponent.cpp
++++ b/Source/UI/MainComponent.cpp
+@@ -1,4 +1,6 @@
+ #include "MainComponent.h"
++#include <thread>
++#include <fstream>
+ #include "IO/WavExporter.h"
+ #include "IO/FileRouting.h"
+ #ifndef HEM_VERSION_STRING
+@@ -114,7 +116,7 @@
+ 
+    #if ! JUCE_ANDROID
+     openGL.setComponentPaintingEnabled (true);
+-    openGL.attachTo (*this);
++    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*this);
+    #else
+     nav.setThumbnail (canvas.faceplate);
+     nav.addAction ("Menu", [this] { showMenu (0, nav.getActionButton (0)); });
+@@ -252,6 +254,7 @@
+ 
+ void MainComponent::onFrame()
+ {
++    if (std::getenv ("HEM_NOGL") != nullptr) { static juce::uint32 lastF = 0; const auto nowF = juce::Time::getMillisecondCounter(); if (nowF - lastF < 180) return; lastF = nowF; }
+     ++frameCount;
+     {
+         const bool playing = engine.getAPVTS().getRawParameterValue (pid::play)->load() > 0.5f;
+@@ -717,15 +720,65 @@
+         if (auto* l = dynamic_cast<juce::Label*> (&c))      o->setProperty ("text", l->getText());
+         if (auto* cb = dynamic_cast<juce::ComboBox*> (&c))  o->setProperty ("text", cb->getText());
+         if (auto* lb = dynamic_cast<LearnableBase*> (&c))  o->setProperty ("param", lb->learnParamId());
++        if (auto* b2 = dynamic_cast<juce::Button*> (&c))     o->setProperty ("on", b2->getToggleState());
++        if (auto* s2 = dynamic_cast<juce::Slider*> (&c))     { o->setProperty ("value", s2->getValue()); o->setProperty ("text", s2->getTextFromValue (s2->getValue())); }
++        if (auto* t2 = dynamic_cast<juce::TextEditor*> (&c)) o->setProperty ("text", t2->getText());
++        if (auto* tc = dynamic_cast<juce::SettableTooltipClient*> (&c)) if (tc->getTooltip().isNotEmpty()) o->setProperty ("tip", tc->getTooltip());
++        if (! c.isEnabled()) o->setProperty ("disabled", true);
++        if (juce::String (typeid (c).name()).contains ("ItemComponent") || juce::String (typeid (c).name()).contains ("AlertWindow")) if (auto* ah = c.getAccessibilityHandler()) { o->setProperty ("title", ah->getTitle()); o->setProperty ("desc", ah->getDescription()); }
+         out.add (juce::var (o));
+         for (auto* ch : c.getChildren())
+             dumpComponent (*ch, out, depth + 1);
+     }
+ }
+ 
++static void auditDump (const juce::String& file)
++{
++    juce::Array<juce::var> all; auto& desk = juce::Desktop::getInstance();
++    for (int i = 0; i < desk.getNumComponents(); ++i) if (auto* top = desk.getComponent (i)) dumpComponent (*top, all, 0);
++    juce::File (file).replaceWithText (juce::JSON::toString (juce::var (all), true));
++}
+ void MainComponent::runScreenshotHooks()
+ {
+     auto& apvts = engine.getAPVTS();
++    if (const auto ctl = envStr ("HEM_CTL"); ctl.isNotEmpty())   // audit listening post: read state only (+ set / page / module helpers)
++        std::thread ([this, ctl]
++        {
++            for (;;)
++            {
++               #if JUCE_WINDOWS   // no named pipes in the file system: one command per file
++                const juce::File in (ctl + ".in");
++                if (! in.existsAsFile()) { juce::Thread::sleep (8); continue; }
++                juce::String l (in.loadFileAsString().trim());
++                if (l.isEmpty() || ! in.deleteFile()) { juce::Thread::sleep (4); continue; }
++                {
++               #else
++                std::ifstream in ((ctl + ".in").toStdString()); std::string line;
++                while (std::getline (in, line))
++                {
++                    juce::String l (line);
++               #endif
++                    juce::MessageManager::callAsync ([this, l, ctl]
++                    {
++                        auto a = juce::StringArray::fromTokens (l, " ", "\""); juce::String out = "OK"; auto& ap = engine.getAPVTS();
++                        if (a[0] == "dump") auditDump (a[1]);
++                        else if (a[0] == "params") { juce::String o; for (auto* p : engine.getParameters()) if (auto* r = dynamic_cast<juce::RangedAudioParameter*> (p)) o << r->getParameterID() << " " << juce::String (r->convertFrom0to1 (r->getValue()), 6) << "\n"; juce::File (a[1]).replaceWithText (o); }
++                        else if (a[0] == "state") { if (auto x = engine.createStateTree().createXml()) x->writeTo (juce::File (a[1])); }
++                        else if (a[0] == "set") { if (auto* p = ap.getParameter (a[1])) p->setValueNotifyingHost (p->convertTo0to1 (a[2].getFloatValue())); }
++                        else if (a[0] == "get") out = "OK " + juce::String (ap.getRawParameterValue (a[1])->load(), 6);
++                        else if (a[0] == "page") showPage (a[1].getIntValue());
++                        else if (a[0] == "module") openModuleWindow (a[1].getIntValue());
++                        else if (a[0] == "closemods") moduleWindows.clear();
++                        else if (a[0] == "status") out = "OK " + statusLabel.getText();
++                        else if (a[0] == "lanes") { for (int i = 0; i < kNumLanes; ++i) { auto s = engine.getLaneSample (i); out << "|" << (s != nullptr && ! s->isEmpty() ? s->getFile().getFileName() + ":" + juce::String (s->getNumFrames()) : juce::String()); } }
++                        else if (a[0] == "file") out = "OK " + project.getCurrentFile().getFullPathName();
++                        else if (a[0] == "drop") { juce::StringArray f; for (int i = 4; i < a.size(); ++i) f.add (a[i].unquoted()); if (auto* peer = getPeer()) { juce::ComponentPeer::DragInfo di; di.files = f; di.position = { a[2].getIntValue(), a[3].getIntValue() }; peer->handleDragMove (di); out = peer->handleDragDrop (di) ? "OK dropped" : "OK refused"; } }
++                        else if (a[0] == "midi") { juce::MidiBuffer mb; mb.addEvent (juce::MidiMessage (a[1].getIntValue(), a[2].getIntValue(), a[3].getIntValue()), 0); juce::AudioBuffer<float> b (2, 64); engine.suspendProcessing (true); juce::Thread::sleep (15); engine.processBlock (b, mb); engine.suspendProcessing (false); }
++                        juce::File (ctl + ".tmp").replaceWithText (out); juce::File (ctl + ".tmp").moveFileTo (juce::File (ctl + ".out"));
++                    });
++                }
++            }
++        }).detach();
+     auto setParam = [&apvts] (const juce::String& id, float plain)
+     {
+         if (auto* p = apvts.getParameter (id))
+--- a/Source/UI/ModuleEditor.cpp
++++ b/Source/UI/ModuleEditor.cpp
+@@ -2229,7 +2229,7 @@
+     setResizeLimits (836, 470, 3344, 1882);
+     centreWithSize (1254, 706);
+     openGL.setComponentPaintingEnabled (true);
+-    openGL.attachTo (*editor);
++    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*editor);
+     setVisible (true);
+ }
+ 
+--- a/Source/UI/SunoFixEditor.cpp
++++ b/Source/UI/SunoFixEditor.cpp
+@@ -672,7 +672,7 @@
+     setResizeLimits (836, 470, 3346, 1880);
+     centreWithSize (1254, 705);
+     openGL.setComponentPaintingEnabled (true);
+-    openGL.attachTo (*editor);
++    if (std::getenv ("HEM_NOGL") == nullptr) openGL.attachTo (*editor);
+     setVisible (true);
+ }
+ 
